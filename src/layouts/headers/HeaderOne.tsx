@@ -1,8 +1,10 @@
 'use client';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Link from 'next/link';
+import Link from '@/i18n/LocaleLink';
+import { useI18n } from '@/i18n/I18nProvider';
 import React, { useEffect, useRef, useState } from 'react';
+import LanguageSwitch from '@/components/common/LanguageSwitch';
 import UseThemeCheck from '@/hooks/UseThemeCheck';
 import light_logo from "@/assets/img/logo/whitelogo.png";
 import dark_logo from "@/assets/img/logo/darklogo.png";
@@ -14,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 const HeaderOne = () => {
   const [showCanvas, setShowCanvas] = useState<boolean>(false);
   const {active,toggleTheme} = UseThemeCheck();
+  const { t } = useI18n();
 
 
   // header border bottom animation
@@ -70,10 +73,10 @@ const HeaderOne = () => {
               <div className="col-xl-2 col-lg-2 col-md-5 col-6">
                 <div className="logo">
                   <Link className="logo-white" href="/">
-                    <Image style={{ width: '70px', height: 'auto' }} src={dark_logo} alt="Shady Shanab, home" />
+                    <Image style={{ width: '70px', height: 'auto' }} src={dark_logo} alt={t.header.logoAlt} />
                   </Link>
                   <Link className="logo-black" href="/">
-                    <Image style={{ width: '70px', height: 'auto' }} src={light_logo} alt="Shady Shanab, home" />
+                    <Image style={{ width: '70px', height: 'auto' }} src={light_logo} alt={t.header.logoAlt} />
                   </Link>
 
     {/*              /!* Light theme logo *!/*/}
@@ -182,7 +185,7 @@ const HeaderOne = () => {
                         </svg>
                       </span>
 
-                      <input type="checkbox" className="themepure-theme-toggle-input" id="this-s" />
+                      <input type="checkbox" className="themepure-theme-toggle-input" id="this-s" aria-label={t.header.theme} />
 
                       <i className="tp-theme-toggle-slide"></i>
 
@@ -199,8 +202,10 @@ const HeaderOne = () => {
                     </label>
                   </div>
 
+                  <LanguageSwitch />
+
                   <div className="tp-header-cv ml-10">
-                    <a className="tp-header-cv-btn" href={site.cv} aria-label="Download my CV">
+                    <a className="tp-header-cv-btn" href={site.cv} aria-label={t.header.cv}>
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
                         <path d="M1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8" stroke="currentColor"
@@ -235,10 +240,10 @@ const HeaderOne = () => {
 
                 <div className="logo">
                     <Link className="logo-white" href="/">
-                        <Image style={{ width: '70px', height: 'auto' }} src={dark_logo} alt="Shady Shanab, home" />
+                        <Image style={{ width: '70px', height: 'auto' }} src={dark_logo} alt={t.header.logoAlt} />
                     </Link>
                     <Link className="logo-black" href="/">
-                        <Image style={{ width: '70px', height: 'auto' }} src={light_logo} alt="Shady Shanab, home" />
+                        <Image style={{ width: '70px', height: 'auto' }} src={light_logo} alt={t.header.logoAlt} />
                     </Link>
                 </div>
 
@@ -287,7 +292,7 @@ const HeaderOne = () => {
                         </svg>
                       </span>
 
-                      <input id="this-ss" type="checkbox" className="themepure-theme-toggle-input" />
+                      <input id="this-ss" type="checkbox" className="themepure-theme-toggle-input" aria-label={t.header.theme} />
 
                       <i className="tp-theme-toggle-slide"></i>
 
@@ -302,8 +307,10 @@ const HeaderOne = () => {
 
                     </label>
                   </div>
+                  <LanguageSwitch />
+
                   <div className="tp-header-cv ml-10">
-                    <a className="tp-header-cv-btn" href={site.cv} aria-label="Download my CV">
+                    <a className="tp-header-cv-btn" href={site.cv} aria-label={t.header.cv}>
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
                         <path d="M1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8" stroke="currentColor"

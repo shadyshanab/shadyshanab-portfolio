@@ -1,8 +1,12 @@
 import * as yup from 'yup';
 import { site } from '@/config/site';
+import { type Locale, localeInfo, locales } from '@/i18n/config';
+import en from '@/i18n/en';
 import { contactSchema } from '@/lib/contact';
 
-const requestSchema = contactSchema.shape({
+const requestSchema = contactSchema(en.contact.errors).shape({
+  // The language the visitor was reading, so the answer can be in the same one.
+  language: yup.string().oneOf([...locales]).default('en'),
   interests: yup.array().of(yup.string().max(60).defined()).max(20).default([]),
   // Hidden from people, so only bots fill it in.
   leave_empty: yup.string().default(''),
@@ -27,7 +31,7 @@ export async function POST(request: Request) {
     return Response.json({ error: 'not configured' }, { status: 503 });
   }
 
-  const { name, email, company, message, interests } = data;
+  const { name, email, company, message, interests, language } = data;
   const oneLine = (text: string) => text.replace(/\s+/g, ' ');
   try {
     const response = await fetch('https://api.resend.com/emails', {
@@ -45,6 +49,7 @@ export async function POST(request: Request) {
           `Name: ${name}`,
           `Company: ${company || 'not given'}`,
           `Email: ${email}`,
+          `Language: ${localeInfo[language as Locale].name}`,
           `Interested in: ${interests.join(', ') || 'not selected'}`,
           '',
           message,

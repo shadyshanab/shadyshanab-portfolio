@@ -1,10 +1,13 @@
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/LocaleLink';
+import type { Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/dictionaries';
 import type { CaseStudy, ProjectData } from '@/types/project';
 import styles from './CaseStudyArea.module.scss';
 
 interface Props {
+    locale: Locale;
     project: ProjectData;
     caseStudy: CaseStudy;
 }
@@ -23,17 +26,18 @@ const TextGrid = ({ title, items }: { title: string; items: CaseStudy['features'
     </section>
 );
 
-const CaseStudyArea = ({ project, caseStudy }: Props) => {
+const CaseStudyArea = ({ locale, project, caseStudy }: Props) => {
+    const { common, project: t } = getDictionary(locale);
     // Websites open with one wide screen, apps with three phone screens. The gallery shows the rest.
     const isApp = project.tag === 'mobile app';
     const covers = caseStudy.screens.slice(0, isApp ? 3 : 1);
     const screens = caseStudy.screens.slice(covers.length);
     const [width, height] = isApp ? [900, 1950] : [1600, 1000];
     const facts = [
-        ['Role', caseStudy.role],
-        ['Date', project.date],
-        ['Client', project.client],
-        ['Services', project.services.join(', ')],
+        [t.role, caseStudy.role],
+        [t.date, project.date],
+        [t.client, project.client],
+        [t.services, project.services.join(common.listComma)],
     ];
 
     return (
@@ -44,7 +48,7 @@ const CaseStudyArea = ({ project, caseStudy }: Props) => {
                 {project.liveLink !== '#' && (
                     <div className={styles.visit}>
                         <a className="tp-btn-4-1-price sm" href={project.liveLink} target="_blank" rel="noopener noreferrer">
-                            Visit Live Site
+                            {t.visitSite}
                         </a>
                     </div>
                 )}
@@ -61,13 +65,13 @@ const CaseStudyArea = ({ project, caseStudy }: Props) => {
                     {caseStudy.stats.map((stat) => (
                         <div key={stat.label}>
                             <dt>{stat.label}</dt>
-                            <dd>{stat.value}</dd>
+                            <dd><bdi>{stat.value}</bdi></dd>
                         </div>
                     ))}
                 </dl>
 
                 <section className={styles.section}>
-                    <h2 className={styles.heading}>Overview</h2>
+                    <h2 className={styles.heading}>{t.overview}</h2>
                     <div className={styles.overview}>
                         <p className={styles.lead}>{project.description}</p>
                         <dl className={styles.facts}>
@@ -83,17 +87,17 @@ const CaseStudyArea = ({ project, caseStudy }: Props) => {
 
                 {caseStudy.challenge && (
                     <section className={styles.section}>
-                        <h2 className={styles.heading}>The challenge</h2>
+                        <h2 className={styles.heading}>{t.challenge}</h2>
                         <div className={styles.grid}>
                             {caseStudy.challenge.map((text) => <p key={text}>{text}</p>)}
                         </div>
                     </section>
                 )}
 
-                <TextGrid title="What it does" items={caseStudy.features} />
+                <TextGrid title={t.features} items={caseStudy.features} />
 
                 <section className={styles.section}>
-                    <h2 className={styles.heading}>Screens</h2>
+                    <h2 className={styles.heading}>{t.screens}</h2>
                     {caseStudy.screensNote && <p className={styles.note}>{caseStudy.screensNote}</p>}
                     <div className={isApp ? styles.phoneGrid : styles.grid}>
                         {screens.map((screen) => (
@@ -110,10 +114,10 @@ const CaseStudyArea = ({ project, caseStudy }: Props) => {
                     </div>
                 </section>
 
-                <TextGrid title="How it's built" items={caseStudy.engineering} />
+                <TextGrid title={t.engineering} items={caseStudy.engineering} />
 
                 <section className={styles.section}>
-                    <h2 className={styles.heading}>Tech stack</h2>
+                    <h2 className={styles.heading}>{t.stack}</h2>
                     <ul className={styles.stack}>
                         {caseStudy.stack.map((tech) => <li key={tech}>{tech}</li>)}
                     </ul>
@@ -121,7 +125,7 @@ const CaseStudyArea = ({ project, caseStudy }: Props) => {
 
                 {caseStudy.related && (
                     <section className={styles.section}>
-                        <h2 className={styles.heading}>{caseStudy.relatedHeading ?? 'More of the platform'}</h2>
+                        <h2 className={styles.heading}>{caseStudy.relatedHeading ?? t.related}</h2>
                         <div className={styles.grid}>
                             {caseStudy.related.map((item) => (
                                 <Link key={item.id} href={`/portfolio-details/${item.id}`} className={styles.related}>

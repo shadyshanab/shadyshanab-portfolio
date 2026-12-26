@@ -15,11 +15,14 @@ import skill_img_10 from "@/assets/img/skill/xd.png";
 import skill_img_11 from "@/assets/img/skill/in.png";
 import skill_img_12 from "@/assets/img/skill/ai.png";
 import Image, { StaticImageData } from 'next/image';
+import { fill } from "@/i18n/config";
+import { useI18n } from "@/i18n/I18nProvider";
 import {skill_content} from "@/data/SkillsData";
 
-const { subtitle, title, info, skill_data } = skill_content
+const { skill_data } = skill_content
 
 const SkillAreaHomeOne = () => {
+    const { t: { skills: t } } = useI18n();
 
     useEffect(() => {
         function tpTabLine2() {
@@ -78,6 +81,14 @@ const SkillAreaHomeOne = () => {
         }
 
         tpTabLine2();
+        // The labels change width when their font arrives.
+        document.fonts.ready.then(() => {
+            const marker = document.querySelector<HTMLElement>('#lineMarker');
+            const active = document.querySelector<HTMLElement>('.tp-marker-tab .nav-link.active');
+            if (!marker || !active) return;
+            marker.style.left = active.offsetLeft + 'px';
+            marker.style.width = active.offsetWidth + 'px';
+        });
     }, []);
 
 
@@ -95,10 +106,10 @@ const SkillAreaHomeOne = () => {
                             <div className="tp-skill-section-title">
                                 <div className="tp-section-title-wrapper tp_text_anim mb-30 text-center">
                                     <div className="tp-section-title-inner tp_title_anim p-relative">
-                                        <span className="tp-section-subtitle">{subtitle}</span>
-                                        <h2 className="tp-section-title">{title}</h2>
+                                        <span className="tp-section-subtitle">{t.subtitle}</span>
+                                        <h2 className="tp-section-title">{t.title}</h2>
                                     </div>
-                                    <p>{info}</p>
+                                    <p>{t.info}</p>
                                 </div>
                             </div>
                         </div>
@@ -111,7 +122,7 @@ const SkillAreaHomeOne = () => {
                                         {skill_data.map((item, i) =>
                                             <button key={i} className={`nav-link ${i === 0 ? 'active' : ''}`} id={`nav-${item.tab_id}-tab`} data-bs-toggle="tab"
                                                     data-bs-target={`#nav-${item.tab_id}`} type="button" role="tab" aria-controls={`nav-${item.tab_id}`}
-                                                    aria-selected={`${i === 0 ? 'false' : 'true'}`} tabIndex={-1}> {item.tab_id}
+                                                    aria-selected={`${i === 0 ? 'false' : 'true'}`} tabIndex={-1}> {t.tabs[item.tab_id]}
                                             </button>
                                         )}
                                         <span id="lineMarker"></span>
@@ -137,10 +148,10 @@ const SkillAreaHomeOne = () => {
                                                                     className="tp-skill-thumb d-flex align-items-center justify-content-center flex-column">
                                                                     <div className="tp-skill-icon">
                                   <span>
-                                    <Image src={inner_item.img} alt={`${inner_item.title} logo`} />
+                                    <Image src={inner_item.img} alt={fill(t.logo, { name: inner_item.title })} />
                                   </span>
                                                                     </div>
-                                                                    <h3 className="tp-skill-count"><span>{inner_item.percent}</span>%</h3>
+                                                                    <h3 className="tp-skill-count" dir="ltr"><span>{inner_item.percent}</span>%</h3>
                                                                 </div>
                                                                 <div className="tp-skill-content">
                                                                     <h3 className="tp-skill-title">{inner_item.title}</h3>

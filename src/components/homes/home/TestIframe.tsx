@@ -11,6 +11,7 @@ import SkillAreaHomeOne from "./SkillAreaHomeOne";
 import AwardAreaHomeOne from "./AwardAreaHomeOne";
 import TestimonialAreaHomeOne from "./TestimonialAreaHomeOne";
 import FooterOne from "@/layouts/footers/FooterOne";
+import type { HomeContent } from "./content";
 import BlogAreaHomeThree from "@/components/homes/home-3/BlogAreaHomeThree";
 
 
@@ -20,7 +21,7 @@ const IFRAME_COLORS = {
     dark: {bg: "354826", text: "fff", accent: "BCE70E"},
 } as const;
 
-const TestIframe = () => {
+const TestIframe = ({ projects, featured, articles }: HomeContent) => {
     const [isDark, setIsDark] = useState<boolean>(true);
 
     useEffect(() => {
@@ -64,11 +65,11 @@ const TestIframe = () => {
                         <ServiceAreaHomeOne />
                         <MarqueeAreaHomeOne />
                         <AboutAreaHomeOne />
-                        <PortfolioAreaHomeOne />
+                        <PortfolioAreaHomeOne projects={projects} featured={featured} />
                         <SkillAreaHomeOne />
                         <AwardAreaHomeOne style_2={false} />
                         <TestimonialAreaHomeOne />
-                        <BlogAreaHomeThree/>
+                        <BlogAreaHomeThree articles={articles} />
                     </main>
                     <FooterOne />
                 </div>

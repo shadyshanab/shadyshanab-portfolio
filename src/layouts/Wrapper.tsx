@@ -26,6 +26,8 @@ import {
   ScrollTrigger,
   SplitText,
 } from "@/plugins";
+import { useI18n } from "@/i18n/I18nProvider";
+import { localeInfo } from "@/i18n/config";
 import AnimateMouse from "@/components/common/animated-mouse";
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger, ScrollToPlugin, SplitText);
 
@@ -35,6 +37,8 @@ if (typeof window !== "undefined") {
 
 const Wrapper = ({ children }: any) => {
   const pathname = usePathname();
+  const { locale, t } = useI18n();
+  const rtl = localeInfo[locale].dir === 'rtl';
 
   useEffect(() => {
     // animation
@@ -91,7 +95,7 @@ const Wrapper = ({ children }: any) => {
   return (
     <ContextProvider>
       {children}
-      <ToastContainer position="top-right" />
+      <ToastContainer position={rtl ? "top-left" : "top-right"} rtl={rtl} aria-label={t.common.notifications} />
       <AnimateMouse/>
       <ScrollToTop />
     </ContextProvider>

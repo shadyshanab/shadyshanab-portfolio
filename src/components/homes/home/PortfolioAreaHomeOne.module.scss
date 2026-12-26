@@ -27,6 +27,8 @@
   h2 { font-size: clamp(46px, 9.6vw, 176px); font-weight: 700; line-height: 1; letter-spacing: -0.055em; }
 }
 
+:global(html[lang="ar"]) .head p { font-family: inherit; }
+
 /* ---------- pinned scenes ---------- */
 .stage {
   position: relative;
@@ -197,6 +199,7 @@
   }
   .rowTitle { color: var(--ink); font-size: clamp(20px, 2vw, 32px); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
 }
+/*!rtl:ignore*/
 .preview {
   position: absolute;
   z-index: 2;

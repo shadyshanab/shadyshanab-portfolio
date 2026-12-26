@@ -1,182 +1,13 @@
 'use client';
-import Link from 'next/link';
 import Image from 'next/image';
 import React from 'react';
+import { useI18n } from '@/i18n/I18nProvider';
 
-import AwardUpArrowIcon from '@/svg/home/AwardIcons/AwardUpArrowIcon';
-import AwardLeftArrowIcon from '@/svg/home/AwardIcons/AwardLeftArrowIcon';
 import award_start from "@/assets/img/award/shape/award-shape-1.png";
-import UseHoverReveal from '@/hooks/UseHoverReveal';
-
-
-interface DataType {
-    subtitle: string;
-    title: string;
-    email: string;
-    phone: string;
-    skillsets_data: {
-        id: number;
-        title: string;
-        percent: number;
-    }[];
-    experience_data: {
-        id: number;
-        time: string;
-        designation: string;
-        company: string;
-        description: string;
-    }[];
-    education_data: {
-        id: number;
-        time: string;
-        designation: string;
-        collage: string;
-        description: string;
-    }[];
-    certificates_data: {
-        id: number;
-        title: string;
-        issuer: string;
-        date: string;
-        description: string;
-        lighbx: number;
-    }[]
-}
-
-const personal_content: DataType = {
-    subtitle: 'Personal Info',
-    title: 'Education & Experience',
-    email: "example@gmail.com",
-    phone: "+491 234 5678",
-    skillsets_data: [
-        {
-            id: 1,
-            title: "Figma",
-            percent: 90
-        },
-        {
-            id: 2,
-            title: "Sketch",
-            percent: 82
-        },
-        {
-            id: 3,
-            title: "Photoshop",
-            percent: 65
-        },
-        {
-            id: 4,
-            title: "Invision",
-            percent: 58
-        }
-    ],
-    experience_data: [
-        {
-            id: 1,
-            designation : "Front End Developer",
-            company : "MeetNTrain",
-            time : "2024 - Present",
-            description : "I build the front end of MeetnTrain, a UAE sports-community platform with 700+ communities, across its three products: the public web app (Next.js), the organizer dashboard and the internal admin dashboard (React). My work covers event discovery and booking, checkout with Stripe, Apple Pay, Google Pay and Tabby, memberships, revenue and payouts, analytics, technical SEO, and a gradual migration to a new API.",
-        },
-        {
-            id: 2,
-            designation : "Front End Developer",
-            company : "Egy Codes",
-            time : "2022 - 2024",
-            description : "As a Front End Developer at Egy Codes, I contributed to developing ERP solutions encompassing diverse modules such as accounting, journals, sales, purchases, stocks, HR, CRM, and more. My role involved crafting intuitive user interfaces and seamless interactions for these modules within the ERP system." +
-                "using React, HTML, CSS,JavaScript, Typescript , Redux , Redux-Saga , Ant Design , Material UI , Styled Components , Axios , Git , GitLab , devops",
-        },
-        {
-            id: 3,
-            designation : "WordPress Developer",
-            company : "Freelance",
-            time : "2020 - 2022",
-            description : "Customized and developed WordPress themes and plugins Developed custom post types and taxonomies to suit project requirements Integrated third-party tools and plugins to improve functionality integrating ecommerce functionality using WooCommerce and other platforms. develop and maintain ecommerce websites, optimizing for speed, usability, and search engine optimization (SEO).",
-        },
-        {
-            id: 4,
-            designation : "Customer Service Representative",
-            company : "Lanex",
-            time : "JULY 2021 - NOV 2021",
-            description : "Answered customer inquiries via phone, email, and in-person Provided information about products and services Resolved customer complaints Maintained a positive attitude and worked with team members to ensure customer satisfaction Gained hands-on experience with CRM software",
-        },
-        {
-            id: 5,
-            designation : "Technical Support",
-            company : "Telecom Egypt",
-            time : "JAN 2019 - MAR 2019",
-            description : "solve customer problems provide technical support to customers answer customer inquiries maintain a positive attitude and work with team members to ensure customer satisfaction gain hands-on experience with CRM software",
-        }
-
-    ],
-    education_data: [
-        {
-            id: 1,
-            collage : "Bachelor of Computer Science",
-            designation : "Arab Academy For Science, Technology and Maritime",
-            time : "2019 - 2023",
-            description : "First of batch , excellent with honor",
-        }
-
-    ],
-    certificates_data: [
-        {
-            id: 1,
-            title : "EXCELLENCE CERTIFICATES AS FIRST OF BATCH SEMESTER 1 – SEMESTER 8",
-            issuer : "Arab Academy For Science, Technology and Maritime",
-            date : "2019 - 2023",
-            description : "",
-            lighbx : 2
-        },
-        {
-            id: 2,
-            title : "MOBILE APPLICATION DEVELOPMENT",
-            issuer : "Ministry of Communications and Information Technology",
-            date : "2020",
-            description : "",
-            lighbx : 3
-        },
-        {
-            id: 3,
-            title : "RELENTLESS PROGRAMMERS",
-            issuer : "Africa and Arab Collegiate Programming Championship",
-            date : "2020",
-            description : "",
-            lighbx : 4
-        },
-        {
-            id: 4,
-            title : "AMERICAN ENGLISH",
-            issuer : "Ain Shams University",
-            date : "2019",
-            description : "",
-            lighbx : 5
-        },
-        {
-            id: 5,
-            title : "LIFE SKILLS",
-            issuer : "Ministry of Communications and Information Technology",
-            date : "2020",
-            description : "",
-            lighbx : 6
-        },
-        {
-            id: 6,
-            title : "ICDL",
-            issuer : "Success Academy, Microsoft",
-            date : "2019",
-            description : "",
-            lighbx : 7
-        }
-
-    ]
-}
-
-const { subtitle, title, email, phone, skillsets_data, experience_data, education_data,certificates_data } = personal_content
 
 
 const AwardAreaHomeOne = ({ style_2 }: {style_2?: boolean}) => {
-  const {handleMouseMove} = UseHoverReveal();
+  const { t: { resume: t } } = useI18n();
   const bg_img  = style_2 ? null : '/assets/img/bg/distort-bg.png';
 
   return (
@@ -192,13 +23,13 @@ const AwardAreaHomeOne = ({ style_2 }: {style_2?: boolean}) => {
                 <div className="tp-award-wrapper">
                   <div className="tp-section-title-wrapper mb-30">
                     <div className={`tp-section-title-inner p-relative ${style_2 ? '' : 'tp_title_anim'}`}>
-                      {style_2 ? null : <span className="tp-section-subtitle tp-award-subtitle">{subtitle}</span>}
-                      <h2 className={`tp-section-title ${style_2 ? 'tp_title_anim' : ''}`}>{title}</h2>
+                      {style_2 ? null : <span className="tp-section-subtitle tp-award-subtitle">{t.subtitle}</span>}
+                      <h2 className={`tp-section-title ${style_2 ? 'tp_title_anim' : ''}`}>{t.title}</h2>
                     </div>
                   </div>
                   <div className="tp-award-text-wrapper p-relative">
-                    <h3 aria-hidden="true" className="tp-award-text-outline d-none d-xl-block" data-speed="1.1" data-lag="0.1">{subtitle}</h3>
-                    <h3 aria-hidden="true" className="tp-award-text-fill d-none d-xl-block" data-speed="1.3" data-lag="0.2">{subtitle} </h3>
+                    <h3 aria-hidden="true" className="tp-award-text-outline d-none d-xl-block" data-speed="1.1" data-lag="0.1">{t.subtitle}</h3>
+                    <h3 aria-hidden="true" className="tp-award-text-fill d-none d-xl-block" data-speed="1.3" data-lag="0.2">{t.subtitle} </h3>
                     <div className="tp-award-shape">
                       <Image className="tp-award-shape-1" data-speed="1" data-lag="0.1" src={award_start} alt="" />
                     </div>
@@ -213,16 +44,16 @@ const AwardAreaHomeOne = ({ style_2 }: {style_2?: boolean}) => {
                         <path d="M14.002 0L16.3174 11.6667L28.002 14L16.3174 16.3333L14.002 28L11.6555 16.3333L0.00195312 14L11.6555 11.6667L14.002 0Z" fill="currentcolor" />
                       </svg>
                     </span>{' '}
-                          Experience
+                          {t.experienceTitle}
                       </h3>
 
-                      {experience_data.map((item, index) => (
+                      {t.experience.map((item, index) => (
                           <div key={index} className="ab-personal-info__exprience-box d-flex align-items-start ">
                               <span className="ab-personal-info__exprience-length">{item.time}</span>
                               <div className="ab-personal-info__exprience-content">
-                                  <h4 className="ab-personal-info__exprience-title">{item.designation}</h4>
+                                  <h4 className="ab-personal-info__exprience-title">{item.role}</h4>
                                   <span>{item.company}</span> <br/>
-                                  <span>{item.description}</span>
+                                  <span>{item.text}</span>
                               </div>
                           </div>
                       ))}
@@ -240,16 +71,16 @@ const AwardAreaHomeOne = ({ style_2 }: {style_2?: boolean}) => {
                       </svg>
 
                     </span> {' '}
-                          Education
+                          {t.educationTitle}
                       </h3>
 
-                      {education_data.map((item, index) => (
+                      {t.education.map((item, index) => (
                           <div key={index} className="ab-personal-info__exprience-box d-flex align-items-start z-index-2">
                               <span className="ab-personal-info__exprience-length">{item.time}</span>
                               <div className="ab-personal-info__exprience-content">
-                                  <h4 className="ab-personal-info__exprience-title" style={{lineHeight:'30px'}}>{item.designation}</h4>
-                                  <span>{item.collage}</span> <br/>
-                                    <span>{item.description}</span>
+                                  <h4 className="ab-personal-info__exprience-title" style={{lineHeight:'30px'}}>{item.role}</h4>
+                                  <span>{item.company}</span> <br/>
+                                    <span>{item.text}</span>
                               </div>
                           </div>
                       ))}
@@ -268,16 +99,15 @@ const AwardAreaHomeOne = ({ style_2 }: {style_2?: boolean}) => {
                       </svg>
 
                     </span> {' '}
-                          Certifications and Licenses
+                          {t.certificatesTitle}
                       </h3>
 
-                      {certificates_data.map((item, index) => (
+                      {t.certificates.map((item, index) => (
                           <div key={index} className="ab-personal-info__exprience-box d-flex align-items-start ">
                               <span className="ab-personal-info__exprience-length">{item.date}</span>
                               <div className="ab-personal-info__exprience-content">
                                   <h4 className="ab-personal-info__exprience-title" style={{lineHeight:'30px'}}>{item.title}</h4>
-                                    <span>{item.issuer}</span> <br/>
-                                    <span>{item.description}</span>
+                                    <span>{item.issuer}</span>
                               </div>
                           </div>
                       ))}

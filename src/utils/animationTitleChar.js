@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { SplitText } from "@/plugins";
 
 const animationTitleChar = () => {
+  const splitType = typeof document !== 'undefined' && document.documentElement.dir === 'rtl' ? 'words' : 'chars, words';
   const char = document.querySelector('.tp-char-animation');
   if (typeof window !== "undefined") {
     if (char) {
@@ -19,16 +20,18 @@ const animationTitleChar = () => {
         }
         });
   
-        const itemSplitted = new SplitText(splitTextLine, { type: "chars, words" });
+        const itemSplitted = new SplitText(splitTextLine, { type: splitType });
         gsap.set(splitTextLine, { perspective: 300});
-        itemSplitted.split({ type: "chars, words"})
-        tl.from(itemSplitted.chars, 
+        itemSplitted.split({ type: splitType})
+        // Arabic letters are joined, so its words stay whole.
+        const rtl = document.documentElement.dir === 'rtl';
+        tl.from(rtl ? itemSplitted.words : itemSplitted.chars, 
           {
             duration: 1,
             delay: 0.5,
-            x: 100,
+            x: rtl ? -100 : 100,
             autoAlpha: 0,
-            stagger: 0.05 
+            stagger: rtl ? 0.15 : 0.05 
           });
       });	
     }

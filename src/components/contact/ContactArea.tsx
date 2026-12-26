@@ -6,51 +6,19 @@ import contact_img from "@/assets/img/contact/img.png";
 import contact_flower_img_1 from "@/assets/img/contact/contact-flower.png";
 import contact_flower_img_2 from "@/assets/img/contact/contact-flower-text.png";
 import ContactForm from '../forms/ContactForm';
+import { site } from '@/config/site';
+import { useI18n } from '@/i18n/I18nProvider';
+import { Lines } from '@/i18n/Text';
 
 
-interface DataType {
-  subtitle: string;
-  title_1: string;
-  title_2: string;
-  email: string;
-  mail_text: React.JSX.Element;
-  categorys: {
-    id: string;
-    title: string;
-  }[];
-}
-
-
-const contact_content: DataType = {
-  subtitle: "Contact Me",
-  title_1: "Let’s Talk",
-  title_2: "About your Project",
-  email: "shadyshanab.apps@gmail.com",
-  mail_text: <>Interested in working with me? Submit your <br /> project inquiry using the form below.</>,
-  categorys: [
-    { id: "erp_system", title: "ERP System" },
-    { id: "web_design", title: "Web Design" },
-    { id: "app_design", title: "App Design" },
-    { id: "logo", title: "Logo" },
-    { id: "digital_marketing", title: "Digital Marketing" },
-    { id: "android_development", title: "Android Development" },
-    { id: "iso_development", title: "iOS Development" },
-    { id: "design_concept", title: "Design Concept" },
-    { id: "other", title: "Other" },
-  ],
-}
-
-const {
-  subtitle,
-  title_1,
-  title_2,
-  email,
-  mail_text,
-  categorys,
-} = contact_content
-
+const categories = [
+  'erp_system', 'web_design', 'app_design', 'logo', 'digital_marketing',
+  'android_development', 'iso_development', 'design_concept', 'other',
+] as const;
 
 const ContactArea = () => {
+  const { t: { contact: t } } = useI18n();
+  const categorys = categories.map((id) => ({ id, title: t.interests[id] }));
 
 
   const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
@@ -73,10 +41,10 @@ const ContactArea = () => {
               <div className="row align-items-center">
                 <div className="col-xl-9 col-lg-10">
                   <div className="contact-inner__top-section-title-box mb-70">
-                    <span className="contact-inner__subtitle">{subtitle}</span>
-                    <h1 className="contact-inner__title tp-char-animation tp-hero-3__content">{title_1} {' '}
+                    <span className="contact-inner__subtitle">{t.subtitle}</span>
+                    <h1 className="contact-inner__title tp-char-animation tp-hero-3__content">{t.title1} {' '}
                       <span><Image src={contact_img} alt="" /></span> <br />
-                      {title_2}
+                      {t.title2}
                     </h1>
                   </div>
                 </div>
@@ -91,13 +59,13 @@ const ContactArea = () => {
                 <div className="row">
                   <div className="col-xl-6 col-lg-6 col-md-6">
                     <div className="contact-inner__mail-info">
-                      <span>Email Me:</span>
-                      <a className="email-font" href={`mailto:${email}`}>{email}</a>
+                      <span>{t.emailMe}</span>
+                      <a className="email-font" dir="ltr" href={`mailto:${site.email}`}>{site.email}</a>
                     </div>
                   </div>
                   <div className="col-xl-6 col-lg-6 col-md-6">
                     <div className="contact-inner__mail-text">
-                      <p>{mail_text}</p>
+                      <p><Lines text={t.info} /></p>
                     </div>
                   </div>
                 </div>
@@ -106,7 +74,7 @@ const ContactArea = () => {
             <div className="row">
               <div className="col-xl-12">
                 <div className="contact-inner__category mb-85">
-                  <h2 className="contact-inner__category-title">I'm interested in...</h2>
+                  <h2 className="contact-inner__category-title">{t.interested}</h2>
                   <div className="contact-inner__category-wrapper">
                     {categorys.map((item, index) => (
                       <label key={index}

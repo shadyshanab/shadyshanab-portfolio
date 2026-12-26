@@ -1,9 +1,11 @@
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import FooterOne from '@/layouts/footers/FooterOne';
 import HeaderOne from '@/layouts/headers/HeaderOne';
-import { allProjects } from '@/data/portfolio-data';
+import { getProjects } from '@/data/localized';
+import { fill, type Locale } from '@/i18n/config';
+import { getDictionary } from '@/i18n/dictionaries';
+import Link from '@/i18n/LocaleLink';
 import { breadcrumbSchema } from '@/lib/seo';
 import base from '@/components/portfolio-details-3/CaseStudyArea.module.scss';
 import s from './ContentPage.module.scss';
@@ -12,6 +14,7 @@ import JsonLd from './JsonLd';
 export { base, s };
 
 interface Props {
+    locale: Locale;
     /** The pages between Home and this one, then this one. */
     trail: { name: string; path: string }[];
     /** Structured data besides the breadcrumbs. */
@@ -20,14 +23,14 @@ interface Props {
 }
 
 /** Header, breadcrumbs, content and footer for the text pages. Rendered on the server. */
-const ContentPage = ({ trail, schema = [], children }: Props) => (
+const ContentPage = ({ locale, trail, schema = [], children }: Props) => (
     <>
         <HeaderOne />
         <main className={`${base.area} tp-port-3-area theme-bg-2`}>
             <div className="container container-1350">
-                <nav className={s.trail} aria-label="Breadcrumb">
+                <nav className={s.trail} aria-label={getDictionary(locale).common.breadcrumb}>
                     <ol>
-                        <li><Link href="/">Home</Link></li>
+                        <li><Link href="/">{getDictionary(locale).common.home}</Link></li>
                         {trail.map(({ name, path }, i) => (
                             <li key={path}>
                                 {i < trail.length - 1 ? <Link href={path}>{name}</Link> : <span aria-current="page">{name}</span>}
@@ -39,22 +42,26 @@ const ContentPage = ({ trail, schema = [], children }: Props) => (
             </div>
         </main>
         <FooterOne />
-        <JsonLd graph={[...schema, breadcrumbSchema(trail)]} />
+        <JsonLd graph={[...schema, breadcrumbSchema(locale, trail)]} />
     </>
 );
 
-export const ProjectCards = ({ ids }: { ids: string[] }) => (
-    <div className={base.grid}>
-        {ids.map((id) => allProjects[id]).map((project) => (
-            <Link key={project.id} href={`/portfolio-details/${project.id}`} className={base.related}>
-                <span className={s.shot}>
-                    <Image src={`/assets/img/projects/thumbs/${project.id}.webp`} alt={`${project.title}, ${project.technology} ${project.tag}`} fill sizes="(max-width: 767px) 100vw, 660px" />
-                </span>
-                <h3>{project.title}</h3>
-                <p>{project.technology} · {project.services.slice(0, 3).join(', ')}</p>
-            </Link>
-        ))}
-    </div>
-);
+export const ProjectCards = ({ locale, ids }: { locale: Locale; ids: string[] }) => {
+    const { common, project: t, tags } = getDictionary(locale);
+    const projects = getProjects(locale);
+    return (
+        <div className={base.grid}>
+            {ids.map((id) => projects[id]).map(({ id, title, technology, tag, services }) => (
+                <Link key={id} href={`/portfolio-details/${id}`} className={base.related}>
+                    <span className={s.shot}>
+                        <Image src={`/assets/img/projects/thumbs/${id}.webp`} alt={fill(t.imageAlt, { title, technology, tag: tags[tag] })} fill sizes="(max-width: 767px) 100vw, 660px" />
+                    </span>
+                    <h3>{title}</h3>
+                    <p><bdi>{technology}</bdi> · {services.slice(0, 3).join(common.listComma)}</p>
+                </Link>
+            ))}
+        </div>
+    );
+};
 
 export default ContentPage;

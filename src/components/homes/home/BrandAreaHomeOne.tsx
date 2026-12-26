@@ -1,11 +1,14 @@
 'use client';
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/LocaleLink';
+import { useI18n } from '@/i18n/I18nProvider';
 
 import { Autoplay } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { fill } from '@/i18n/config';
+import { Lines } from '@/i18n/Text';
 import s from './BrandAreaHomeOne.module.scss';
 import meetntrain from "@/assets/img/brand/clients/meetntrain.webp";
 import alSaad from "@/assets/img/brand/clients/al-saad.webp";
@@ -17,16 +20,17 @@ import lyceeBalzac from "@/assets/img/brand/clients/lycee-balzac.webp";
 
 // Real clients. Each logo links to the project built for them; height evens out their visual weight.
 const clients = [
-    { name: 'MeetnTrain', logo: meetntrain, project: 'meetntrain', height: 36 },
-    { name: 'Al Saad for Import & Export', logo: alSaad, project: 'alsaad-keys', height: 62 },
-    { name: 'Kemet', logo: kemet, project: 'kemet', height: 42 },
-    { name: 'PythonX', logo: pythonx, project: 'pythonx', height: 30 },
-    { name: 'Nabgha', logo: nabgha, project: 'news-app', height: 56 },
-    { name: 'Sheikh Ibrahim Alrehaili', logo: alrehaili, project: 'alrehaili', height: 52 },
-    { name: 'Lycée Balzac', logo: lyceeBalzac, project: 'lycee-balzak-erp', height: 52 },
-];
+    { logo: meetntrain, project: 'meetntrain', height: 36 },
+    { logo: alSaad, project: 'alsaad-keys', height: 62 },
+    { logo: kemet, project: 'kemet', height: 42 },
+    { logo: pythonx, project: 'pythonx', height: 30 },
+    { logo: nabgha, project: 'news-app', height: 56 },
+    { logo: alrehaili, project: 'alrehaili', height: 52 },
+    { logo: lyceeBalzac, project: 'lycee-balzak-erp', height: 52 },
+] as const;
 
 const BrandAreaHomeOne = () => {
+    const { t: { brands: t } } = useI18n();
     return (
         <>
             <section className="tp-brand-area p-relative">
@@ -38,7 +42,7 @@ const BrandAreaHomeOne = () => {
 
                         <div className="row align-items-center">
                             <div className="col-xl-3 col-lg-3 col-md-5">
-                                <h2 className="tp-brand-title">Trusted by the <br /> brands I&apos;ve worked with</h2>
+                                <h2 className="tp-brand-title"><Lines text={t.title} /></h2>
                             </div>
                             <div className="col-xl-9 col-lg-9 col-md-7">
                                 <div className="tp-brand-slider">
@@ -68,11 +72,11 @@ const BrandAreaHomeOne = () => {
                                             },
                                         }}
                                         className="tp-brand-slider-active swiper-container">
-                                        {clients.map(({ name, logo, project, height }) => (
+                                        {clients.map(({ logo, project, height }) => (
                                             <SwiperSlide key={project} className="swiper-wrapper align-items-center">
                                                 <div className={`tp-brand-item swiper-slide ${s.item}`}>
-                                                    <Link href={`/portfolio-details/${project}`} aria-label={`${name} project`}>
-                                                        <Image src={logo} alt={`${name} logo`} style={{ height, width: 'auto' }} />
+                                                    <Link href={`/portfolio-details/${project}`} aria-label={fill(t.project, { name: t.names[project] })}>
+                                                        <Image src={logo} alt={fill(t.logo, { name: t.names[project] })} style={{ height, width: 'auto' }} />
                                                     </Link>
                                                 </div>
                                             </SwiperSlide>

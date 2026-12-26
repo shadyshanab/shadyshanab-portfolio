@@ -164,7 +164,4 @@ export const articles: Article[] = [
     },
 ];
 
-export const getArticle = (slug: string) => articles.find((article) => article.slug === slug);
 export const articlePath = (slug: string) => `/blog/${slug}`;
-export const formatDate = (date: string) =>
-    new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));

@@ -1,11 +1,8 @@
-/** Who and where this site is. Metadata, structured data, header and footer all read from here. */
+/** Where this site is, in every language. The texts about it are in src/i18n. */
 export const site = {
     url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://shadyshanab.tech').replace(/\/$/, ''),
+    /** Sender name of the contact form. */
     name: 'Shady Shanab',
-    alternateName: 'Shady Elsayed',
-    jobTitle: 'Web, Mobile & ERP Developer and UX Designer',
-    description:
-        'Shady Shanab is a web, mobile and ERP developer and UX designer in Cairo, Egypt. He builds with Next.js, React and React Native.',
     email: 'shadyshanab.apps@gmail.com',
     linkedin: 'https://www.linkedin.com/in/shadyshanab/',
     github: 'https://github.com/shadyshanab',

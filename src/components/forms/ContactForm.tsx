@@ -3,17 +3,20 @@ import React, { useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import { site } from "@/config/site";
 import { contactSchema, type ContactFields } from "@/lib/contact";
+import { fill } from '@/i18n/config';
+import { useI18n } from '@/i18n/I18nProvider';
 import { useForm } from "react-hook-form";
 import { yupResolver } from '@hookform/resolvers/yup';
 
 const ContactForm = ({ interests }: { interests: string[] }) => {
+  const { locale, t: { contact: t } } = useI18n();
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [isFocused2, setIsFocused2] = useState<boolean>(false);
   const [isFocused3, setIsFocused3] = useState<boolean>(false);
   const [isFocused4, setIsFocused4] = useState<boolean>(false);
 
 
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting }, } = useForm<ContactFields>({ resolver: yupResolver(contactSchema), });
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting }, } = useForm<ContactFields>({ resolver: yupResolver(contactSchema(t.errors)), });
   const honeypot = useRef<HTMLInputElement>(null);
   const onSubmit = async (data: ContactFields) => {
     try {
@@ -23,16 +26,17 @@ const ContactForm = ({ interests }: { interests: string[] }) => {
         body: JSON.stringify({
           ...data,
           interests,
+          language: locale,
           leave_empty: honeypot.current?.value ?? '',
         }),
       });
       if (!response.ok) throw new Error(String(response.status));
     } catch {
       // Keep what they wrote, so nothing is lost.
-      toast.error(`Your message was not sent. Please try again, or email ${site.email}.`, { autoClose: 10000 });
+      toast.error(fill(t.failed, { email: site.email }), { autoClose: 10000 });
       return;
     }
-    toast.success("Thank you! Your message was sent.");
+    toast.success(t.sent);
     setIsFocused(false);
     setIsFocused2(false);
     setIsFocused3(false);
@@ -86,33 +90,33 @@ const ContactForm = ({ interests }: { interests: string[] }) => {
         </div>
         <div className="contact-inner__wrapper">
           <div className="postbox__comment-form">
-            <h3 className="contact-inner__form-title">Request A Quote</h3>
+            <h3 className="contact-inner__form-title">{t.formTitle}</h3>
             <div className="row gx-20">
               <div className="col-xxl-6 col-xl-6 col-lg-6">
                 <div className="postbox__comment-input mb-35">
                   <input type="text" className="inputText" {...register("name")} onFocus={handleFocus} onBlur={handleBlur} />
-                  <span className={`floating-label ${isFocused ? 'floating-label-floated' : ''}`}>Your  Name</span>
+                  <span className={`floating-label ${isFocused ? 'floating-label-floated' : ''}`}>{t.name}</span>
                   <p className="form_error">{errors.name?.message}</p>
                 </div>
               </div>
               <div className="col-xxl-6 col-xl-6 col-lg-6">
                 <div className="postbox__comment-input mb-35">
                   <input type="text" className="inputText" {...register("company")} onFocus={handleFocus2} onBlur={handleBlur2} />
-                  <span className={`floating-label ${isFocused2 ? 'floating-label-floated' : ''}`}>Company (optional)</span>
+                  <span className={`floating-label ${isFocused2 ? 'floating-label-floated' : ''}`}>{t.company}</span>
                   <p className="form_error">{errors.company?.message}</p>
                 </div>
               </div>
               <div className="col-xxl-12">
                 <div className="postbox__comment-input mb-35">
                   <input type="text" className="inputText" {...register("email")} onFocus={handleFocus3} onBlur={handleBlur3} />
-                  <span className={`floating-label ${isFocused3 ? 'floating-label-floated' : ''}`}>Your Email</span>
+                  <span className={`floating-label ${isFocused3 ? 'floating-label-floated' : ''}`}>{t.email}</span>
                   <p className="form_error">{errors.email?.message}</p>
                 </div>
               </div>
               <div className="col-xxl-12">
                 <div className="postbox__comment-input mb-20">
                   <textarea className="textareaText" {...register("message")} onFocus={handleFocus4} onBlur={handleBlur4}></textarea>
-                  <span className={`floating-label-2 ${isFocused4 ? 'floating-label-floated' : ''}`}>Your Comment</span>
+                  <span className={`floating-label-2 ${isFocused4 ? 'floating-label-floated' : ''}`}>{t.message}</span>
                   <p className="form_error">{errors.message?.message}</p>
                 </div>
               </div>
@@ -123,7 +127,7 @@ const ContactForm = ({ interests }: { interests: string[] }) => {
               <div className="postbox__comment-btn">
                 <button type="submit" className="tp-btn-grey-lg" disabled={isSubmitting}>
                   <span>
-                    <i>{isSubmitting ? 'Sending...' : 'Send Message'}</i>
+                    <i>{isSubmitting ? t.sending : t.send}</i>
                   </span>
                 </button>
               </div>

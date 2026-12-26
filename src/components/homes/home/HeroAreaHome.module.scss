@@ -61,6 +61,7 @@
   inset: 62% 0 0;
   background: linear-gradient(transparent, var(--page) 96%);
 }
+/*!rtl:ignore*/
 .bar {
   position: absolute;
   top: 0;
@@ -132,6 +133,16 @@
   b[data-state="next"] { transform: translateY(120%); transition: none; }
 }
 :global(html[tp-theme="tp-theme-light"]) .words { color: #115061; }
+
+// Arabic: the word sits beside the label on its right, and the letters need height.
+:global(html[lang="ar"]) {
+  .title { @media (min-width: 768px) { bottom: 16%; } }
+  .name { line-height: 1.45; }
+  .role { font-size: clamp(44px, 8vw, 146px); line-height: 1.45; }
+  .words { justify-items: start; }
+  .title .hello { font-family: inherit; }
+  .hud .info { line-height: 1.75; }
+}
 
 .title .hello {
   overflow: hidden;
@@ -221,6 +232,7 @@
   .lead { gap: 16px; }
   .hud .info { font-size: 15px; }
   .cta a { width: 104px; height: 104px; font-size: 15px; }
+  :global(html[lang="ar"]) .role { font-size: 11.5vw; }
 }
 
 @media (max-width: 767px) and (max-height: 760px) {

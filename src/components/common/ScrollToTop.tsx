@@ -1,4 +1,5 @@
 "use client"
+import { useI18n } from "@/i18n/I18nProvider";
 import UseSticky from "@/hooks/UseSticky";
 import React, { useState, useEffect } from "react";
 
@@ -7,6 +8,7 @@ type style_type = {
 }
 const ScrollToTop = ({style}: style_type) => {
     const { sticky }: { sticky: boolean } = UseSticky();
+    const { t } = useI18n();
 
     const [showScroll, setShowScroll] = useState(false);
 
@@ -31,7 +33,7 @@ const ScrollToTop = ({style}: style_type) => {
         <>
 
             <div className={`back-to-top-wrapper${style? "back_to_top-2" : ""} ${sticky && "back-to-top-btn-show" }`}>
-                <button onClick={scrollTop} id="back_to_top" type="button" className="back-to-top-btn">
+                <button onClick={scrollTop} id="back_to_top" type="button" className="back-to-top-btn" aria-label={t.common.backToTop}>
                     <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M11 6L6 1L1 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"
                               strokeLinejoin="round" />

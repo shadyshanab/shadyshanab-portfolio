@@ -122,5 +122,4 @@ export const services: Service[] = [
     },
 ];
 
-export const getService = (slug: string) => services.find((service) => service.slug === slug);
 export const servicePath = (slug: string) => `/services/${slug}`;

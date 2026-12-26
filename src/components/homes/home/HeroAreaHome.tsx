@@ -1,5 +1,6 @@
 'use client'
-import Link from 'next/link';
+import Link from '@/i18n/LocaleLink';
+import { useI18n } from '@/i18n/I18nProvider';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
@@ -9,26 +10,20 @@ import HeroHand from "@/assets/img/hero/hero-hand.png";
 import HeroImage from '@/assets/img/hero/profile-picture.png';
 import HeroArrowIcon from '@/svg/home/HeroIcons/HeroArrowIcon';
 import { HeroSocialLinks } from '@/components/common/SocialLinks';
+import { localeInfo } from '@/i18n/config';
+import { Lines } from '@/i18n/Text';
 import type { DigitalWorld, WorldTheme } from './digitalWorld';
 import s from './HeroAreaHome.module.scss';
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-const hero_content = {
-  slide_text: "Shady Shanab • Web Developer • UX Designer • App Developer •",
-  sub_title: "Hello There!",
-  title_1: "I am Shady Shanab a",
-  words: ["Web", "App", "ERP", "UX"],
-  title_2: "Developer",
-  sm_info: "I design and build websites, mobile apps and ERP systems with React and Next.js. Based in Cairo, Egypt.",
-  btn_text: <>Get <br /> In Touch</>,
-};
-const { slide_text, sub_title, title_1, words, title_2, sm_info, btn_text } = hero_content;
-
 const readTheme = (): WorldTheme =>
   document.documentElement.getAttribute('tp-theme') === 'tp-theme-light' ? 'light' : 'dark';
 
 const HeroAreaHome = () => {
+  const { locale, t: { hero: t } } = useI18n();
+  const { ribbon, words } = t;
+  const rtl = localeInfo[locale].dir === 'rtl';
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLElement>(null);
   const flight = useRef<ScrollTrigger | null>(null);
@@ -38,7 +33,7 @@ const HeroAreaHome = () => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const interval = setInterval(() => setCurrentWord((prev) => (prev + 1) % words.length), 2500);
     return () => clearInterval(interval);
-  }, []);
+  }, [words]);
 
   useEffect(() => {
     const el = stage.current;
@@ -93,10 +88,10 @@ const HeroAreaHome = () => {
 
     let gone = false;
     const font = getComputedStyle(el).fontFamily;
-    Promise.all([import('./digitalWorld'), document.fonts.load(`700 104px ${font}`).catch(() => null)])
+    Promise.all([import('./digitalWorld'), document.fonts.load(`700 104px ${font}`, ribbon).catch(() => null)])
       .then(([{ createDigitalWorld }]) => {
         if (gone) return;
-        world = createDigitalWorld(canvas, { ribbon: slide_text, font, theme: readTheme(), lite: isNativeScroll() });
+        world = createDigitalWorld(canvas, { ribbon, rtl, font, theme: readTheme(), lite: isNativeScroll() });
         measure();
         sync();
         canvas.style.opacity = '1';
@@ -149,7 +144,7 @@ const HeroAreaHome = () => {
       themes.disconnect();
       world?.dispose();
     };
-  }, []);
+  }, [ribbon, rtl]);
 
   // The scroll cue plays the whole flight; without it, jump to the next section.
   const enter = () => {
@@ -176,12 +171,12 @@ const HeroAreaHome = () => {
       <div className={s.portal} data-portal aria-hidden="true">
         <canvas data-world />
         <div className={s.ground} data-ground />
-        <span className={s.bar} data-bar><i /><i /><i /></span>
+        <span className={s.bar} dir="ltr" data-bar><i /><i /><i /></span>
       </div>
       <div className={s.front}>
       <div className={s.portrait} data-portrait>
         <div data-portrait-in>
-          <Image src={HeroImage} alt="Shady Shanab, web, mobile and ERP developer and UX designer" preload sizes="(max-width: 767px) 90vw, 60vh" />
+          <Image src={HeroImage} alt={t.portraitAlt} preload sizes="(max-width: 767px) 90vw, 60vh" />
         </div>
       </div>
       <div className={s.frame} data-frame aria-hidden="true" />
@@ -189,13 +184,14 @@ const HeroAreaHome = () => {
       <div className={s.lens}>
         <div className={s.title} data-title>
           <p className={s.hello}>
-            <span data-rise>{sub_title} <Image src={HeroHand} alt="" /></span>
+            <span data-rise>{t.hello} <Image src={HeroHand} alt="" /></span>
           </p>
           <h1>
-            <span className={s.srOnly}>{title_1} web, mobile app and ERP developer and UX designer</span>
-            <span className={s.line} aria-hidden="true"><span className={s.name} data-rise>{title_1}</span></span>
+            <span className={s.srOnly}>{t.heading}</span>
+            <span className={s.line} aria-hidden="true"><span className={s.name} data-rise>{t.name}</span></span>
             <span className={s.line} aria-hidden="true">
               <span className={s.role} data-rise>
+                {t.roleBefore}
                 <span className={s.words}>
                   {words.map((word, i) => (
                     <b key={word} data-state={i === currentWord ? 'in' : i === (currentWord + words.length - 1) % words.length ? 'out' : 'next'}>
@@ -203,7 +199,7 @@ const HeroAreaHome = () => {
                     </b>
                   ))}
                 </span>
-                {title_2}
+                {t.roleAfter}
               </span>
             </span>
           </h1>
@@ -215,16 +211,16 @@ const HeroAreaHome = () => {
           <div className={s.cta} data-fade>
             <div className="tp-hover-btn-wrapper">
               <Link href="/contact" className="tp-hover-btn tp-hover-btn-item tp-btn-circle">
-                <span className="tp-btn-circle-text">{btn_text}</span>
+                <span className="tp-btn-circle-text"><Lines text={t.button} /></span>
                 <span className="tp-btn-circle-arrow"><HeroArrowIcon /></span>
                 <i className="tp-btn-circle-dot"></i>
               </Link>
             </div>
           </div>
-          <p className={s.info} data-fade>{sm_info}</p>
+          <p className={s.info} data-fade>{t.info}</p>
         </div>
         <div className={s.cueWrap} data-fade>
-          <button type="button" className={s.cue} data-cue onClick={enter} aria-label="Scroll into the portfolio"><span /></button>
+          <button type="button" className={s.cue} data-cue onClick={enter} aria-label={t.scroll}><span /></button>
         </div>
       </div>
       <div className={s.social} data-fade><HeroSocialLinks /></div>

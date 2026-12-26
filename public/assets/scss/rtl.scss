@@ -1,0 +1,61 @@
+/*
+ * The Arabic site. Left and right are mirrored by postcss-rtlcss (postcss.config.js), so
+ * this file only holds what mirroring can't know: the font, and the few exceptions.
+ * To keep a top-level rule unmirrored, put the comment "!rtl:ignore" above it. Sass moves
+ * comments out of nested rules, so the exceptions for those are here.
+ */
+
+/*!rtl:begin:ignore*/
+html[lang="ar"] {
+  --arabic: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+
+  // One family for everything: the English display fonts have no Arabic letters.
+  &, body {
+    --tp-ff-body: var(--arabic);
+    --tp-ff-heading: var(--arabic);
+    --tp-ff-p: var(--arabic);
+    --tp-ff-dm: var(--arabic);
+    --tp-ff-dmsans: var(--arabic);
+    --tp-ff-didone: var(--arabic);
+    --tp-ff-didoneWideMedium: var(--arabic);
+    --tp-ff-didoneCompackDark: var(--arabic);
+    --tp-ff-didoneright: var(--arabic);
+    --tp-ff-garamond: var(--arabic);
+    --tp-ff-kufam: var(--arabic);
+    --tp-ff-abril: var(--arabic);
+    --tp-ff-poppins: var(--arabic);
+    --tp-ff-playfair: var(--arabic);
+    font-family: var(--arabic);
+  }
+
+  // Arabic letters are joined: spacing them out, or in, breaks the word.
+  * { letter-spacing: 0 !important; }
+
+  // Marks above and below the letters need more room than Latin capitals do.
+  :is(h1, h2, h3, h4, h5) { line-height: 1.4 !important; }
+
+  // Arrows that point along the text.
+  .tp-btn-circle-arrow svg,
+  .tp-btn-black-lg .icon svg,
+  a > svg[viewBox="0 0 42 13"] {
+    > * { transform: scaleX(-1); transform-box: view-box; transform-origin: center; }
+  }
+
+  // Scripts place these from the left edge.
+  .tp-services-capsule-item-wrapper > p { left: 0; right: auto; }
+  #lineMarker { right: auto; }
+  .tp-btn-circle-dot { left: 32px; right: auto; transform: translate(-50%, -50%); }
+
+  // Lines that were exactly as tall as Latin capitals, and cut the dots below the letters.
+  .tp-marquee-item p { line-height: 1.9; }
+  .tp-footer-btn a {
+    div { height: 1.8em; line-height: 1.8; vertical-align: middle; transform: none; }
+    // The copy that rolls in on hover is a shadow one line below.
+    div span { text-shadow: 0 1.8em 0 currentColor !important; }
+    &:hover div span { transform: translateY(-1.8em); }
+  }
+
+  // Sliders count their slides from the left. Only the text inside them is Arabic.
+  [dir="ltr"] .slick-slide { float: left; }
+}
+/*!rtl:end:ignore*/

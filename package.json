@@ -41,6 +41,7 @@
     "@types/react-scroll": "^1.8.10",
     "@types/react-slick": "^0.23.13",
     "@types/three": "^0.188.0",
+    "postcss-rtlcss": "^5.7.1",
     "typescript": "^7.1.2"
   },
   "overrides": {

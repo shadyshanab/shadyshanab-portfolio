@@ -39,6 +39,33 @@
         }
     }
 
+    &-lang {
+        margin-inline-start: 10px;
+        padding: 0 12px;
+        height: 40px;
+        line-height: 38px;
+        font-size: 15px;
+        font-weight: 500;
+        white-space: nowrap;
+        color: var(--tp-common-white);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 6px;
+
+        html[tp-theme="tp-theme-light"] & {
+            color: var(--tp-common-black-2);
+            border-color: rgba(23, 23, 24, 0.2);
+        }
+
+        // The Arabic word on the English site, before the font of that site.
+        &:lang(ar) { font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+        &:hover, &:focus-visible {
+            color: var(--tp-common-black-2);
+            background-color: #BCE70C;
+            border-color: #BCE70C !important;
+        }
+    }
+
     &-cv {
         &-btn {
             display: inline-block;

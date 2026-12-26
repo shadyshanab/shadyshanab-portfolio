@@ -1,4 +1,6 @@
 import React, { useEffect, useRef } from "react";
+import { useI18n } from "@/i18n/I18nProvider";
+import { Lines } from "@/i18n/Text";
 import { useAppContext } from "@/context/app-context";
 
 const AnimateMouse: React.FC = () => {
@@ -43,7 +45,7 @@ const AnimateMouse: React.FC = () => {
         className={`mouseCursor cursor-inner ${isEnter ? "cursor-big" : ""}`}
         style={{ visibility: "visible" }}
       >
-        <span>View <br/> Demo</span>
+        <span><Lines text={useI18n().t.common.cursor} /></span>
       </div>
     </>
   );

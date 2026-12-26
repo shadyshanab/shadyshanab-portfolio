@@ -30,9 +30,6 @@ import figma_icon from "@/assets/img/skill/figma.png";
 
 
 interface DataType {
-    subtitle: string;
-    title: string;
-    info: string;
     skill_data: {
         tab_id: string;
         items: {
@@ -44,9 +41,6 @@ interface DataType {
 }
 
 export const skill_content: DataType = {
-    subtitle: "Advantage",
-    title: "Skills & tools",
-    info: "The languages, frameworks and tools I use for web, mobile and ERP projects.",
     skill_data: [
         {
             tab_id: "development",

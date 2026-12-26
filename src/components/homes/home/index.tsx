@@ -11,10 +11,11 @@ import SkillAreaHomeOne from "./SkillAreaHomeOne";
 import AwardAreaHomeOne from "./AwardAreaHomeOne";
 import TestimonialAreaHomeOne from "./TestimonialAreaHomeOne";
 import FooterOne from "@/layouts/footers/FooterOne";
+import type { HomeContent } from "./content";
 import BlogAreaHomeThree from "@/components/homes/home-3/BlogAreaHomeThree";
 
 
-const HomeOne = () => {
+const HomeOne = ({ projects, featured, articles }: HomeContent) => {
   return (
       <>
         <HeaderOne />
@@ -29,12 +30,12 @@ const HomeOne = () => {
               <BrandAreaHomeOne />
               <ServiceAreaHomeOne />
               <MarqueeAreaHomeOne />
-              <PortfolioAreaHomeOne />
+              <PortfolioAreaHomeOne projects={projects} featured={featured} />
               <SkillAreaHomeOne />
               <AboutAreaHomeOne />
               <AwardAreaHomeOne style_2={false} />
               <TestimonialAreaHomeOne />
-              <BlogAreaHomeThree/>
+              <BlogAreaHomeThree articles={articles} />
             </main>
             <FooterOne />
           </div>

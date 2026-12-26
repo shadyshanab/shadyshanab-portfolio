@@ -5,8 +5,10 @@ import { gsap } from "gsap";
 export function scrollTextAnimation () {
   if(typeof window !== "undefined") {
    	/* services animation start */
+	// In Arabic the text crosses the page the other way.
+	const way = document.documentElement.dir === 'rtl' ? -1 : 1;
 	gsap.set('.tp-services-bg-text', {
-		x: window.innerWidth / 4
+		x: way * window.innerWidth / 4
 	});
 
 	gsap.timeline({
@@ -19,7 +21,7 @@ export function scrollTextAnimation () {
 		}
 	})
 		.to('.tp-services-bg-text', {
-			x: () => -window.innerWidth / 10
+			x: () => -way * window.innerWidth / 10
 		});
 
 	/* portfolio animation start */

@@ -5,71 +5,27 @@ import Slider from 'react-slick';
 import quote from "@/assets/img/testimonial/quote.svg";
 
 import { gsap } from 'gsap';
+import { fill, localeInfo } from '@/i18n/config';
+import { useI18n } from '@/i18n/I18nProvider';
 
 
 
-interface Testimonial {
-  name: string;
+interface Person {
   /** Shown until there is a photo. */
   initials: string;
   /** A square picture in public/, e.g. /assets/img/testimonial/people/john-samy.jpg */
   photo?: string;
-  role: string;
   company: string;
   linkedin: string;
-  quote: string;
 }
 
-const subtitle = "Testimonials";
-const title = "What my team says";
-const info = "Kind words from the managers and teammates I've worked with";
-
-const testimonials: Testimonial[] = [
-  {
-    name: "Ahmed Elsayed",
-    initials: "AE",
-    photo: "/assets/img/testimonial/people/ahmed-elsayed.webp",
-    role: "CEO at",
-    company: "MeetnTrain",
-    linkedin: "https://www.linkedin.com/in/ahmedtelsayed/",
-    quote: "Shady is truly creative. He builds unique, animated web sections, and he delivers them fast.",
-  },
-  {
-    name: "Khalid El Dhmashawy",
-    initials: "KE",
-    photo: "/assets/img/testimonial/people/khalid-el-dhmashawy.webp",
-    role: "Manager at",
-    company: "MeetnTrain",
-    linkedin: "https://www.linkedin.com/in/khalid-el-dhmashawy/",
-    quote: "Shady works very fast without giving up quality. I find myself thanking him after every release.",
-  },
-  {
-    name: "Omar Alfeky",
-    initials: "OA",
-    photo: "/assets/img/testimonial/people/omar-alfeky.webp",
-    role: "CEO at",
-    company: "EgyCodes",
-    linkedin: "https://www.linkedin.com/in/alfekyomar/",
-    quote: "Shady put great effort into delivering high-quality ERP systems.",
-  },
-  {
-    name: "John Samy",
-    initials: "JS",
-    photo: "/assets/img/testimonial/people/john-samy.webp",
-    role: "Mobile Lead at",
-    company: "MeetnTrain",
-    linkedin: "https://www.linkedin.com/in/johnsamyg/",
-    quote: "Shady is the person I'm most comfortable working with in the company, and he communicates really well.",
-  },
-  {
-    name: "Omar Hanafy",
-    initials: "OH",
-    photo: "/assets/img/testimonial/people/omar-hanafy.webp",
-    role: "Mobile Team at",
-    company: "MeetnTrain",
-    linkedin: "https://www.linkedin.com/in/omar-hanafy/",
-    quote: "Shady is the best person to deal with in the company. He's easy to work with and has great communication skills.",
-  },
+// Their names, roles and words are in src/i18n, in the same order.
+const people_data: Person[] = [
+  { initials: "AE", photo: "/assets/img/testimonial/people/ahmed-elsayed.webp", company: "MeetnTrain", linkedin: "https://www.linkedin.com/in/ahmedtelsayed/" },
+  { initials: "KE", photo: "/assets/img/testimonial/people/khalid-el-dhmashawy.webp", company: "MeetnTrain", linkedin: "https://www.linkedin.com/in/khalid-el-dhmashawy/" },
+  { initials: "OA", photo: "/assets/img/testimonial/people/omar-alfeky.webp", company: "EgyCodes", linkedin: "https://www.linkedin.com/in/alfekyomar/" },
+  { initials: "JS", photo: "/assets/img/testimonial/people/john-samy.webp", company: "MeetnTrain", linkedin: "https://www.linkedin.com/in/johnsamyg/" },
+  { initials: "OH", photo: "/assets/img/testimonial/people/omar-hanafy.webp", company: "MeetnTrain", linkedin: "https://www.linkedin.com/in/omar-hanafy/" },
 ];
 
 
@@ -92,6 +48,9 @@ const slider_b = {
 
 
 const TestimonialAreaHomeOne = ({ style }: any) => {
+  const { locale, t: { testimonials: t } } = useI18n();
+  const { dir } = localeInfo[locale];
+  const testimonials = people_data.map((person, i) => ({ ...person, ...t.people[i] }));
 
   const bg_img = style ? null : "/assets/img/bg/distort-bg.png"
 
@@ -146,10 +105,10 @@ const TestimonialAreaHomeOne = ({ style }: any) => {
                 <div className="tp-testimonial-section-title">
                   <div className="tp-section-title-wrapper tp_text_anim mb-50 text-center">
                     <div className="tp-section-title-inner tp_title_anim p-relative">
-                      <span className="tp-section-subtitle">{subtitle}</span>
-                      <h2 className="tp-section-title">{title}</h2>
+                      <span className="tp-section-subtitle">{t.subtitle}</span>
+                      <h2 className="tp-section-title">{t.title}</h2>
                     </div>
-                    <p>{info}</p>
+                    <p>{t.info}</p>
                   </div>
                 </div>
               </div>
@@ -158,7 +117,8 @@ const TestimonialAreaHomeOne = ({ style }: any) => {
 
           <div className="row">
             <div className="col-xl-12">
-              <div className="tp-testimonial-slider ml-70 mr-70">
+              {/* The slider counts from the left; only the text inside follows the language. */}
+              <div className="tp-testimonial-slider ml-70 mr-70" dir="ltr">
 
                 <Slider
                   {...slider_a}
@@ -170,14 +130,14 @@ const TestimonialAreaHomeOne = ({ style }: any) => {
                   className="tp-testimonial-slider-active swiper-container"
                 >
                   {testimonials.map((item) => (
-                    <div key={item.linkedin} className="swiper-slide">
+                    <div key={item.linkedin} className="swiper-slide" dir={dir}>
                       <div className="tp-testimonial-item theme-bg-2"
                         style={{ backgroundImage: 'url(/assets/img/testimonial/bg-distort.png)' }}>
                         <div className="tp-testimonial-quote">
                           <Image src={quote} alt="" />
                         </div>
                         <div className="tp-testimonial-content">
-                          <p>“{item.quote}”</p>
+                          <p>{fill(t.quote, { text: item.quote })}</p>
                         </div>
                       </div>
                     </div>
@@ -197,7 +157,7 @@ const TestimonialAreaHomeOne = ({ style }: any) => {
                     className="tp-testimonial-nav swiper-container"
                   >
                     {testimonials.map((item) => (
-                      <div key={item.linkedin} className="swiper-slide">
+                      <div key={item.linkedin} className="swiper-slide" dir={dir}>
                         <div
                           className="tp-testimonial-user-item d-flex justify-content-center align-items-center">
                           <div className="tp-testimonial-user-thumb">
@@ -207,7 +167,7 @@ const TestimonialAreaHomeOne = ({ style }: any) => {
                           </div>
                           <div className="tp-testimonial-user-content">
                             <h3 className="tp-testimonial-user-title">
-                              <a href={item.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${item.name} on LinkedIn`}>
+                              <a href={item.linkedin} target="_blank" rel="noopener noreferrer" aria-label={fill(t.linkedin, { name: item.name })}>
                                 {item.name} <i className="fa-brands fa-linkedin-in" aria-hidden="true"></i>
                               </a>
                             </h3>

@@ -1,12 +1,15 @@
-
-
+'use client';
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/i18n/LocaleLink';
+import { useI18n } from '@/i18n/I18nProvider';
 import DownArrowIcon from '@/svg/home-3/DownArrowIcon';
 import Image from 'next/image';
-import { articlePath, articles, formatDate } from "@/data/articles";
+import { articlePath } from "@/data/articles";
+import { formatDate } from "@/i18n/config";
+import type { HomeContent } from "../home/content";
 
-const BlogAreaHomeThree = () => {
+const BlogAreaHomeThree = ({ articles }: Pick<HomeContent, 'articles'>) => {
+  const { locale, t: { blogArea: t } } = useI18n();
   return (
     <>
       <div className="tp-blog-3__area theme-bg-2 pt-320 pb-50 fix">
@@ -15,13 +18,13 @@ const BlogAreaHomeThree = () => {
             <div className="row align-items-end">
               <div className="col-xl-6 col-lg-8 col-md-8">
                 <div className="tp-blog-3__title-box">
-                  <h2 className="tp-section-title-3 tp_title_anim">Articles & Publications</h2>
+                  <h2 className="tp-section-title-3 tp_title_anim">{t.title}</h2>
                 </div>
               </div>
               <div className="col-xl-6 col-lg-4 col-md-4">
                 <div className="tp-blog-3__btn text-start text-md-end">
                   <Link className="tp-btn-black-lg" href="/blog">
-                    <span className="text"> View All Posts</span>
+                    <span className="text"> {t.all}</span>
                     <span className="icon">
                       <DownArrowIcon />
                     </span>
@@ -43,7 +46,7 @@ const BlogAreaHomeThree = () => {
                         <span>{item.category}</span>
                       </div>
                       <div className="tp-blog-3__meta">
-                        <span>{formatDate(item.published)}</span>
+                        <span>{formatDate(locale, item.published)}</span>
                       </div>
                     </div>
                   </div>

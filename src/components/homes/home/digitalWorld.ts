@@ -80,7 +80,7 @@ function drawApp(image?: HTMLImageElement) {
   return canvas;
 }
 
-export function createDigitalWorld(canvas: HTMLCanvasElement, opts: { ribbon: string; font: string; theme: WorldTheme; lite?: boolean }) {
+export function createDigitalWorld(canvas: HTMLCanvasElement, opts: { ribbon: string; rtl?: boolean; font: string; theme: WorldTheme; lite?: boolean }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 140);
@@ -222,6 +222,8 @@ export function createDigitalWorld(canvas: HTMLCanvasElement, opts: { ribbon: st
     ctx.clearRect(0, 0, 4096, 128);
     ctx.fillStyle = color;
     ctx.textBaseline = 'middle';
+    ctx.direction = opts.rtl ? 'rtl' : 'ltr';
+    ctx.textAlign = 'left';
     ctx.font = `700 104px ${opts.font}`;
     // Fit exactly once around the ring.
     ctx.save();
@@ -306,7 +308,8 @@ export function createDigitalWorld(canvas: HTMLCanvasElement, opts: { ribbon: st
       item.position.y = y + drift;
       if (mirror) mirror.position.y = 2 * FLOOR - y - drift;
     });
-    ribbonMap.offset.x = -time * 0.018;
+    // The words arrive in reading order.
+    ribbonMap.offset.x = time * (opts.rtl ? 0.018 : -0.018);
     lanes.forEach((lane, i) => {
       matrix.setPosition(lane.x, lane.y, 10 - ((lane.z + time * lane.speed) % 110));
       streams.setMatrixAt(i, matrix);

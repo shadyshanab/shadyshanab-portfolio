@@ -4,78 +4,33 @@ import { CopyRight } from '@/components/common/SocialLinks';
 import BehanceIconFooter from '@/svg/home/FooterIcons/BehanceIconFooter';
 import GoogleIconFooter from '@/svg/home/FooterIcons/GoogleIconFooter';
 import InstagramIconFooter from '@/svg/home/FooterIcons/InstagramIconFooter';
-import Link from 'next/link';
+import Link from '@/i18n/LocaleLink';
+import { useI18n } from '@/i18n/I18nProvider';
 import Linkedin from "@/svg/icons/Linkedin";
 import Github from "@/svg/icons/Github";
 import { site } from "@/config/site";
-import { servicePath, services } from "@/data/services";
+import { servicePath } from "@/data/services";
+import { Lines } from "@/i18n/Text";
 
 
-interface DataType {
-  title: string;
-  title_2: React.JSX.Element;
-  btn_text_1: string;
-  btn_text_2: string;
-  footer_data: {
-    id: number;
-    name: string;
-    user_name: string;
-    icon: React.JSX.Element;
-    link: string;
-  }[];
-}
-
-const footer_content: DataType = {
-  title: "Let's talk about the next big thing",
-  title_2: <>Let's talk about <br /> the next big thing</>,
-  btn_text_1: 'Write a Message',
-  btn_text_2: 'Discuss Project',
-  footer_data: [
-    {
-      id: 1,
-      name: "LinkedIn",
-      user_name: "in/shadyshanab",
-      icon: <Linkedin width={'20'} height={'20'}/>,
-      link: site.linkedin
-    },
-    {
-      id: 2,
-      name: "GitHub",
-      user_name: "@shadyshanab",
-      icon: <Github fill={"#000"}/>,
-        link: site.github,
-    },
-      {
-          id: 3,
-          name: "Email",
-          user_name: site.email,
-          icon: <GoogleIconFooter />,
-            link: `mailto:${site.email}`,
-      },
-  ]
-}
-
-// The header has no menu, so this is how visitors and search engines reach every page.
-const footer_links = [
-  { href: '/', name: 'Home' },
-  { href: '/about', name: 'About' },
-  ...services.map(({ slug, name }) => ({ href: servicePath(slug), name })),
-  { href: '/blog', name: 'Blog' },
-  { href: '/contact', name: 'Contact' },
-];
-
-const { btn_text_1, btn_text_2, title_2, footer_data } = footer_content
-
-
-
-
+const contacts = [
+  { key: 'linkedin', user_name: "in/shadyshanab", icon: <Linkedin width={'20'} height={'20'}/>, link: site.linkedin },
+  { key: 'github', user_name: "@shadyshanab", icon: <Github fill={"#000"}/>, link: site.github },
+  { key: 'email', user_name: site.email, icon: <GoogleIconFooter />, link: `mailto:${site.email}` },
+] as const;
 
 const FooterOne = ({ style }: any) => {
   const bg_img = style ? "/assets/img/footer/overly-bg-2.png" : "/assets/img/skill/bg-distort.png";
+  const { t: { common, footer: t }, services } = useI18n();
 
-
-
-
+  // The header has no menu, so this is how visitors and search engines reach every page.
+  const footer_links = [
+    { href: '/', name: common.home },
+    { href: '/about', name: common.about },
+    ...services.map(({ slug, name }) => ({ href: servicePath(slug), name })),
+    { href: '/blog', name: common.blog },
+    { href: '/contact', name: common.contact },
+  ];
 
   return (
     <>
@@ -96,7 +51,7 @@ const FooterOne = ({ style }: any) => {
               <div className="row">
                 <div className="col-xl-12">
                   <div className="tp-footer-content text-center">
-                    <h2 className={`tp-footer-title ${style ? "" : "big"} tp_title_anim`}>{title_2}</h2>
+                    <h2 className={`tp-footer-title ${style ? "" : "big"} tp_title_anim`}><Lines text={t.title} /></h2>
                   </div>
                 </div>
               </div>
@@ -107,16 +62,16 @@ const FooterOne = ({ style }: any) => {
                       <div className="tp-footer-btn text-center">
                         <Link className="tp-btn-white-xl w-100" href="/contact">
                           <div>
-                            <span>Discuss Project</span>
+                            <span>{t.discuss}</span>
                           </div>
                         </Link>
                       </div>
                     </div>
                     <div className="col-xl-6 col-lg-6 col-md-6">
                       <div className="tp-footer-btn text-center">
-                        <a className="tp-btn-grey-xl w-100" target="_blank" href="mailto:shadyshanab.apps@gmail.com">
+                        <a className="tp-btn-grey-xl w-100" target="_blank" href={`mailto:${site.email}`}>
                           <div>
-                            <span>Write a Message</span>
+                            <span>{t.write}</span>
                           </div>
                         </a>
                       </div>
@@ -128,9 +83,9 @@ const FooterOne = ({ style }: any) => {
                   <div className="row">
                     <div className="col-xl-6 col-lg-6 col-md-6">
                       <div className="tp-footer-btn text-center ">
-                        <a className="tp-btn-green w-100" href="mailto:shadyshanab.apps@gmail.com">
+                        <a className="tp-btn-green w-100" href={`mailto:${site.email}`}>
                           <div>
-                            <span>{btn_text_1}</span>
+                            <span>{t.write}</span>
                           </div>
                         </a>
                       </div>
@@ -139,7 +94,7 @@ const FooterOne = ({ style }: any) => {
                       <div className="tp-footer-btn text-center ">
                         <Link className="tp-btn-white-xl w-100" href="/contact">
                           <div>
-                            <span>{btn_text_2}</span>
+                            <span>{t.discuss}</span>
                           </div>
                         </Link>
                       </div>
@@ -149,14 +104,14 @@ const FooterOne = ({ style }: any) => {
               }
 
               <div className="row gx-50">
-                {footer_data.map((item, index) => (
+                {contacts.map((item, index) => (
                   <div key={index} className="col-xl-4 col-lg-4 col-md-6" style={{ marginBottom: "30px" }}>
                     <a href={item.link} target="_blank" rel="me noopener">
                       <div className="tp-footer-social-item d-flex align-items-center justify-content-between">
                         <span className="tp-footer-anim-border"></span>
                         <div className="tp-footer-social-text z-index-1">
-                          <span className="child-1">{item.name}</span>
-                          <span className="child-2">{item.user_name}</span>
+                          <span className="child-1">{t[item.key]}</span>
+                          <span className="child-2" dir="ltr">{item.user_name}</span>
                         </div>
                         <div className="tp-footer-social-icon z-index-1">
                           <span>
@@ -169,7 +124,7 @@ const FooterOne = ({ style }: any) => {
                 ))}
               </div>
 
-              <nav className="tp-footer-links" aria-label="Site pages">
+              <nav className="tp-footer-links" aria-label={common.sitePages}>
                 {footer_links.map(({ href, name }) => <Link key={href} href={href}>{name}</Link>)}
               </nav>
             </div>

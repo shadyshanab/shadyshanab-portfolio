@@ -1,13 +1,15 @@
+'use client';
 import Link from "next/link";
 import HeroEmailIcon from "@/svg/home/HeroIcons/HeroEmailIcon";
 import Linkedin from "@/svg/icons/Linkedin";
 import Github from "@/svg/icons/Github";
 import { site } from "@/config/site";
+import { useI18n } from "@/i18n/I18nProvider";
 
 // hero 01 social links
 interface HeroDataType {
   id: number;
-  name: string;
+  name: 'linkedin' | 'email' | 'github';
   link: string;
   icon: React.JSX.Element;
 }
@@ -15,32 +17,33 @@ interface HeroDataType {
 const hero_social_data: HeroDataType[] = [
   {
     id: 1,
-    name: "Shady Shanab on LinkedIn",
+    name: 'linkedin',
     link: site.linkedin,
     icon: <Linkedin />,
   },
   {
     id: 2,
-    name: "Email Shady Shanab",
+    name: 'email',
     link: `mailto:${site.email}`,
     icon: <HeroEmailIcon />,
   },
   {
     id: 3,
-    name: "Shady Shanab on GitHub",
+    name: 'github',
     link: site.github,
     icon: <Github />,
   }
 ]
 
 export const HeroSocialLinks = () => {
+  const { t: { social } } = useI18n();
   return (
     <>
       {hero_social_data.map((h_item, h_index) => (
         <Link
           key={h_index}
           href={h_item.link}
-          aria-label={h_item.name}
+          aria-label={social[h_item.name]}
           rel="me noopener"
           target="_blank">
           {h_item.icon}

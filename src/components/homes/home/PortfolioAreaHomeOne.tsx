@@ -1,30 +1,24 @@
 'use client'
-import Link from 'next/link';
+import Link from '@/i18n/LocaleLink';
+import { useI18n } from '@/i18n/I18nProvider';
 import Image from 'next/image';
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from '@/plugins';
-import { allProjects } from '@/data/portfolio-data';
-import { featuredProjects } from '@/data/featured-projects';
+import type { HomeContent } from './content';
 import { pinStage } from '@/utils/pinStage';
 import RitghtArrowIconPortfolio from '@/svg/home/PortfolioIcons/RitghtArrowIconPortfolio';
 import s from './PortfolioAreaHomeOne.module.scss';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const portfolio_content = {
-  subtitle: 'Project',
-  title: 'Latest projects',
-  index_title: 'All projects',
-  link_text: 'View Project',
-};
-const { subtitle, title, index_title, link_text } = portfolio_content;
-const projects = Object.values(allProjects);
-const total = featuredProjects.length;
 // Small local thumbnails, so the hover preview appears at once.
 const thumb = (id: string) => `/assets/img/projects/thumbs/${id}.webp`;
 
-const PortfolioAreaHomeOne = () => {
+const PortfolioAreaHomeOne = ({ projects, featured }: Pick<HomeContent, 'projects' | 'featured'>) => {
+  const { t: { portfolio: t, tags } } = useI18n();
+  const byId = Object.fromEntries(projects.map((project) => [project.id, project]));
+  const total = featured.length;
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -84,7 +78,7 @@ const PortfolioAreaHomeOne = () => {
       return release;
     });
     return () => mm.revert();
-  }, []);
+  }, [total]);
 
   // The index: a picture of the hovered project follows the pointer.
   useEffect(() => {
@@ -105,19 +99,19 @@ const PortfolioAreaHomeOne = () => {
     };
   }, []);
 
-  const shown = hovered ? allProjects[hovered] : null;
+  const shown = hovered ? byId[hovered] : null;
 
   return (
     <section className={s.area}>
       <header className={s.head}>
-        <p>{subtitle}</p>
-        <h2>{title}</h2>
+        <p>{t.subtitle}</p>
+        <h2>{t.title}</h2>
       </header>
 
       <div ref={track} className={s.track}>
       <div ref={stage} className={s.stage}>
-        {featuredProjects.map(({ id, statement, color, screens, detail, gallery }, i) => {
-          const project = allProjects[id];
+        {featured.map(({ id, statement, color, screens, detail, gallery }, i) => {
+          const project = byId[id];
           const isApp = screens.length > 1;
           return (
             <article key={id} className={s.scene} data-scene style={{ '--brand': color } as React.CSSProperties}>
@@ -127,15 +121,15 @@ const PortfolioAreaHomeOne = () => {
                 <div className={s.copy} data-copy>
                   <p className={s.name}>{project.title} <span>{project.technology}</span></p>
                   <h3>{statement}</h3>
-                  <Link href={`/portfolio-details/${id}`} aria-label={`${link_text}: ${project.title}`}>
-                    {link_text} <RitghtArrowIconPortfolio />
+                  <Link href={`/portfolio-details/${id}`} aria-label={`${t.view}: ${project.title}`}>
+                    {t.view} <RitghtArrowIconPortfolio />
                   </Link>
                 </div>
                 <div className={isApp ? s.phones : s.browser}>
-                  {!isApp && <span className={s.bar} data-device><i /><i /><i /></span>}
+                  {!isApp && <span className={s.bar} dir="ltr" data-device><i /><i /><i /></span>}
                   {screens.map((src, n) => (
                     <div key={src} data-device>
-                      <Image src={src} alt={n ? '' : `${project.title}, ${project.technology} ${project.tag}`} width={isApp ? 400 : 1600} height={isApp ? 867 : 1000} sizes={isApp ? '(max-width: 767px) 34vw, 18vw' : '(max-width: 767px) 90vw, 50vw'} />
+                      <Image src={src} alt={n ? '' : `${project.title}, ${project.technology} ${tags[project.tag]}`} width={isApp ? 400 : 1600} height={isApp ? 867 : 1000} sizes={isApp ? '(max-width: 767px) 34vw, 18vw' : '(max-width: 767px) 90vw, 50vw'} />
                     </div>
                   ))}
                 </div>
@@ -171,7 +165,7 @@ const PortfolioAreaHomeOne = () => {
       </div>
 
       <div className={s.index}>
-        <h3>{index_title} <sup>{projects.length}</sup></h3>
+        <h3>{t.indexTitle} <sup>{projects.length}</sup></h3>
         <div ref={list} className={s.list} onPointerLeave={() => setHovered(null)}>
           <ul>
             {projects.map((project) => (
@@ -179,7 +173,7 @@ const PortfolioAreaHomeOne = () => {
                 <Link href={`/portfolio-details/${project.id}`} onPointerEnter={() => setHovered(project.id)}>
                   <span className={s.rowTitle}>{project.title}</span>
                   <span>{project.technology}</span>
-                  <span>{project.tag}</span>
+                  <span>{tags[project.tag]}</span>
                   <span>{project.date}</span>
                 </Link>
               </li>

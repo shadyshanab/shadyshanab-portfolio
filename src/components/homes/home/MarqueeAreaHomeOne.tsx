@@ -2,18 +2,11 @@
 import React from 'react';
 import Image from 'next/image';
 import Slider from "react-slick";
+import { useI18n } from '@/i18n/I18nProvider';
+import { localeInfo } from '@/i18n/config';
 
 import smile from '@/assets/img/marquee/smile.svg';
 import stroke from '@/assets/img/marquee/stroke.svg';
-
-const marquee_data = [
-  { text: 'Web', img: smile },
-  { text: 'Shady Shanab', img: stroke },
-  { text: 'Mobile', img: smile },
-  { text: 'Shady Shanab', img: stroke },
-  { text: 'Design', img: smile },
-  { text: 'Shady Shanab', img: stroke },
-]
 
 const setting = {
   speed: 7000,
@@ -57,15 +50,17 @@ const setting = {
 }
 
 const MarqueeAreaHomeOne = () => {
+  const { locale, t } = useI18n();
+  const { dir } = localeInfo[locale];
   return (
     <>
       <div className="tp-marquee-area z-index-5">
         <div className="tp-marquee-wrapper">
-          <div className="tp-marquee-slider fix">
-            <Slider {...setting} className="tp-marquee-slider-active d-flex align-items-center ">
-              {marquee_data.map((item, index) => (
-                <div key={index} className="tp-marquee-item">
-                  <p>{item.text} <Image src={item.img} alt="" /></p>
+          <div className="tp-marquee-slider fix" dir="ltr">
+            <Slider {...setting} rtl={dir === 'rtl'} className="tp-marquee-slider-active d-flex align-items-center ">
+              {t.marquee.map((text, index) => (
+                <div key={index} className="tp-marquee-item" dir={dir}>
+                  <p>{text} <Image src={index % 2 ? stroke : smile} alt="" /></p>
                 </div>
               ))}
             </Slider>
