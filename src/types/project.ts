@@ -7,6 +7,8 @@ export interface ProjectScreen {
 export interface CaseStudy {
     tagline: string;
     role: string;
+    /** Paragraphs: the problem, and what the project set out to do. */
+    challenge?: string[];
     stats: { value: string; label: string }[];
     features: { title: string; text: string }[];
     engineering: { title: string; text: string }[];
@@ -14,6 +16,8 @@ export interface CaseStudy {
     screens: ProjectScreen[];
     /** Shown under the screens heading, e.g. when the screenshots use sample data. */
     screensNote?: string;
+    /** Default: "More of the platform". */
+    relatedHeading?: string;
     related?: { id: string; title: string; text: string; image: string }[];
 }
 

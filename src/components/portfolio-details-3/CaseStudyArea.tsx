@@ -24,8 +24,11 @@ const TextGrid = ({ title, items }: { title: string; items: CaseStudy['features'
 );
 
 const CaseStudyArea = ({ project, caseStudy }: Props) => {
-    // The first screen is the cover, so the gallery starts from the second.
-    const [cover, ...screens] = caseStudy.screens;
+    // Websites open with one wide screen, apps with three phone screens. The gallery shows the rest.
+    const isApp = project.tag === 'mobile app';
+    const covers = caseStudy.screens.slice(0, isApp ? 3 : 1);
+    const screens = caseStudy.screens.slice(covers.length);
+    const [width, height] = isApp ? [900, 1950] : [1600, 1000];
     const facts = [
         ['Role', caseStudy.role],
         ['Date', project.date],
@@ -46,8 +49,12 @@ const CaseStudyArea = ({ project, caseStudy }: Props) => {
                     </div>
                 )}
 
-                <div className={styles.frame}>
-                    <Image src={cover.src} alt={`${project.title}: ${cover.title}`} width={1600} height={1000} sizes="(max-width: 1350px) 100vw, 1350px" preload />
+                <div className={isApp ? styles.phones : undefined}>
+                    {covers.map((cover) => (
+                        <div key={cover.src} className={styles.frame}>
+                            <Image src={cover.src} alt={`${project.title}: ${cover.title}`} width={width} height={height} sizes={isApp ? '(max-width: 767px) 33vw, 300px' : '(max-width: 1350px) 100vw, 1350px'} preload />
+                        </div>
+                    ))}
                 </div>
 
                 <dl className={styles.stats}>
@@ -74,16 +81,25 @@ const CaseStudyArea = ({ project, caseStudy }: Props) => {
                     </div>
                 </section>
 
+                {caseStudy.challenge && (
+                    <section className={styles.section}>
+                        <h2 className={styles.heading}>The challenge</h2>
+                        <div className={styles.grid}>
+                            {caseStudy.challenge.map((text) => <p key={text}>{text}</p>)}
+                        </div>
+                    </section>
+                )}
+
                 <TextGrid title="What it does" items={caseStudy.features} />
 
                 <section className={styles.section}>
                     <h2 className={styles.heading}>Screens</h2>
                     {caseStudy.screensNote && <p className={styles.note}>{caseStudy.screensNote}</p>}
-                    <div className={styles.grid}>
+                    <div className={isApp ? styles.phoneGrid : styles.grid}>
                         {screens.map((screen) => (
                             <figure key={screen.src} className={styles.screen}>
                                 <div className={styles.frame}>
-                                    <Image src={screen.src} alt={`${project.title}: ${screen.title}`} width={1600} height={1000} sizes="(max-width: 767px) 100vw, 1350px" />
+                                    <Image src={screen.src} alt={`${project.title}: ${screen.title}`} width={width} height={height} sizes={isApp ? '(max-width: 767px) 50vw, 300px' : '(max-width: 767px) 100vw, 1350px'} />
                                 </div>
                                 <figcaption>
                                     <strong>{screen.title}</strong>
@@ -105,7 +121,7 @@ const CaseStudyArea = ({ project, caseStudy }: Props) => {
 
                 {caseStudy.related && (
                     <section className={styles.section}>
-                        <h2 className={styles.heading}>More of the platform</h2>
+                        <h2 className={styles.heading}>{caseStudy.relatedHeading ?? 'More of the platform'}</h2>
                         <div className={styles.grid}>
                             {caseStudy.related.map((item) => (
                                 <Link key={item.id} href={`/portfolio-details/${item.id}`} className={styles.related}>

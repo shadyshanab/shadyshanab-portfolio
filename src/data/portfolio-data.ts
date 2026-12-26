@@ -1,11 +1,11 @@
 import {
-    cityStoresList, digitalSalesList, hrList, inventoryList, jewelryList,
-    kemetList, lyceeList, newsList,
+    digitalSalesList, inventoryList, newsList,
     pythonXList, rehailiList, standardErpList,
     veilyaList, venuesDashboardList, venuesList
 } from "@/image-cloudinary-urls/projectsUrlsList";
 import { meetntrain, meetntrainAdmin, meetntrainDashboard } from "@/data/meetntrain-data";
 import { alsaadKeys } from "@/data/alsaad-keys-data";
+import { cityStoresCaseStudy, hrCaseStudy, jewelryCaseStudy, kemetCaseStudy, lyceeCaseStudy } from "@/data/case-studies";
 import type { ProjectData } from "@/types/project";
 
 export const allProjects: Record<string, ProjectData> = {
@@ -35,18 +35,19 @@ export const allProjects: Record<string, ProjectData> = {
         services: ["Product Management", "Purchase Management", "Sales Management", "Inventory Management", "Reports", "Dashboard"],
         description: "Developed an Inventory Management System for NextERP. Implemented modules covering various aspects: Product Management, Purchase Management, Sales Management, Inventory Management, Reports, and Dashboard. Perfect solution for small enterprises to manage their inventory.",
         images: inventoryList,
-        liveLink: "https://github.com/shadyshanabApps/Stock-Management"
+        liveLink: "#" // repository is not public: https://github.com/shadyshanabApps/Stock-Management
     },
     "lycee-balzak-erp": {
         id: "lycee-balzak-erp",
-        title: "Lycee Balzak ERP",
+        title: "Lycée Balzac School ERP",
         technology: "React",
         tag: "website",
         date: "2022",
         client: "Lycée Balzac",
         services: ["Accounting", "Student Management", "Transportation", "Admissions", "Reports"],
-        description: "Developed an efficient ERP system tailored for school management. Implemented modules for Accounting, Journals, Sales, Purchases, Stocks, Reports, Permissions, and Dashboard. Managed school inventory, expenses, and budgets. Streamlined transportation logistics, enhanced student affairs management, utilized data visualization charts for analysis, simplified student admission process, and created an intuitive dashboard for monitoring finances, attendance, transportation, and student performance.",
-        images: lyceeList,
+        description: "A school ERP for Lycée Balzac that runs the whole school in one system: admissions, student records, classes, transportation, stock, purchases, sales and accounting. Each department works in its own area with its own permissions, and a dashboard brings the numbers together for the people who manage the school.",
+        images: lyceeCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: lyceeCaseStudy,
         liveLink: "#" // site is down, restore when back: http://www.school.erp.egycodes.com/
     },
     "standard-erp": {
@@ -63,27 +64,29 @@ export const allProjects: Record<string, ProjectData> = {
     },
     "hr": {
         id: "hr",
-        title: "HR",
+        title: "HR System",
         technology: "React",
         tag: "website",
         date: "2022",
         client: "Standard",
         services: ["Attendance", "Payroll", "Recruitment", "Performance Management", "Leave Management", "Expense Management"],
-        description: "Developed a comprehensive HR system. Implemented modules covering Attendance, Payroll, Recruitment, Performance Management, Time & Attendance, Leave, Expense, Document, Reports, and Dashboard. Full Solution for HR Management.",
-        images: hrList,
-        liveLink: "http://www.hr.egycodes.com/"
+        description: "An HR and payroll system that covers recruitment, contracts, employees, attendance, vacations, loans, rewards, deductions, payroll and evaluations. It handles salaries in Egyptian pounds and euros, and prints salary receipts and payroll reports.",
+        images: hrCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: hrCaseStudy,
+        liveLink: "#" // site is down: http://www.hr.egycodes.com/
     },
     "jewelry": {
         id: "jewelry",
-        title: "Jewelry",
+        title: "Jewelry Store System",
         technology: "React",
         tag: "website",
         date: "2022",
         client: "Jewelry Store",
         services: ["Purchase Management", "Serial Tracking", "Sales Management", "Inventory Management"],
-        description: "Developed a comprehensive Jewelry system for jewelry management. Implemented modules covering Purchase Management, Create and Keep Track of Items Serials, Sales Management, Inventory Management, Reports, and Dashboard. Full Solution for Jewelry Management.",
-        images: jewelryList,
-        liveLink: "http://jewelry.egycodes.com/"
+        description: "A management system for jewelry stores that gives every piece its own serial number and barcode. It covers purchases, refunds, sales, stock and reports, and records the karat, weight, price and photo of each piece.",
+        images: jewelryCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: jewelryCaseStudy,
+        liveLink: "#" // site is down: http://jewelry.egycodes.com/
     },
     "venues": {
         id: "venues",
@@ -95,7 +98,7 @@ export const allProjects: Record<string, ProjectData> = {
         services: ["Venue Discovery", "Booking System", "Event Management"],
         description: "Venues is a website that provides information about venues in UAE, and allows users to book venues for events. It offers a comprehensive solution for venue management, including features for venue discovery, booking, and event management.",
         images: venuesList,
-        liveLink: "https://venues.com/"
+        liveLink: "#" // site is down: https://venues.com/
     },
     "venues-dashboard": {
         id: "venues-dashboard",
@@ -129,8 +132,9 @@ export const allProjects: Record<string, ProjectData> = {
         date: "2023",
         client: "Kemet",
         services: ["Mobile Development", "VR Technology", "Tourism Platform"],
-        description: "Kemet is a mobile app that lets users explore Egypt's most famous landmarks using immersive VR technology, similar to Google Cardboard. The app allows users to showcase top destinations across Egypt's governorates, search and filter places by tourism type, and discover the unique folklores and cultural highlights of each region.",
-        images: kemetList,
+        description: "Kemet is a React Native mobile app for exploring Egypt's most famous landmarks in 360 and VR, with a headset like Google Cardboard or with only a phone. People browse destinations by city and type of tourism, read local folklore and plan a visit, in Arabic or English.",
+        images: kemetCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: kemetCaseStudy,
         liveLink: "#"
     },
     "news-app": {
@@ -153,8 +157,9 @@ export const allProjects: Record<string, ProjectData> = {
         date: "2023",
         client: "Graduation Project",
         services: ["E-commerce", "Local Shopping", "Inventory Management"],
-        description: "Imagine Uber Eats for clothes! It's a mobile app that connects shoppers with nearby boutiques, making it easy to discover and buy trendy apparel from local stores. For stores, the user-friendly dashboard streamlines inventory uploads, helping them showcase their latest offerings to eager fashion enthusiasts.",
-        images: cityStoresList,
+        description: "City Stores is a React Native shopping app that connects people with nearby clothing boutiques. Shoppers browse by shop or by product, read ratings and order from several shops in one basket, while each shop manages its products from its own dashboard.",
+        images: cityStoresCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: cityStoresCaseStudy,
         liveLink: "#"
     },
     "alrehaili": {

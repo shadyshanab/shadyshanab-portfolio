@@ -43,20 +43,12 @@ export const standardErpList = [
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970810/standard7_c5nji4.png",
 ];
 
+// Only screens without employee names or personal details.
 export const hrList = [
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970800/hr1_ztfemk.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970802/hr2_ji3kzx.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970818/hr3_qvi9ue.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970811/hr4_sda0k1.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970824/hr5_wgqufs.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970816/hr6_zgmlov.png",
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970817/hr7_dgg43t.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970803/hr8_lxkzpp.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970803/hr9_eskmjk.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970814/hr10_xbocjy.png",
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970805/hr11_qzhxbl.png",
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970802/hr12_pd1twp.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970820/hr13_dpjtuw.png",
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970813/hr14_gvimr9.png"
 ];
 

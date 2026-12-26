@@ -36,7 +36,7 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 24px;
   margin: 48px 0 0;
   padding: 32px 0;
@@ -90,6 +90,16 @@
   &:first-child { grid-column: 1 / -1; }
 }
 
+// Phone screens are tall, so they sit side by side.
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; gap: clamp(10px, 3vw, 40px); }
+.phoneGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 236px));
+  gap: 40px 32px;
+
+  .screen:first-child { grid-column: auto; }
+}
+
 .related {
   display: block;
   color: inherit;
@@ -100,7 +110,7 @@
 
 @media (max-width: 767px) {
   .area { padding: 130px 0 70px; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats, .phoneGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .overview, .grid { grid-template-columns: minmax(0, 1fr); }
   .overview { gap: 36px; }
   .section { padding-top: 64px; }

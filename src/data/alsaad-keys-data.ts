@@ -30,6 +30,10 @@ export const alsaadKeys: ProjectData = {
     caseStudy: {
         tagline: 'A bilingual car-key store with 7,900+ products, dealer-only pricing and search by photo.',
         role: 'Full Stack Developer',
+        challenge: [
+            'Car keys are hard to shop for. Thousands of them look almost the same, the right one depends on the car, the year and the chip, and many customers do not know the name of what they need. They only have the old key in their hand.',
+            'The store also serves two kinds of customers. Dealers buy wholesale and need their own prices, and retail customers must never see those prices. The website had to make a very large catalog easy to search and keep the two apart.',
+        ],
         stats: [
             { value: '7,900+', label: 'products in the catalog' },
             { value: '100', label: 'car brands covered' },

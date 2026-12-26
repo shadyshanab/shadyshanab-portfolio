@@ -50,16 +50,20 @@ export const meetntrain: ProjectData = {
     date: '2024 - Present',
     client: 'MeetnTrain',
     services: ['Front End Development', 'Payments Integration', 'Technical SEO', 'Performance'],
-    description: 'MeetnTrain is a UAE sports-community platform where people find and book padel, football, basketball, volleyball, badminton and running sessions, and where clubs run their whole business. I build the front end of its three products: the public web app, the organizer dashboard and the internal admin dashboard.',
+    description: 'MeetnTrain is a UAE sports-community platform used by more than 50,000 people. They find and book padel, football, basketball, volleyball, badminton and running sessions, buy memberships and products, and follow their communities, while clubs run their whole business on it. I build the front end of its three products: the public web app, the organizer dashboard and the internal admin dashboard.',
     images: images(webScreens),
     liveLink: 'https://www.meetntrain.com/',
     caseStudy: {
         tagline: 'One sports-community platform, three products: a member web app, an organizer dashboard and an admin dashboard.',
         role: 'Front End Developer',
+        challenge: [
+            'People who want to train with others have to find a session, check that there is a place and pay for it, often in different apps and chats. Clubs have the same problem from the other side, with bookings, members and payments in separate tools.',
+            'MeetnTrain brings both sides together. Members book events, buy memberships and products, and each community has its own page. The web app has to stay fast, easy to find in search and safe with payments while thousands of people use it.',
+        ],
         stats: [
+            { value: '50,000+', label: 'people use it' },
             { value: '700+', label: 'communities on the platform' },
             { value: '3', label: 'products on one shared API' },
-            { value: '950+', label: 'front-end commits' },
             { value: '2024', label: 'building it since' },
         ],
         features: [

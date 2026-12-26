@@ -33,7 +33,7 @@ export const services: Service[] = [
             { title: 'Dashboards', text: 'Reports, tables, charts and permissions for the people who run the business every day.' },
         ],
         proof:
-            'Since 2024 I have built the front end of MeetnTrain, a UAE sports platform with 700+ communities. I also built Alsaad Keys, a store in Arabic and English with 7,900+ products, from the database to deployment.',
+            'Since 2024 I have built the front end of MeetnTrain, a UAE sports platform with 50,000+ users and 700+ communities. I also built Alsaad Keys, a store in Arabic and English with 7,900+ products, from the database to deployment.',
         projects: ['meetntrain', 'alsaad-keys', 'venues', 'digital-sales'],
         stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Redux Toolkit', 'TanStack Query', 'PostgreSQL', 'Stripe', 'WordPress', 'Shopify', 'AWS'],
         questions: [
