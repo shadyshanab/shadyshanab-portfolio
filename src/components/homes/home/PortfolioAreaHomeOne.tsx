@@ -23,7 +23,6 @@ const projects = Object.values(allProjects);
 const total = featuredProjects.length;
 // Small local thumbnails, so the hover preview appears at once.
 const thumb = (id: string) => `/assets/img/projects/thumbs/${id}.webp`;
-const pad = (n: number) => String(n).padStart(2, '0');
 
 const PortfolioAreaHomeOne = () => {
   const track = useRef<HTMLDivElement>(null);
@@ -66,7 +65,6 @@ const PortfolioAreaHomeOne = () => {
           .to(part(i - 1, 'device'), { yPercent: -14 }, at)
           .fromTo(part(i, 'copy'), { yPercent: 60 }, { yPercent: 0, ease: 'power2.out' }, at + 0.1)
           .fromTo(part(i, 'device'), { yPercent: 38 }, { yPercent: 0, stagger: 0.05, ease: 'power2.out' }, at + 0.1)
-          .to('[data-count]', { yPercent: (-100 / total) * i, duration: 0.6 }, at + 0.2)
           .set(scenes[i - 1], { visibility: 'hidden' }, at + 1);
       }
       tl.to({}, { duration: 0.15 });
@@ -168,13 +166,7 @@ const PortfolioAreaHomeOne = () => {
             </article>
           );
         })}
-        <div className={s.seam} aria-hidden="true">
-          <span className={s.rail}><i data-progress /></span>
-          <span className={s.count}>
-            <span data-count>{featuredProjects.map(({ id }, i) => <b key={id}>{pad(i + 1)}</b>)}</span>
-          </span>
-          <span className={s.scroll}>Scroll</span>
-        </div>
+        <div className={s.seam} aria-hidden="true"><i data-progress /></div>
       </div>
       </div>
 

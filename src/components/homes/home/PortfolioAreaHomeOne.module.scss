@@ -64,7 +64,7 @@
   display: flex;
   align-items: center;
   gap: var(--gap);
-  padding: 0 clamp(16px, 1.7vw, 32px) 0 62px; // clears the counter on the seam
+  padding: 0 clamp(16px, 1.7vw, 32px);
 
   > div { display: grid; flex: 1; gap: var(--gap); min-width: 0; }
   figure { position: relative; margin: 0; overflow: hidden; border-radius: clamp(10px, 1vw, 18px); background: rgba(255, 255, 255, 0.08); }
@@ -153,43 +153,20 @@
   img { display: block; width: 100%; height: auto; border-radius: clamp(13px, 1.5vw, 27px); }
 }
 
+// How far through the projects you are, drawn along the line between the halves.
 .seam {
   position: absolute;
   z-index: 2;
-  top: 50%;
+  top: 0;
   left: var(--split);
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  width: 92px;
-  margin-left: -46px;
-  padding: 18px 0 16px;
-  border-radius: 46px;
-  background: #101010;
-  color: #fff;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-.rail {
   width: 3px;
-  height: 58px;
-  border-radius: 3px;
+  height: 100%;
+  margin-left: -1.5px;
   background: rgba(255, 255, 255, 0.2);
-  overflow: hidden;
+  pointer-events: none;
 
   i { display: block; height: 100%; background: #bce70c; transform-origin: 50% 0; }
 }
-.count {
-  height: 34px;
-  overflow: hidden;
-  font-size: 28px;
-  line-height: 34px;
-  font-variant-numeric: tabular-nums;
-
-  > span, b { display: block; }
-  b { font-weight: 700; }
-}
-.scroll { font-size: 13px; line-height: 1; opacity: 0.75; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---------- every project ---------- */
@@ -248,8 +225,8 @@
   .copy { padding-top: 8.5svh; padding-right: 20px; }
   .copy h3 { margin: 12px 0 16px; }
   .browser, .phones { top: 56%; right: clamp(20px, 4.6vw, 80px); }
-  .seam { top: 66%; left: auto; right: 20px; margin: 0; width: 72px; padding: 14px 0; }
-  .rail { height: 40px; }
+  // The halves are stacked here, so the line is laid on its side and fills left to right.
+  .seam { top: 66%; left: 0; height: 100vw; margin: 0; transform: rotate(-90deg); transform-origin: 0 0; }
   .index { padding-top: 80px; }
   .list a { grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; font-size: 14px; }
   .list a span:nth-child(3) { display: none; }

@@ -162,11 +162,11 @@ const ServiceAreaHomeOne = () => {
                         <Image src={shape_1} alt="" />
                       </span>
                     </p>
-                    <p data-tp-throwable-el="">
+                      <p data-tp-throwable-el="">
                       <span className="">
-                        <Image src={shape_2} alt="" />
+                        <Image src={shape_1} alt="" />
                       </span>
-                    </p>
+                      </p>
                   </div>
 
                 </div>
