@@ -1,31 +1,34 @@
 import Link from "next/link";
-import HeroBehanceIcon from "@/svg/home/HeroIcons/HeroBehanceIcon";
 import HeroEmailIcon from "@/svg/home/HeroIcons/HeroEmailIcon";
-import HeroGoogleIcon from "@/svg/home/HeroIcons/HeroGoogleIcon";
 import Linkedin from "@/svg/icons/Linkedin";
 import Github from "@/svg/icons/Github";
+import { site } from "@/config/site";
 
 // hero 01 social links
 interface HeroDataType {
   id: number;
+  name: string;
   link: string;
-  icon: JSX.Element;
+  icon: React.JSX.Element;
 }
 
 const hero_social_data: HeroDataType[] = [
   {
     id: 1,
-    link: "https://www.linkedin.com/in/shadyshanab/",
+    name: "Shady Shanab on LinkedIn",
+    link: site.linkedin,
     icon: <Linkedin />,
   },
   {
     id: 2,
-    link: "https://www.google.com",
-    icon: <HeroGoogleIcon />,
+    name: "Email Shady Shanab",
+    link: `mailto:${site.email}`,
+    icon: <HeroEmailIcon />,
   },
   {
     id: 3,
-    link: "https://github.com/shadyshanab",
+    name: "Shady Shanab on GitHub",
+    link: site.github,
     icon: <Github />,
   }
 ]
@@ -37,6 +40,8 @@ export const HeroSocialLinks = () => {
         <Link
           key={h_index}
           href={h_item.link}
+          aria-label={h_item.name}
+          rel="me noopener"
           target="_blank">
           {h_item.icon}
         </Link>
@@ -94,7 +99,7 @@ export const HeroSocialLinksHomeThree = () => {
 
 // copy right text
 type copy_right_text_type = {
-  copy_right?: JSX.Element;
+  copy_right?: React.JSX.Element;
   copy_rigth_2?: string;
 }
 

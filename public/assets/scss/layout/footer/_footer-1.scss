@@ -291,3 +291,21 @@
         }
     }
 }
+.tp-footer-links{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 28px;
+    margin-top: 30px;
+    & a{
+        font-size: 16px;
+        color: var(--tp-common-white);
+        &:hover, &:focus-visible{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+    }
+}
+html[tp-theme="tp-theme-light"] .tp-footer-links a{
+    color: var(--tp-common-black);
+}

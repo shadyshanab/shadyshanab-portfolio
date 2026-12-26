@@ -1,34 +1,21 @@
-// src/app/contact/page.tsx
+import type { Metadata } from 'next';
 import Contact from '@/components/contact';
+import JsonLd from '@/components/seo/JsonLd';
 import Wrapper from '@/layouts/Wrapper';
+import { breadcrumbSchema, pageMetadata, personSchema } from '@/lib/seo';
 import React from 'react';
 
-const siteUrl = process.env.SITE_URL || 'https://shadyshanab.tech';
-
-export const metadata = {
-    title: 'Contact — Shady Shanab',
+export const metadata: Metadata = pageMetadata({
+    title: 'Contact: Hire a Web, Mobile or ERP Developer',
     description:
-        'Get in touch for web and mobile app development, UI/UX and performance optimization.',
-    alternates: { canonical: `${siteUrl}/contact` },
-    openGraph: {
-        title: 'Contact — Shady Shanab',
-        description:
-            'Hire a Next.js, React, React Native developer and UX designer.',
-        url: `${siteUrl}/contact`,
-        siteName: 'Shady Shanab — Portfolio',
-        type: 'website'
-    },
-    twitter: {
-        card: 'summary',
-        title: 'Contact — Shady Shanab',
-        description: 'Let’s discuss your project.'
-    },
-    robots: { index: true, follow: true }
-};
+        'Tell me about your website, mobile app, ERP system or UX project. Email Shady Shanab, a developer and designer in Cairo, Egypt, or connect on LinkedIn.',
+    path: '/contact',
+});
 
 const index = () => (
     <Wrapper>
         <Contact />
+        <JsonLd graph={[personSchema, breadcrumbSchema([{ name: 'Contact', path: '/contact' }])]} />
     </Wrapper>
 );
 

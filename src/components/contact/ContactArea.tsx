@@ -22,13 +22,13 @@ interface DataType {
 
 
 const contact_content: DataType = {
-  subtitle: "Contact Us",
+  subtitle: "Contact Me",
   title_1: "Let’s Talk",
   title_2: "About your Project",
   email: "shadyshanab.apps@gmail.com",
   mail_text: <>Interested in working with me? Submit your <br /> project inquiry using the form below.</>,
   categorys: [
-    { id: "branding", title: "Branding" },
+    { id: "erp_system", title: "ERP System" },
     { id: "web_design", title: "Web Design" },
     { id: "app_design", title: "App Design" },
     { id: "logo", title: "Logo" },
@@ -53,7 +53,7 @@ const {
 const ContactArea = () => {
 
 
-  const [selectedCategories, setSelectedCategories] = useState<number[]>([2, 5]);
+  const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
   // Function to toggle the selection of a category
   const toggleSelection = (id: number) => {
     if (selectedCategories.includes(id)) {
@@ -74,16 +74,16 @@ const ContactArea = () => {
                 <div className="col-xl-9 col-lg-10">
                   <div className="contact-inner__top-section-title-box mb-70">
                     <span className="contact-inner__subtitle">{subtitle}</span>
-                    <h4 className="contact-inner__title tp-char-animation tp-hero-3__content">{title_1} {' '}
-                      <span><Image src={contact_img} alt="image-here" /></span> <br />
+                    <h1 className="contact-inner__title tp-char-animation tp-hero-3__content">{title_1} {' '}
+                      <span><Image src={contact_img} alt="" /></span> <br />
                       {title_2}
-                    </h4>
+                    </h1>
                   </div>
                 </div>
                 <div className="col-xl-3 col-lg-2 d-none d-sm-block text-end">
                   <div className="contact-inner__shape-1 text-center text-lg-end">
-                    <Image className="flower-img" src={contact_flower_img_1} alt="image-here" />
-                    <Image className="flower-text" src={contact_flower_img_2} alt="image-here" />
+                    <Image className="flower-img" src={contact_flower_img_1} alt="" />
+                    <Image className="flower-text" src={contact_flower_img_2} alt="" />
                   </div>
                 </div>
               </div>
@@ -106,7 +106,7 @@ const ContactArea = () => {
             <div className="row">
               <div className="col-xl-12">
                 <div className="contact-inner__category mb-85">
-                  <h4 className="contact-inner__category-title">I'm interested in...</h4>
+                  <h2 className="contact-inner__category-title">I'm interested in...</h2>
                   <div className="contact-inner__category-wrapper">
                     {categorys.map((item, index) => (
                       <label key={index}
@@ -123,7 +123,7 @@ const ContactArea = () => {
                 </div>
               </div>
             </div>
-            <ContactForm />
+            <ContactForm interests={selectedCategories.map((index) => categorys[index].title)} />
           </div>
         </div>
       </div>

@@ -46,7 +46,7 @@ interface DataType {
 export const skill_content: DataType = {
     subtitle: "Advantage",
     title: "Skills & tools",
-    info: "For those who know what they're looking for..",
+    info: "The languages, frameworks and tools I use for web, mobile and ERP projects.",
     skill_data: [
         {
             tab_id: "development",

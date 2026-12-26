@@ -1,7 +1,7 @@
 
 
 import {gsap} from 'gsap'
-import {WebGL} from "@/plugins"
+import WebGL from "../../public/assets/plugins/webgl.js"
 
 const testTest = () => {
   if (typeof window !== 'undefined') {

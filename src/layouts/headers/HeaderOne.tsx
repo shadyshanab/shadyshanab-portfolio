@@ -1,11 +1,15 @@
 'use client';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import UseThemeCheck from '@/hooks/UseThemeCheck';
 import light_logo from "@/assets/img/logo/whitelogo.png";
 import dark_logo from "@/assets/img/logo/darklogo.png";
 import Image from 'next/image';
+import { site } from '@/config/site';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const HeaderOne = () => {
   const [showCanvas, setShowCanvas] = useState<boolean>(false);
@@ -32,26 +36,26 @@ const HeaderOne = () => {
 
 
   // sticky header
-  const [lastScrollTop, setLastScrollTop] = useState(0);
+  const lastScrollTop = useRef(0); // a ref, so scrolling doesn't re-render the header
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollTop = window.scrollY;
 
-      if (currentScrollTop > lastScrollTop) {
+      if (currentScrollTop > lastScrollTop.current) {
         document.querySelector('.tp-int-menu')?.classList.remove('tp-header-pinned');
       } else if (currentScrollTop <= 500) {
         document.querySelector('.tp-int-menu')?.classList.remove('tp-header-pinned');
       } else {
         document.querySelector('.tp-int-menu')?.classList.add('tp-header-pinned');
       }
-      setLastScrollTop(currentScrollTop);
+      lastScrollTop.current = currentScrollTop;
     };
     window.addEventListener('scroll', handleScroll);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [lastScrollTop]);
+  }, []);
 
 
 
@@ -66,10 +70,10 @@ const HeaderOne = () => {
               <div className="col-xl-2 col-lg-2 col-md-5 col-6">
                 <div className="logo">
                   <Link className="logo-white" href="/">
-                    <Image style={{ width: '70px', height: 'auto' }} src={dark_logo} alt="logo" />
+                    <Image style={{ width: '70px', height: 'auto' }} src={dark_logo} alt="Shady Shanab, home" />
                   </Link>
                   <Link className="logo-black" href="/">
-                    <Image style={{ width: '70px', height: 'auto' }} src={light_logo} alt="logo" />
+                    <Image style={{ width: '70px', height: 'auto' }} src={light_logo} alt="Shady Shanab, home" />
                   </Link>
 
     {/*              /!* Light theme logo *!/*/}
@@ -196,7 +200,7 @@ const HeaderOne = () => {
                   </div>
 
                   <div className="tp-header-cv ml-10">
-                    <a className="tp-header-cv-btn" href="assets/img/cv/Shady_Elsayed_CV.pdf">
+                    <a className="tp-header-cv-btn" href={site.cv} aria-label="Download my CV">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
                         <path d="M1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8" stroke="currentColor"
@@ -231,10 +235,10 @@ const HeaderOne = () => {
 
                 <div className="logo">
                     <Link className="logo-white" href="/">
-                        <Image style={{ width: '70px', height: 'auto' }} src={dark_logo} alt="logo" />
+                        <Image style={{ width: '70px', height: 'auto' }} src={dark_logo} alt="Shady Shanab, home" />
                     </Link>
                     <Link className="logo-black" href="/">
-                        <Image style={{ width: '70px', height: 'auto' }} src={light_logo} alt="logo" />
+                        <Image style={{ width: '70px', height: 'auto' }} src={light_logo} alt="Shady Shanab, home" />
                     </Link>
                 </div>
 
@@ -299,7 +303,7 @@ const HeaderOne = () => {
                     </label>
                   </div>
                   <div className="tp-header-cv ml-10">
-                    <a className="tp-header-cv-btn" href="assets/img/cv/Shady_Elsayed_CV.pdf">
+                    <a className="tp-header-cv-btn" href={site.cv} aria-label="Download my CV">
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
                         <path d="M1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8" stroke="currentColor"

@@ -47,6 +47,11 @@
             position: relative;
             overflow: hidden;
             height: 630px;
+            // Next to the accordion: as tall as it, so the pieces land at the bottom of the section.
+            @media (min-width: 992px) {
+                height: auto;
+                min-height: 630px;
+            }
             pointer-events: none;
             margin-right: 30px;
             @media #{$xs}{

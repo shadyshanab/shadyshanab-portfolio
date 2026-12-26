@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { animationCreate } from "@/utils/utils";
 import { throwableAnimation } from "@/utils/throwableAnimation";
 import ScrollToTop from "@/components/common/ScrollToTop";
@@ -45,7 +45,8 @@ const Wrapper = ({ children }: any) => {
     return () => clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
+  // Layout effect: the smoother must exist before any section creates a pinned ScrollTrigger.
+  useLayoutEffect(() => {
     if (typeof window !== "undefined") {
       ScrollSmoother.create({
         smooth: 1.35,

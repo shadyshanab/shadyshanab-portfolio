@@ -1,0 +1,265 @@
+.area {
+  --ink: #fff;
+  --soft: rgba(255, 255, 255, 0.66);
+  --line: rgba(255, 255, 255, 0.16);
+  --accent: #bce70c;
+  --split: 58%;
+
+  position: relative;
+  z-index: 1;
+  padding: 160px 0 120px;
+  color: var(--ink);
+  font-family: var(--tp-ff-dm, 'DM Sans', sans-serif);
+
+  h2, h3, p { margin: 0; color: inherit; font-family: inherit; }
+}
+:global(html[tp-theme="tp-theme-light"]) .area {
+  --ink: #171718;
+  --soft: rgba(23, 23, 24, 0.68);
+  --line: rgba(23, 23, 24, 0.16);
+  --accent: #115061;
+}
+
+.head {
+  padding: 0 clamp(20px, 4.6vw, 80px) 56px;
+
+  p { font: 600 clamp(20px, 1.8vw, 28px) / 1.4 'EB Garamond', serif; color: var(--accent); }
+  h2 { font-size: clamp(46px, 9.6vw, 176px); font-weight: 700; line-height: 1; letter-spacing: -0.055em; }
+}
+
+/* ---------- pinned scenes ---------- */
+.stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+// Touch screens: the browser itself holds the stage (see utils/pinStage).
+.track[data-native] {
+  height: calc(max(100lvh, 560px) + var(--screens) * 100svh);
+
+  .stage { position: sticky; top: 0; height: 100lvh; }
+}
+.scene { position: absolute; inset: 0; color: #fff; }
+.story, .detail { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+.fill, .slide { position: absolute; inset: 0; }
+// The half stays put and clips; the slide moves inside it.
+.slide { overflow: hidden; background: var(--brand); }
+.story { left: 0; width: var(--split); }
+.detail {
+  left: var(--split);
+  right: 0;
+
+  img { object-fit: cover; }
+  .slide { background: color-mix(in srgb, var(--brand) 62%, #000); }
+}
+// Phones show one image here, larger screens the gallery.
+.single { display: none; }
+.mosaic, .columns {
+  --gap: clamp(10px, 1vw, 18px);
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0 clamp(16px, 1.7vw, 32px) 0 62px; // clears the counter on the seam
+
+  > div { display: grid; flex: 1; gap: var(--gap); min-width: 0; }
+  figure { position: relative; margin: 0; overflow: hidden; border-radius: clamp(10px, 1vw, 18px); background: rgba(255, 255, 255, 0.08); }
+}
+.mosaic {
+  > div { grid-template-columns: 1fr 1fr; }
+  figure { aspect-ratio: 1; }
+  figure:nth-child(3n + 1) { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  // The small tiles are close-ups, so their text stays readable.
+  figure:not(:nth-child(3n + 1)) img { transform: scale(1.5); }
+}
+.columns {
+  figure { aspect-ratio: 9 / 17; }
+  > div:last-child { margin-top: 24%; }
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(40px, 8.5svh, 96px) clamp(60px, 7vw, 130px) 0 clamp(20px, 4.6vw, 80px);
+
+  h3 { max-width: 17em; margin: 18px 0 24px; font-size: clamp(27px, min(3.3vw, 6svh), 62px); font-weight: 400; line-height: 1.14; letter-spacing: -0.035em; text-wrap: balance; }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 500;
+
+    svg { width: 20px; height: auto; transition: transform 0.35s; }
+    &:hover svg { transform: translateX(6px); }
+    &:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+  }
+}
+.area .name {
+  font-size: clamp(18px, 1.6vw, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+
+  span { margin-left: 10px; font-weight: 400; opacity: 0.8; }
+}
+
+// Websites: a browser window rising out of the bottom edge.
+.browser {
+  position: absolute;
+  top: 54%;
+  left: clamp(20px, 4.6vw, 80px);
+  right: clamp(60px, 7vw, 130px);
+
+  > div { overflow: hidden; }
+  img { display: block; width: 100%; height: auto; }
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 14px 14px 0 0;
+  background: #17200f;
+
+  i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
+  i:first-child { background: #bce70c; }
+}
+// Apps: three phones, the middle one in front.
+.phones {
+  position: absolute;
+  top: 53%;
+  left: clamp(20px, 4.6vw, 80px);
+  right: clamp(60px, 7vw, 130px);
+  display: grid;
+  grid-template-columns: 1fr 1.16fr 1fr;
+  align-items: start;
+  gap: 3%;
+
+  > div {
+    overflow: hidden;
+    border: clamp(4px, 0.5vw, 8px) solid #101010;
+    border-radius: clamp(18px, 2vw, 34px);
+    background: #101010;
+  }
+  > div:not(:nth-child(2)) { margin-top: 13%; }
+  img { display: block; width: 100%; height: auto; border-radius: clamp(13px, 1.5vw, 27px); }
+}
+
+.seam {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: var(--split);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 92px;
+  margin-left: -46px;
+  padding: 18px 0 16px;
+  border-radius: 46px;
+  background: #101010;
+  color: #fff;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.rail {
+  width: 3px;
+  height: 58px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+
+  i { display: block; height: 100%; background: #bce70c; transform-origin: 50% 0; }
+}
+.count {
+  height: 34px;
+  overflow: hidden;
+  font-size: 28px;
+  line-height: 34px;
+  font-variant-numeric: tabular-nums;
+
+  > span, b { display: block; }
+  b { font-weight: 700; }
+}
+.scroll { font-size: 13px; line-height: 1; opacity: 0.75; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- every project ---------- */
+.index {
+  padding: 130px clamp(20px, 4.6vw, 80px) 0;
+
+  h3 { margin-bottom: 36px; font-size: clamp(32px, 4vw, 64px); font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; }
+  sup { top: -0.9em; margin-left: 4px; color: var(--accent); font-size: 0.36em; letter-spacing: 0; }
+}
+.list {
+  position: relative;
+
+  ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  li { list-style: none; border-bottom: 1px solid var(--line); }
+  a {
+    display: grid;
+    grid-template-columns: 2.4fr 1fr 1fr 48px;
+    align-items: baseline;
+    gap: 24px;
+    padding: 17px 0;
+    color: var(--soft);
+    font-size: 16px;
+    transition: padding 0.35s, color 0.35s;
+
+    &:hover, &:focus-visible { padding-left: 22px; color: var(--ink); }
+    span:nth-child(3)::first-letter { text-transform: uppercase; }
+    span:last-child { font-variant-numeric: tabular-nums; }
+  }
+  .rowTitle { color: var(--ink); font-size: clamp(20px, 2vw, 32px); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
+}
+.preview {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 220px;
+  border-radius: 14px;
+  overflow: hidden;
+  opacity: 0;
+  background: #17200f;
+  transition: opacity 0.25s;
+  pointer-events: none;
+
+  &[data-open="true"] { opacity: 1; }
+  img { object-fit: cover; object-position: 50% 0; }
+}
+
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .area { padding: 100px 0 70px; }
+  .head { padding-bottom: 36px; }
+  .story { width: 100%; bottom: 34%; }
+  .detail { left: 0; top: 66%; }
+  .mosaic, .columns { display: none; }
+  .single { display: block; }
+  .copy { padding-top: 8.5svh; padding-right: 20px; }
+  .copy h3 { margin: 12px 0 16px; }
+  .browser, .phones { top: 56%; right: clamp(20px, 4.6vw, 80px); }
+  .seam { top: 66%; left: auto; right: 20px; margin: 0; width: 72px; padding: 14px 0; }
+  .rail { height: 40px; }
+  .index { padding-top: 80px; }
+  .list a { grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; font-size: 14px; }
+  .list a span:nth-child(3) { display: none; }
+  .list a span:last-child { display: none; }
+  .preview { display: none; }
+}
+
+// No pinning: the scenes simply follow one another down the page.
+@media (prefers-reduced-motion: reduce) {
+  .stage { height: auto; overflow: visible; }
+  .scene { position: relative; height: 100svh; min-height: 560px; }
+  .seam { display: none; }
+}

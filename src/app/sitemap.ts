@@ -1,41 +1,21 @@
 import { MetadataRoute } from 'next'
+import { absolute, site } from '@/config/site'
+import { articlePath, articles } from '@/data/articles'
 import { allProjects } from '@/data/portfolio-data'
-import blog_data from '@/data/BlogData'
+import { servicePath, services } from '@/data/services'
 
+// No lastModified on pages without a real date: search engines stop trusting made-up ones.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://shadyshanab.tech'
-
-  // Static routes
-  const routes = [
-    '',
-    '/contact',
-    '/blog',
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: route === '' ? 1 : 0.8,
-  }))
-
-  // Dynamic portfolio routes
-  const portfolioRoutes = Object.keys(allProjects).map((id) => ({
-    url: `${baseUrl}/portfolio-details/${id}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
-
-  // Dynamic blog routes
-  // Assuming blog_data structure has articles in article_data for each category
-  // Flattening all articles from all categories
-  const allArticles = blog_data.flatMap(category => category.article_data)
-  
-  const blogRoutes = allArticles.map((article) => ({
-    url: `${baseUrl}/blog-details/${article.id}`, // Assuming your blog details page uses ID
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.6,
-  }))
-
-  return [...routes, ...portfolioRoutes, ...blogRoutes]
+  return [
+    { url: site.url, images: [absolute(site.photo)] },
+    { url: absolute('/about') },
+    ...services.map(({ slug }) => ({ url: absolute(servicePath(slug)) })),
+    ...Object.values(allProjects).map(({ id, images }) => ({
+      url: absolute(`/portfolio-details/${id}`),
+      images: images.map(absolute),
+    })),
+    { url: absolute('/blog') },
+    ...articles.map(({ slug, published }) => ({ url: absolute(articlePath(slug)), lastModified: published })),
+    { url: absolute('/contact') },
+  ]
 }

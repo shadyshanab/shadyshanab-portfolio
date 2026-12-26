@@ -1,18 +1,9 @@
 
 import React from 'react';
+import type { ProjectData } from '@/types/project';
+import CaseStudyArea from './CaseStudyArea';
 import PortfolioDetailsThreeArea from './PortfolioDetailsThreeArea';
 import FooterOne from "@/layouts/footers/FooterOne";
-
-interface ProjectData {
-    title: string;
-    technology: string;
-    date: string;
-    client: string;
-    services: string[];
-    description: string;
-    images: string[];
-    liveLink: string;
-}
 
 interface Props {
     project: ProjectData;
@@ -23,7 +14,9 @@ const PortfolioDetailsThree = ({ project }: Props) => {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <PortfolioDetailsThreeArea project={project} />
+            {project.caseStudy
+              ? <CaseStudyArea project={project} caseStudy={project.caseStudy} />
+              : <PortfolioDetailsThreeArea project={project} />}
           </main>
           <FooterOne />
         </div>

@@ -1,108 +1,29 @@
-// src/app/page.tsx
 import HomeOne from '@/components/homes/home';
+import JsonLd from '@/components/seo/JsonLd';
+import { site } from '@/config/site';
 import Wrapper from '@/layouts/Wrapper';
+import { pageMetadata, personSchema, websiteSchema } from '@/lib/seo';
+import type { Metadata } from 'next';
 import React from 'react';
 import '@/assets/scss/main.scss';
-import { Analytics } from "@vercel/analytics/next"
 
-const siteUrl =  'https://shadyshanab.tech';
+const title = `${site.name} | Web, Mobile & ERP Developer, UX Designer`;
 
-export const metadata = {
-    title: 'Shady Shanab — Web & Mobile App Developer | Crafting Seamless Digital Solutions',
-    description:
-        'Shady Shanab — Professional Web, Mobile, and UX developer. Specializes in Next.js, React and React Native. Portfolio, case studies and contact for hire.',
-    keywords: [
-        'Shady Shanab',
-        'web developer',
-        'app developer',
-        'UX designer',
-        'Next.js',
-        'React',
-        'React Native',
-        'frontend developer',
-        'UI/UX',
-        'software developer',
-        'portfolio',
-        'hire web developer'
-    ],
-    authors: [{ name: 'Shady Shanab', url: siteUrl }],
-    openGraph: {
-        title: 'Shady Shanab — Web & Mobile App Developer | Crafting Seamless Digital Solutions',
+export const metadata: Metadata = {
+    ...pageMetadata({
+        title,
         description:
-            'Shady Shanab — Professional Web, Mobile, and UX developer. Specializes in Next.js, React and React Native. View portfolio and hire for web/app projects.',
-        url: siteUrl,
-        siteName: 'Shady Shanab — Portfolio',
-        images: [
-            {
-                url: `${siteUrl}/assets/img/logo/whitelogo.png`,
-                width: 1200,
-                height: 630,
-                alt: 'Shady Shanab — Web & App Developer'
-            }
-        ],
-        locale: 'en_US',
-        type: 'website'
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: 'Shady Shanab — Web & App Developer',
-        description:
-            'Portfolio of Shady Shanab — Next.js, React, React Native developer and UX designer.',
-        // replace with your twitter handle if available
-        site: '@shadyshanab'
-    },
-    robots: {
-        index: true,
-        follow: true,
-        nocache: false,
-        googleBot: {
-            index: true,
-            follow: true,
-            'max-video-preview': -1,
-            'max-image-preview': 'large',
-            'max-snippet': -1
-        }
-    },
-    alternates: {
-        canonical: siteUrl
-    },
+            'Web, mobile app and ERP developer and UX designer in Cairo, Egypt. I build with Next.js, React and React Native. See 18 projects and get in touch.',
+        path: '/',
+    }),
+    title: { absolute: title },
 };
 
-const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Shady Shanab',
-    url: siteUrl,
-    sameAs: [
-        'https://github.com/shadyshanab'
-        // add LinkedIn / Twitter / other profiles here
-    ],
-    jobTitle: 'Web & Mobile Developer',
-    description: metadata.description,
-    knowsAbout: [
-        'Next.js',
-        'React',
-        'React Native',
-        'UX',
-        'UI',
-        'Frontend Development',
-        'JavaScript',
-        'TypeScript'
-    ]
-};
-
-const MainHome = () => {
-    return (
-        <Wrapper>
-            <HomeOne />
-            <Analytics />
-            <script
-                type="application/ld+json"
-                // JSON-LD as string for SEO crawlers
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-        </Wrapper>
-    );
-};
+const MainHome = () => (
+    <Wrapper>
+        <HomeOne />
+        <JsonLd graph={[websiteSchema, personSchema]} />
+    </Wrapper>
+);
 
 export default MainHome;

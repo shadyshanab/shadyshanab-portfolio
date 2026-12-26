@@ -1,54 +1,43 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { toast } from 'react-toastify';
-import * as yup from "yup";
+import { site } from "@/config/site";
+import { contactSchema, type ContactFields } from "@/lib/contact";
 import { useForm } from "react-hook-form";
 import { yupResolver } from '@hookform/resolvers/yup';
 
-interface FormData {
-  name: string;
-  email: string;
-  company: string;
-  message: string;
-}
-
-const schema = yup
-  .object({
-    name: yup.string().required().label("Name"),
-    email: yup.string().required().email().label("Email"),
-    company: yup.string().required().label("Company"),
-    message: yup.string().required().label("Message"),
-  })
-  .required();
-
-
-const budget_categorys = [
-  { id: "10_20k", title: "10-20k", },
-  { id: "30_40k", title: "30-40k", },
-  { id: "40_50k", title: "40-50k", },
-  { id: "50_100k", title: "50-100k", },
-  { id: "greater_than_100k", title: "> 100k", },
-]
-
-const ContactForm = () => {
+const ContactForm = ({ interests }: { interests: string[] }) => {
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [isFocused2, setIsFocused2] = useState<boolean>(false);
   const [isFocused3, setIsFocused3] = useState<boolean>(false);
   const [isFocused4, setIsFocused4] = useState<boolean>(false);
-  const [activeCategory, setActiveCategory] = useState<number | null>(1);
 
 
-  const { register, handleSubmit, reset, formState: { errors }, } = useForm<FormData>({ resolver: yupResolver(schema), });
-  const onSubmit = (data: FormData) => {
-    const notify = () => toast("Message send successful");
-    notify();
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting }, } = useForm<ContactFields>({ resolver: yupResolver(contactSchema), });
+  const honeypot = useRef<HTMLInputElement>(null);
+  const onSubmit = async (data: ContactFields) => {
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...data,
+          interests,
+          leave_empty: honeypot.current?.value ?? '',
+        }),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+    } catch {
+      // Keep what they wrote, so nothing is lost.
+      toast.error(`Your message was not sent. Please try again, or email ${site.email}.`, { autoClose: 10000 });
+      return;
+    }
+    toast.success("Thank you! Your message was sent.");
     setIsFocused(false);
     setIsFocused2(false);
     setIsFocused3(false);
-    setIsFocused4(false); 
-    
+    setIsFocused4(false);
     reset();
-    console.log(data);
   };
 
 
@@ -88,16 +77,13 @@ const ContactForm = () => {
     }
   };
 
-  const handleItemClick = (index: number) => {
-    setActiveCategory(index);
-  };
-
-
-
 
   return (
     <>
       <form onSubmit={handleSubmit(onSubmit)}>
+        <div style={{ display: 'none' }} aria-hidden="true">
+          <input ref={honeypot} type="text" name="leave_empty" tabIndex={-1} autoComplete="off" />
+        </div>
         <div className="contact-inner__wrapper">
           <div className="postbox__comment-form">
             <h3 className="contact-inner__form-title">Request A Quote</h3>
@@ -112,7 +98,7 @@ const ContactForm = () => {
               <div className="col-xxl-6 col-xl-6 col-lg-6">
                 <div className="postbox__comment-input mb-35">
                   <input type="text" className="inputText" {...register("company")} onFocus={handleFocus2} onBlur={handleBlur2} />
-                  <span className={`floating-label ${isFocused2 ? 'floating-label-floated' : ''}`}>Company</span>
+                  <span className={`floating-label ${isFocused2 ? 'floating-label-floated' : ''}`}>Company (optional)</span>
                   <p className="form_error">{errors.company?.message}</p>
                 </div>
               </div>
@@ -133,32 +119,11 @@ const ContactForm = () => {
             </div>
           </div>
           <div className="row">
-            <div className="col-xl-12">
-              <div className="contact-inner__category mb-45">
-                <h4 className="contact-inner__category-title">Project budget (USD)</h4>
-                <div className="contact-inner__category-wrapper">
-
-                  {budget_categorys.map((item, index) => (
-                    <label key={index} htmlFor={item.id}
-                      onClick={() => handleItemClick(index)}
-                      className={`contact-budget-btn ${activeCategory === index ? 'active' : ''}`}
-                    >{item.title}</label>
-                  ))}
-
-                  {budget_categorys.map((item, index) => (
-                    <input key={index} type="radio" name="contact_budget" id={item.id} />
-                  ))}
-
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="row">
             <div className="col-xxl-12">
               <div className="postbox__comment-btn">
-                <button type="submit" className="tp-btn-grey-lg">
+                <button type="submit" className="tp-btn-grey-lg" disabled={isSubmitting}>
                   <span>
-                    <i>Send Message</i>
+                    <i>{isSubmitting ? 'Sending...' : 'Send Message'}</i>
                   </span>
                 </button>
               </div>

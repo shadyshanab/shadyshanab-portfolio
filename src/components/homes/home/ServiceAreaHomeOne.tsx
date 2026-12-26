@@ -1,6 +1,8 @@
 'use client';
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { getService, servicePath } from '@/data/services';
 
 import shape_1 from "@/assets/img/services/shape/services-shape-1.png";
 import shape_2 from "@/assets/img/services/shape/services-shape-2.png";
@@ -16,34 +18,39 @@ interface DataType {
     question: string;
     answer: string;
     some_features: string[];
+    /** The /services page that says more. */
+    service: string;
   }[];
 }
 
 const service_content: DataType = {
     subtitle: "Services",
     title: <>Solutions <br/> to grow your business</>,
-    sm_des: <>The combination of my passion for design, code & <br/> interaction web design world.</>,
+    sm_des: <>Websites, mobile apps, ERP systems and UX design, <br/> from the first idea to launch.</>,
     accordion_data: [
         {
             id: 1,
             tab_id: "One",
             question: "Landing Pages & Responsive Design",
             answer: "Design and develop responsive landing pages and websites that adapt to all devices. Focus on user experience, performance optimization, and SEO best practices.",
-            some_features: ["Digital Sales", "PythonX", "MeetnTrain Landing Page", "Venues Landing Page", "Portfolio Website"]
+            some_features: ["Digital Sales", "PythonX", "MeetnTrain Landing Page", "Venues Landing Page", "Portfolio Website"],
+            service: "web-developer"
         },
         {
             id: 2,
             tab_id: "Two",
-            question: "Enterprise Solutions",
+            question: "ERP & Enterprise Solutions",
             answer: "Develop comprehensive ERP systems with modules for HR, Accounting, Sales, Purchasing, Inventory, Production, and CRM. Specialized in creating tailored solutions for schools, jewelry businesses, and small/medium enterprises.",
-            some_features: ["Lycee Balzak ERP", "Standard ERP", "HR System", "Jewelry Management"]
+            some_features: ["Lycee Balzak ERP", "Standard ERP", "HR System", "Jewelry Management"],
+            service: "erp-developer"
         },
         {
             id: 3,
             tab_id: "Three",
             question: "E-Commerce & Web Apps",
             answer: "Create complete e-commerce solutions including online stores, payment integrations, and inventory management. Also develop social platforms and community-driven websites.",
-            some_features: ["Veilya Store", "MeetnTrain Community", "Venues Booking"]
+            some_features: ["Alsaad Keys Store", "Veilya Store", "MeetnTrain Community", "Venues Booking"],
+            service: "web-developer"
         },
         {
             // icon: dashboard,
@@ -51,14 +58,16 @@ const service_content: DataType = {
             tab_id: "Four",
             question: "Dashboard Development",
             answer: "Build powerful admin dashboards with data visualization, reporting tools, and user management. Experience in creating intuitive interfaces for complex business operations.",
-            some_features: ["MeetnTrain Dashboard", "Venues Dashboard", "Digital Sales Analytics","ERP Dashboards"]
+            some_features: ["MeetnTrain Dashboard", "Venues Dashboard", "Digital Sales Analytics","ERP Dashboards"],
+            service: "ux-designer"
         },
         {
             id: 5,
             tab_id: "Five",
             question: "Mobile Applications",
             answer: "Develop cross-platform mobile apps with React Native. Specialize in creating apps with unique functionalities like VR experiences, local business discovery, and educational content.",
-            some_features: ["City Stores", "Kemet VR", "News App"]
+            some_features: ["City Stores", "Kemet VR", "News App"],
+            service: "mobile-app-developer"
         },
         {
            id: 6,
@@ -66,7 +75,8 @@ const service_content: DataType = {
                 // icon: design,
             question: "CMS & Custom Solutions",
             answer: "Implement and customize CMS platforms like WordPress and WooCommerce. Build custom web solutions tailored to specific business needs, ensuring scalability and maintainability.",
-            some_features: ["WordPress Sites", "WooCommerce Stores", "Shopify Stores" ,"Custom CMS Solutions", "Shopify Cli"]
+            some_features: ["WordPress Sites", "WooCommerce Stores", "Shopify Stores" ,"Custom CMS Solutions", "Shopify Cli"],
+            service: "web-developer"
         },
         {
             id: 7,
@@ -74,7 +84,8 @@ const service_content: DataType = {
             // icon: api,
             question: "API Integration",
             answer: "Implement RESTful APIs and integrate third-party services. Experience in building secure authentication systems and connecting frontend with backend services.",
-            some_features: ["Payment Gateways", "Google Maps", "Social Media APIs", "Custom REST APIs", "Authentication Systems (JWT, OAuth)", "Auth Integrations (Google, Apple, etc..)"]
+            some_features: ["Payment Gateways", "Google Maps", "Social Media APIs", "Custom REST APIs", "Authentication Systems (JWT, OAuth)", "Auth Integrations (Google, Apple, etc..)"],
+            service: "web-developer"
         },
     ],
 }
@@ -103,13 +114,14 @@ const ServiceAreaHomeOne = () => {
             </div>
             <div className="row gx-0">
 
-              <div className="col-xl-6 col-lg-7">
-                <div className="tp-services-wrapper tp-services-capsule-wrapper p-relative pt-100 pr-70" style={{ paddingTop: "100px", }}
+              {/* d-flex: the scene is as tall as the accordion, so the pieces land at the bottom of the section */}
+              <div className="col-xl-6 col-lg-7 d-flex">
+                <div className="tp-services-wrapper w-100 tp-services-capsule-wrapper p-relative pt-100 pr-70" style={{ paddingTop: "100px", }}
                   data-tp-throwable-scene="true">
                   <div className="tp-section-title-wrapper tp_text_anim mb-170">
                     <div className="tp-section-title-inner p-relative">
                       <span className="tp-section-subtitle">{subtitle}</span>
-                      <h3 className="tp-section-title tp_title_anim">{title}</h3>
+                      <h2 className="tp-section-title tp_title_anim">{title}</h2>
                     </div>
                     <p>{sm_des}</p>
                   </div>
@@ -147,12 +159,12 @@ const ServiceAreaHomeOne = () => {
                     </p>
                     <p data-tp-throwable-el="">
                       <span className="">
-                        <Image src={shape_1} alt="brand-img" />
+                        <Image src={shape_1} alt="" />
                       </span>
                     </p>
                     <p data-tp-throwable-el="">
                       <span className="">
-                        <Image src={shape_2} alt="brand-img" />
+                        <Image src={shape_2} alt="" />
                       </span>
                     </p>
                   </div>
@@ -167,7 +179,7 @@ const ServiceAreaHomeOne = () => {
 
                     {accordion_data.map((item, i) => (
                       <div key={i} onClick={() => handleItemClick(i)} className={`accordion-item tp-services-accordion-item ${active === i ? 'active' : ''}`}>
-                        <h2 className="accordion-header" id={`heading${item.tab_id}`}>
+                        <h3 className="accordion-header" id={`heading${item.tab_id}`}>
                           <button
                             className={`accordion-button ${i === 0 ? '' : 'collapsed'}`}
                             type="button"
@@ -180,7 +192,7 @@ const ServiceAreaHomeOne = () => {
                             <span>0{item.id}</span>
                             {item.question}
                           </button>
-                        </h2>
+                        </h3>
                         <div
                           id={`collapse${item.tab_id}`}
                           className={`accordion-collapse collapse ${i === 0 ? 'show' : ''}`}
@@ -195,6 +207,11 @@ const ServiceAreaHomeOne = () => {
                                 <li key={index}>{feature}</li>
                               ))}
                             </ul>
+                            <p className="mt-20">
+                              <Link href={servicePath(item.service)} style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}>
+                                More about {getService(item.service)?.name}
+                              </Link>
+                            </p>
                           </div>
                         </div>
                         <span className="accordion-item-border"></span>

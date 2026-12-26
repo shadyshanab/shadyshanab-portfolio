@@ -6,20 +6,6 @@ export const rehailiList = [
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970202/alrehaili5_jzlrv8.png"
 ]
 
-export const meetntrainList = [
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970832/meet2_dmahkl.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970833/meet3_mbofhu.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970829/meet4_ogtucp.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970818/meet5_s9dowf.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970815/meet6_lcxeeg.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970819/meet7_v9a4si.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970831/meet8_x1pz1e.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970824/meet9_x7r0dg.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970826/meet10_beambg.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970828/meet11_rn5kyq.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1750970827/meet12_mevuj2.png",
-]
-
 export const inventoryList = [
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970833/nexterp1_lykmh5.png",
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970835/nexterp2_dlnlvn.png",
@@ -92,16 +78,6 @@ export const veilyaList = [
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970809/veilya7_f1y3uf.png",
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970821/veilya8_dvtwf3.png"
 ]
-
-export const meetntrainDashboardList = [
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1751031080/orgd1_fxcgm6.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1751031079/orgd2_eyb6hq.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1751031080/orgd3_wr7u8b.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1751031080/orgd6_ddd9aq.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1751031080/orgd5_gqrhb3.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1751031080/orgd4_hhaces.png",
-    "https://res.cloudinary.com/dklom36hq/image/upload/v1751031322/orgd7_l2sglu.png"
-];
 
 export const venuesList = [
     "https://res.cloudinary.com/dklom36hq/image/upload/v1750970825/venues3_ka0hkj.png",

@@ -76,7 +76,7 @@ const personal_content: DataType = {
             designation : "Front End Developer",
             company : "MeetNTrain",
             time : "2024 - Present",
-            description : "As a Front End Developer at MeetNTrain, I contributed to developing a social platform that connects users with similar interests and facilitates event planning. My role involved crafting intuitive user interfaces and seamless interactions for the platform, enabling users to explore events, connect with others, plan outings, purchase tickets, share memories, stay informed, engage with organizers, and host their events.",
+            description : "I build the front end of MeetnTrain, a UAE sports-community platform with 700+ communities, across its three products: the public web app (Next.js), the organizer dashboard and the internal admin dashboard (React). My work covers event discovery and booking, checkout with Stripe, Apple Pay, Google Pay and Tabby, memberships, revenue and payouts, analytics, technical SEO, and a gradual migration to a new API.",
         },
         {
             id: 2,
@@ -193,28 +193,28 @@ const AwardAreaHomeOne = ({ style_2 }: {style_2?: boolean}) => {
                   <div className="tp-section-title-wrapper mb-30">
                     <div className={`tp-section-title-inner p-relative ${style_2 ? '' : 'tp_title_anim'}`}>
                       {style_2 ? null : <span className="tp-section-subtitle tp-award-subtitle">{subtitle}</span>}
-                      <h3 className={`tp-section-title ${style_2 ? 'tp_title_anim' : ''}`}>{title}</h3>
+                      <h2 className={`tp-section-title ${style_2 ? 'tp_title_anim' : ''}`}>{title}</h2>
                     </div>
                   </div>
                   <div className="tp-award-text-wrapper p-relative">
-                    <h3 className="tp-award-text-outline d-none d-xl-block" data-speed="1.1" data-lag="0.1">{subtitle}</h3>
-                    <h3 className="tp-award-text-fill d-none d-xl-block" data-speed="1.3" data-lag="0.2">{subtitle} </h3>
+                    <h3 aria-hidden="true" className="tp-award-text-outline d-none d-xl-block" data-speed="1.1" data-lag="0.1">{subtitle}</h3>
+                    <h3 aria-hidden="true" className="tp-award-text-fill d-none d-xl-block" data-speed="1.3" data-lag="0.2">{subtitle} </h3>
                     <div className="tp-award-shape">
-                      <Image className="tp-award-shape-1" data-speed="1" data-lag="0.1" src={award_start} alt="diego" />
+                      <Image className="tp-award-shape-1" data-speed="1" data-lag="0.1" src={award_start} alt="" />
                     </div>
                   </div>
                 </div>
               </div>
               <div className="col-xl-7">
                   <div className="ab-personal-info__exprience mb-85 wow tpfadeLeft" data-wow-duration=".9s" data-wow-delay=".5s">
-                      <h4 className="ab-personal-info__right-title">
+                      <h3 className="ab-personal-info__right-title">
                     <span>
                       <svg width="29" height="28" viewBox="0 0 29 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M14.002 0L16.3174 11.6667L28.002 14L16.3174 16.3333L14.002 28L11.6555 16.3333L0.00195312 14L11.6555 11.6667L14.002 0Z" fill="currentcolor" />
                       </svg>
                     </span>{' '}
                           Experience
-                      </h4>
+                      </h3>
 
                       {experience_data.map((item, index) => (
                           <div key={index} className="ab-personal-info__exprience-box d-flex align-items-start ">
@@ -230,7 +230,7 @@ const AwardAreaHomeOne = ({ style_2 }: {style_2?: boolean}) => {
                   </div>
 
                   <div className="ab-personal-info__exprience mb-85 wow tpfadeRight" data-wow-duration=".9s" data-wow-delay=".7s">
-                      <h4 className="ab-personal-info__right-title">
+                      <h3 className="ab-personal-info__right-title">
                     <span>
 
                       <svg width="32" height="27" viewBox="0 0 32 27" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -241,7 +241,7 @@ const AwardAreaHomeOne = ({ style_2 }: {style_2?: boolean}) => {
 
                     </span> {' '}
                           Education
-                      </h4>
+                      </h3>
 
                       {education_data.map((item, index) => (
                           <div key={index} className="ab-personal-info__exprience-box d-flex align-items-start z-index-2">
@@ -257,7 +257,7 @@ const AwardAreaHomeOne = ({ style_2 }: {style_2?: boolean}) => {
                   </div>
 
                   <div className="ab-personal-info__exprience mb-85 wow tpfadeRight" data-wow-duration=".9s" data-wow-delay=".7s">
-                      <h4 className="ab-personal-info__right-title">
+                      <h3 className="ab-personal-info__right-title">
                     <span>
 
                     <svg width="34" height="34" viewBox="0 0 34 34" fill="none"
@@ -269,7 +269,7 @@ const AwardAreaHomeOne = ({ style_2 }: {style_2?: boolean}) => {
 
                     </span> {' '}
                           Certifications and Licenses
-                      </h4>
+                      </h3>
 
                       {certificates_data.map((item, index) => (
                           <div key={index} className="ab-personal-info__exprience-box d-flex align-items-start ">

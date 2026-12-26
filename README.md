@@ -68,7 +68,7 @@ First of batch, excellent with honor
 
 **Front End Developer**  
 *MeetNTrain* (2024 - Present)  
-As a Front End Developer at MeetNTrain, I contributed to developing a social platform that connects users with similar interests and facilitates event planning. My role involved crafting intuitive user interfaces and seamless interactions for the platform, enabling users to explore events, connect with others, plan outings, purchase tickets, share memories, stay informed, engage with organizers, and host their events.
+I build the front end of MeetnTrain, a UAE sports-community platform with 700+ communities, across its three products: the public web app (Next.js), the organizer dashboard and the internal admin dashboard (React). My work covers event discovery and booking, checkout with Stripe, Apple Pay, Google Pay and Tabby, memberships, revenue and payouts, analytics, technical SEO, and a gradual migration to a new API.
 
 **Front End Developer**  
 *Egy Codes* (2022 - 2024)  
@@ -91,9 +91,14 @@ Solve customer problems, provide technical support to customers, answer customer
 ### 🚀 Featured Projects
 
 **MeetnTrain**  
-*Next.js | Front End Development, UI/UX Design, Social Platform*  
-A social platform connecting users with similar interests to facilitate event planning. Crafted intuitive user interfaces enabling users to explore events, connect with others, purchase tickets, and host events.  
-[Live Link](https://meetntrain.com/community/lfgdubai)
+*Next.js, React, TypeScript | Web App, Organizer Dashboard, Admin Dashboard*  
+A UAE sports-community platform with three products: a public web app to discover and book sessions, a dashboard for community organizers, and an internal admin dashboard.  
+[Web App](https://www.meetntrain.com/) · [Organizer Dashboard](https://dashboard.meetntrain.com/)
+
+**Alsaad Keys**  
+*Next.js, TypeScript, PostgreSQL | Full Stack, E-commerce, AI Image Search*  
+A bilingual (Arabic / English) car-key store with 7,900+ products, dealer-only wholesale pricing, search by photo, and a full admin dashboard.  
+[Live Link](https://alsaadkeys.io/)
 
 **Digital Sales**  
 *Next.js | Landing Page, Campaign Management, Analytics*  

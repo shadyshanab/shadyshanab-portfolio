@@ -1,6 +1,8 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { site } from '@/config/site';
 import award_img from "@/assets/img/about/award-icon.svg";
 import HeroImage from '@/assets/img/hero/profile-pic.png';
 import Count from '@/components/common/Count';
@@ -22,9 +24,9 @@ type DataType = {
 // src/components/homes/home/AboutAreaHomeOne.tsx
 const about_content: DataType = {
   subtitle: "About Me",
-  award_title: "Frontend Engineer",
+  award_title: "Web, Mobile & ERP Developer",
   award_des: "Next.js • React • React Native • TypeScript",
-  about_des: <>Hello! I'm <span>Shady Shanab</span>, a <span>Frontend Engineer Web & Mobile Developer</span> specializing in <span>Next.js, React, and React Native</span>. I build fast, accessible products—from social platforms and dashboards to ERP systems and e‑commerce—focused on clean UI/UX, performance, and measurable outcomes.</>,
+  about_des: <>Hello! I'm <span>Shady Shanab</span>, a <span>web, mobile and ERP developer and UX designer</span> in Cairo, Egypt, specializing in <span>Next.js, React, and React Native</span>. I build fast, accessible products—from social platforms and dashboards to ERP systems and e‑commerce—focused on clean UI/UX, performance, and measurable outcomes.</>,
   counter_data: [
     {
       id: 1,
@@ -66,7 +68,7 @@ const AboutAreaHomeOne = () => {
                       <div className="tp-about-thumb-bg-shape include-bg"
                            style={{ backgroundImage: 'url(/assets/img/about/shape/about-shape-1.png)' }}>
                       </div>
-                      <Image src={HeroImage} alt="image" style={{width: "260px", height: "350px"}}/>
+                      <Image src={HeroImage} alt="Portrait of Shady Shanab" style={{width: "260px", height: "350px"}}/>
                     </div>
                   </div>
                 </div>
@@ -76,16 +78,20 @@ const AboutAreaHomeOne = () => {
                   <div className="tp-about-award d-inline-block">
                     <div className="tp-about-award-icon d-inline-block" style={{ marginRight: "15px" }}>
                       <span>
-                        <Image src={award_img} alt="image" />
+                        <Image src={award_img} alt="" />
                       </span>
                     </div>
                     <div className="tp-about-award-content d-inline-block">
-                      <h4 className="tp-about-award-title">{award_title}</h4>
+                      <h2 className="tp-about-award-title">{award_title}</h2>
                       <p>{award_des}</p>
                     </div>
                   </div>
                   <div className="tp-about-desc-content mb-40">
                     <p>{about_des}</p>
+                    <p className="mt-20">
+                      <Link href="/about"><span>More about me</span></Link>{' '}
+                      or <a href={site.linkedin} target="_blank" rel="me noopener"><span>connect on LinkedIn</span></a>
+                    </p>
                   </div>
                   <div className="tp-about-fact">
                     <div className="row">

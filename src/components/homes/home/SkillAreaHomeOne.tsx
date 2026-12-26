@@ -96,7 +96,7 @@ const SkillAreaHomeOne = () => {
                                 <div className="tp-section-title-wrapper tp_text_anim mb-30 text-center">
                                     <div className="tp-section-title-inner tp_title_anim p-relative">
                                         <span className="tp-section-subtitle">{subtitle}</span>
-                                        <h3 className="tp-section-title">{title}</h3>
+                                        <h2 className="tp-section-title">{title}</h2>
                                     </div>
                                     <p>{info}</p>
                                 </div>
@@ -137,7 +137,7 @@ const SkillAreaHomeOne = () => {
                                                                     className="tp-skill-thumb d-flex align-items-center justify-content-center flex-column">
                                                                     <div className="tp-skill-icon">
                                   <span>
-                                    <Image src={inner_item.img} alt="image-here" />
+                                    <Image src={inner_item.img} alt={`${inner_item.title} logo`} />
                                   </span>
                                                                     </div>
                                                                     <h3 className="tp-skill-count"><span>{inner_item.percent}</span>%</h3>

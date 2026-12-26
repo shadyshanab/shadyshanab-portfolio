@@ -1,0 +1,11 @@
+// Same height for every slide, so logos of different sizes share one centre line.
+.item.item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+
+  a { display: flex; align-items: center; justify-content: center; max-width: 100%; }
+  img { width: auto; max-width: 100%; object-fit: contain; opacity: 0.7; }
+  a:hover img, a:focus-visible img { opacity: 1; }
+}

@@ -1,8 +1,9 @@
 import {gsap} from "gsap";
-import jQuery from "jquery";
 
-export function buttonAnimation () {
+export async function buttonAnimation () {
   if(typeof window !== "undefined") {
+    // Loaded here because jQuery needs a window, and pages are rendered on the server too.
+    const { default: jQuery } = await import("jquery");
 
     (function ($) {
       "use strict";
@@ -32,7 +33,7 @@ export function buttonAnimation () {
     
       const hoverBtnItem = gsap.utils.toArray(".tp-hover-btn-item");
       hoverBtns.forEach((btn, i) => {
-        $(btn).mousemove(function (e) {
+        $(btn).on("mousemove", function (e) {
           callParallax(e);
         });
         function callParallax(e) {
@@ -47,14 +48,14 @@ export function buttonAnimation () {
           gsap.to(target, 0.5, {
             x: ((relX - $this.width() / 2) / $this.width()) * movement,
             y: ((relY - $this.height() / 2) / $this.height()) * movement,
-            ease: Power2.easeOut,
+            ease: "power2.out",
           });
         }
-        $(btn).mouseleave(function (e) {
+        $(btn).on("mouseleave", function (e) {
           gsap.to(hoverBtnItem[i], 0.5, {
             x: 0,
             y: 0,
-            ease: Power2.easeOut,
+            ease: "power2.out",
           });
         });
       });

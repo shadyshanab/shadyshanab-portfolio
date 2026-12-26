@@ -29,9 +29,9 @@ const HomeOne = () => {
               <BrandAreaHomeOne />
               <ServiceAreaHomeOne />
               <MarqueeAreaHomeOne />
-              <AboutAreaHomeOne />
               <PortfolioAreaHomeOne />
               <SkillAreaHomeOne />
+              <AboutAreaHomeOne />
               <AwardAreaHomeOne style_2={false} />
               <TestimonialAreaHomeOne />
               <BlogAreaHomeThree/>

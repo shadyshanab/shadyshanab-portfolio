@@ -9,7 +9,7 @@ const Breadcrumb = () => {
           <div className="row">
             <div className="blog-list__title-box">
               <span className="blog-list__subtitle tp-char-animation">Opps ! This Page Could Not Be Found</span>
-              <h4 className="blog-list__title tp-char-animation">Error 404</h4>
+              <h1 className="blog-list__title tp-char-animation">Error 404</h1>
             </div>
           </div>
         </div>

@@ -1,23 +1,18 @@
 import {
     cityStoresList, digitalSalesList, hrList, inventoryList, jewelryList,
-    kemetList, lyceeList, meetntrainDashboardList, meetntrainList, newsList,
+    kemetList, lyceeList, newsList,
     pythonXList, rehailiList, standardErpList,
     veilyaList, venuesDashboardList, venuesList
 } from "@/image-cloudinary-urls/projectsUrlsList";
+import { meetntrain, meetntrainAdmin, meetntrainDashboard } from "@/data/meetntrain-data";
+import { alsaadKeys } from "@/data/alsaad-keys-data";
+import type { ProjectData } from "@/types/project";
 
-export const allProjects = {
-    "meetntrain": {
-        id: "meetntrain",
-        title: "MeetnTrain",
-        technology: "Next.js",
-        tag: "website",
-        date: "2024 - Present",
-        client: "MeetnTrain",
-        services: ["Front End Development", "UI/UX Design", "Social Platform"],
-        description: "MeetnTrain is a social platform that connects users with similar interests and facilitates event planning. Crafted intuitive user interfaces and seamless interactions for the platform, enabling users to explore events, connect with others, plan outings, purchase tickets, share memories, stay informed, engage with organizers, and host their events.",
-        images: meetntrainList,
-        liveLink: "https://meetntrain.com/community/lfgdubai"
-    },
+export const allProjects: Record<string, ProjectData> = {
+    "meetntrain": meetntrain,
+    "meetntrain-dashboard": meetntrainDashboard,
+    "meetntrain-admin": meetntrainAdmin,
+    "alsaad-keys": alsaadKeys,
     "digital-sales": {
         id: "digital-sales",
         title: "Digital Sales",
@@ -52,7 +47,7 @@ export const allProjects = {
         services: ["Accounting", "Student Management", "Transportation", "Admissions", "Reports"],
         description: "Developed an efficient ERP system tailored for school management. Implemented modules for Accounting, Journals, Sales, Purchases, Stocks, Reports, Permissions, and Dashboard. Managed school inventory, expenses, and budgets. Streamlined transportation logistics, enhanced student affairs management, utilized data visualization charts for analysis, simplified student admission process, and created an intuitive dashboard for monitoring finances, attendance, transportation, and student performance.",
         images: lyceeList,
-        liveLink: "http://www.school.erp.egycodes.com/"
+        liveLink: "#" // site is down, restore when back: http://www.school.erp.egycodes.com/
     },
     "standard-erp": {
         id: "standard-erp",
@@ -64,7 +59,7 @@ export const allProjects = {
         services: ["Accounting", "Sales", "Purchases", "Stocks", "Reports", "Permissions"],
         description: "Developed a comprehensive ERP system customized for enterprise management. Implemented modules covering Accounting, Journals, Sales, Purchases, Stocks, Reports, and Permissions. Full Solution for Enterprise Management.",
         images: standardErpList,
-        liveLink: "http://www.erp.egycodes.com/"
+        liveLink: "#" // site is down, restore when back: http://www.erp.egycodes.com/
     },
     "hr": {
         id: "hr",
@@ -101,18 +96,6 @@ export const allProjects = {
         description: "Venues is a website that provides information about venues in UAE, and allows users to book venues for events. It offers a comprehensive solution for venue management, including features for venue discovery, booking, and event management.",
         images: venuesList,
         liveLink: "https://venues.com/"
-    },
-    "meetntrain-dashboard": {
-        id: "meetntrain-dashboard",
-        title: "MeetnTrain Dashboard",
-        technology: "React",
-        tag: "website",
-        date: "2023",
-        client: "MeetnTrain",
-        services: ["Event Management", "Community Management", "Product Management", "Analytics"],
-        description: "MeetnTrain Dashboard is a comprehensive solution for managing events, providing features for event discovery, booking, and event management. It allows users to easily manage their events, communities, products, and memberships, as well as view invoices and access a powerful dashboard, making it a valuable tool for event planners.",
-        images: meetntrainDashboardList,
-        liveLink: "#"
     },
     "venues-dashboard": {
         id: "venues-dashboard",
@@ -184,7 +167,7 @@ export const allProjects = {
         services: ["Content Management", "WordPress Development", "Islamic Content"],
         description: "Alrehaili is an Islamic website that provides blogs, articles, audios and videos about Islam for sheikh Ibrahim Alrehaili. Full Solution for Islamic Content.",
         images: rehailiList,
-        liveLink: "https://al-rehaili.net/"
+        liveLink: "#" // site is down, restore when back: https://al-rehaili.net/
     },
     "veilya": {
         id: "veilya",
@@ -196,6 +179,6 @@ export const allProjects = {
         services: ["E-commerce", "WooCommerce", "Online Store"],
         description: "Veilya is an online store for hijabs and accessories. Full Solution for Online Store.",
         images: veilyaList,
-        liveLink: "https://veilya.com/"
+        liveLink: "#" // site is down, restore when back: https://veilya.com/
     }
 };

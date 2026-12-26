@@ -2,17 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-
-interface ProjectData {
-    title: string;
-    technology: string;
-    date: string;
-    client: string;
-    services: string[];
-    description: string;
-    images: string[];
-    liveLink: string;
-}
+import type { ProjectData } from '@/types/project';
 
 interface Props {
     project: ProjectData;
@@ -31,7 +21,7 @@ const PortfolioDetailsThreeArea = ({ project }: Props) => {
                     <div style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)'}}></div>
 
                     <div className="tp-port-3-title-box p-relative z-index-1 text-center">
-                        <h4 className="tp-port-3-title">{project.title}</h4>
+                        <h1 className="tp-port-3-title">{project.title}</h1>
                     </div>
                 </div>
                 <div className="tp-hero-area pt-140 pb-30">
@@ -39,7 +29,7 @@ const PortfolioDetailsThreeArea = ({ project }: Props) => {
                         <div className="row">
                             <div className="col-xl-5 col-lg-4">
                                 <div className="tp-port-3-content-left">
-                                    <h4 className="tp-port-3-content-title">Project Details</h4>
+                                    <h2 className="tp-port-3-content-title">Project Details</h2>
                                     <div className="tp-port-3-content-info-wrap">
                                         <div className="tp-port-3-content-info d-flex align-content-start">
                                             <span>Date:</span>
@@ -77,12 +67,12 @@ const PortfolioDetailsThreeArea = ({ project }: Props) => {
                                         isReactNative ?
                                             project.images.map((img, index) => (
                                                 <div key={index} className="tp-port-3-thumb mb-40">
-                                                    <Image src={img} alt={`${project.title} screenshot ${index + 1}`} width={800} height={600} style={{ width: '300px', height: '600px' }} />
+                                                    <Image src={img} alt={`${project.title}, ${project.technology} ${project.tag}, screen ${index + 1}`} width={800} height={600} style={{ width: '300px', height: '600px' }} />
                                                 </div>
                                             )) :
                                         project.images.map((img, index) => (
                                         <div key={index} className="tp-port-3-thumb mb-40">
-                                            <Image src={img} alt={`${project.title} screenshot ${index + 1}`} width={800} height={600} style={{ width: '100%', height: 'auto' }} />
+                                            <Image src={img} alt={`${project.title}, ${project.technology} ${project.tag}, screen ${index + 1}`} width={800} height={600} style={{ width: '100%', height: 'auto' }} />
                                         </div>
                                     ))
                                     }

@@ -370,7 +370,7 @@ html[tp-theme='tp-theme-light']{
     }
     & .tp-testimonial-user-designation {
         color: #8A8C90;
-        & a{
+        & a, & b{
             color: var(--tp-common-black-5);
         }
     }

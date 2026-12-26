@@ -87,7 +87,7 @@ const BlogArea = () => {
                 <div className="tab-content" id="myTabContent">
                   {items.map((item, i) => (
                     <div key={i} className={`tab-pane fade ${i === 0 ? 'show active' : ''}`} id={`${item}-tab-pane`} role="tabpanel"
-                      aria-labelledby={`${item}-tab`} tab-index={0}>
+                      aria-labelledby={`${item}-tab`} tabIndex={0}>
                       <div className="blog-list__slider-main">
                         <div className="blog-list__slider-wrap mb-80">
                           <Swiper

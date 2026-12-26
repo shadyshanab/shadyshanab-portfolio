@@ -1,18 +1,29 @@
 'use client';
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
+import { Autoplay } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import brand_img_1 from "@/assets/img/brand/logo_01.png";
-import brand_img_2 from "@/assets/img/brand/logo_02.png";
-import brand_img_3 from "@/assets/img/brand/logo_03.png";
-import brand_img_4 from "@/assets/img/brand/logo_04.png";
-import brand_img_5 from "@/assets/img/brand/logo_05.png";
+import s from './BrandAreaHomeOne.module.scss';
+import meetntrain from "@/assets/img/brand/clients/meetntrain.webp";
+import alSaad from "@/assets/img/brand/clients/al-saad.webp";
+import kemet from "@/assets/img/brand/clients/kemet.webp";
+import pythonx from "@/assets/img/brand/clients/pythonx.webp";
+import nabgha from "@/assets/img/brand/clients/nabgha.webp";
+import alrehaili from "@/assets/img/brand/clients/alrehaili.webp";
+import lyceeBalzac from "@/assets/img/brand/clients/lycee-balzac.webp";
 
-const brand_images = [
-    brand_img_1, brand_img_2, brand_img_3, brand_img_4, brand_img_5,
-    brand_img_1, brand_img_2, brand_img_3, brand_img_4, brand_img_5,
+// Real clients. Each logo links to the project built for them; height evens out their visual weight.
+const clients = [
+    { name: 'MeetnTrain', logo: meetntrain, project: 'meetntrain', height: 36 },
+    { name: 'Al Saad for Import & Export', logo: alSaad, project: 'alsaad-keys', height: 62 },
+    { name: 'Kemet', logo: kemet, project: 'kemet', height: 42 },
+    { name: 'PythonX', logo: pythonx, project: 'pythonx', height: 30 },
+    { name: 'Nabgha', logo: nabgha, project: 'news-app', height: 56 },
+    { name: 'Sheikh Ibrahim Alrehaili', logo: alrehaili, project: 'alrehaili', height: 52 },
+    { name: 'Lycée Balzac', logo: lyceeBalzac, project: 'lycee-balzak-erp', height: 52 },
 ];
 
 const BrandAreaHomeOne = () => {
@@ -27,14 +38,17 @@ const BrandAreaHomeOne = () => {
 
                         <div className="row align-items-center">
                             <div className="col-xl-3 col-lg-3 col-md-5">
-                                <h3 className="tp-brand-title">Trusted by <br /> World leading brands</h3>
+                                <h2 className="tp-brand-title">Trusted by the <br /> brands I&apos;ve worked with</h2>
                             </div>
                             <div className="col-xl-9 col-lg-9 col-md-7">
                                 <div className="tp-brand-slider">
                                     <Swiper
                                         slidesPerView={5}
                                         spaceBetween={30}
-                                        loop={false}
+                                        modules={[Autoplay]}
+                                        loop
+                                        speed={900}
+                                        autoplay={{ delay: 2200, disableOnInteraction: false, pauseOnMouseEnter: true }}
                                         breakpoints={{
                                             320: {
                                                 slidesPerView: 2,
@@ -54,12 +68,12 @@ const BrandAreaHomeOne = () => {
                                             },
                                         }}
                                         className="tp-brand-slider-active swiper-container">
-                                        {brand_images.map((item, index) => (
-                                            <SwiperSlide key={index} className="swiper-wrapper align-items-center">
-                                                <div className="tp-brand-item swiper-slide text-end">
-                                                    <a href="#">
-                                                        <Image src={item} alt="brand-img" />
-                                                    </a>
+                                        {clients.map(({ name, logo, project, height }) => (
+                                            <SwiperSlide key={project} className="swiper-wrapper align-items-center">
+                                                <div className={`tp-brand-item swiper-slide ${s.item}`}>
+                                                    <Link href={`/portfolio-details/${project}`} aria-label={`${name} project`}>
+                                                        <Image src={logo} alt={`${name} logo`} style={{ height, width: 'auto' }} />
+                                                    </Link>
                                                 </div>
                                             </SwiperSlide>
                                         ))}

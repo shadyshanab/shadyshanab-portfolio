@@ -2,6 +2,7 @@
 import React from 'react';
 import ContactArea from './ContactArea';
 import HeaderOne from "@/layouts/headers/HeaderOne";
+import FooterOne from "@/layouts/footers/FooterOne";
 
 
 
@@ -14,6 +15,7 @@ const Contact = () => {
           <main>
             <ContactArea />
           </main>
+          <FooterOne />
         </div>
       </div>
 
