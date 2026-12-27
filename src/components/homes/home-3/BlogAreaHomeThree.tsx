@@ -12,7 +12,7 @@ const BlogAreaHomeThree = ({ articles }: Pick<HomeContent, 'articles'>) => {
   const { locale, t: { blogArea: t } } = useI18n();
   return (
     <>
-      <div className="tp-blog-3__area theme-bg-2 pt-320 pb-50 fix">
+      <div className="tp-blog-3__area theme-bg-2 pt-50 pb-50 fix">
         <div className="container">
           <div className="tp-blog-3__title-wrap mb-60">
             <div className="row align-items-end">

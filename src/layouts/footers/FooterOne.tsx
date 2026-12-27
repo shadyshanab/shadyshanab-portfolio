@@ -46,7 +46,7 @@ const FooterOne = ({ style }: any) => {
           <div className="tp-footer-circle-3" data-speed=".7">
             <span></span>
           </div>
-          <div className={`tp-footer-area ${style ? "tp-footer-inner__customize" : ""} pb-80 pt-120`}>
+          <div className={`tp-footer-area ${style ? "tp-footer-inner__customize" : ""} pb-80 pt-100`}>
             <div className="container">
               <div className="row">
                 <div className="col-xl-12">
