@@ -61,7 +61,7 @@ const AboutAreaHomeOne = () => {
                   <div className="tp-about-fact">
                     <div className="row">
                       {t.counters.map((text, index) => (
-                        <div key={index} className="col-md-4 col-sm-6 mb-30">
+                        <div key={index} className="col-4 mb-30">
                           <div className="tp-about-fact-item">
                             <h4 className="d-flex" dir="ltr" style={{ width: "fit-content" }}>
                               <span className="purecounter">

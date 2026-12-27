@@ -139,28 +139,14 @@ const SkillAreaHomeOne = () => {
                                 {skill_data.map((item, i) =>
                                     <div key={i} className={`tab-pane fade ${i === 0 ? 'show active' : ''}`}
                                          id={`nav-${item.tab_id}`} role="tabpanel" aria-labelledby={`nav-${item.tab_id}-tab`} tabIndex={0}>
-                                        <div className="tp-skill-tab-content tp-skill-radius">
-                                            <div className="row">
-                                                {item.items.map((inner_item, index) =>
-                                                        <div key={index} className="col-xl-2 col-lg-3 col-md-3 col-6">
-                                                            <div className="tp-skill-item text-center">
-                                                                <div
-                                                                    className="tp-skill-thumb d-flex align-items-center justify-content-center flex-column">
-                                                                    <div className="tp-skill-icon">
-                                  <span>
-                                    <Image src={inner_item.img} alt={fill(t.logo, { name: inner_item.title })} />
-                                  </span>
-                                                                    </div>
-                                                                    <h3 className="tp-skill-count" dir="ltr"><span>{inner_item.percent}</span>%</h3>
-                                                                </div>
-                                                                <div className="tp-skill-content">
-                                                                    <h3 className="tp-skill-title">{inner_item.title}</h3>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                )}
-                                            </div>
-                                        </div>
+                                        <ul className="tp-skill-list">
+                                            {item.items.map((inner_item) =>
+                                                <li key={inner_item.title} className="tp-skill-item">
+                                                    <Image src={inner_item.img} alt={fill(t.logo, { name: inner_item.title })} />
+                                                    <h3 className="tp-skill-title">{inner_item.title}</h3>
+                                                </li>
+                                            )}
+                                        </ul>
                                     </div>
                                 )}
 

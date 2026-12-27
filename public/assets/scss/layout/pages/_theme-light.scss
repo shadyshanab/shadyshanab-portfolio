@@ -319,14 +319,10 @@ html[tp-theme='tp-theme-light']{
     & .tp-skill-tab #lineMarker {
         box-shadow: 0px 1px 2px 0px rgba(71, 86, 8, 0.14);
     }
-    & .tp-skill-thumb {
-        border-radius: 100px 0px 100px 100px;
+    & .tp-skill-item {
         border: 1px solid #FFF;
         background: rgba(255, 255, 255, 0.30);
         backdrop-filter: blur(10px);
-    }
-    & .tp-skill-count {
-        color: var(--tp-common-black);
     }
     & .tp-skill-title {
         color: var(--tp-common-black);

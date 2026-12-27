@@ -237,6 +237,11 @@
 }
 
 .contact-inner{
+    // The title letters slide in from outside the screen. Touch devices have no
+    // smooth-scroll wrapper to hide them, so without this the page widens.
+    &__area{
+        overflow-x: clip;
+    }
     &__ptb{
         padding-top: 200px;
         padding-bottom: 120px;
@@ -368,8 +373,11 @@
                 font-family: var(--tp-ff-didoneright);
                 position: relative;
 
-                @media #{$md,$xs}{
+                @media #{$md}{
                     font-size: 27px;
+                }
+                @media #{$xs}{
+                    font-size: 20px;
                 }
 
                 &::after{
