@@ -18,7 +18,7 @@ const PortfolioDetailsThreeArea = ({ locale, project }: Props) => {
         <>
             <div className="tp-port-3-area theme-bg-2">
                 <div className="tp-port-3-bg tp-port-3-height d-flex p-relative justify-content-center align-items-center cursor-style"
-                     style={{ backgroundImage: 'url(/assets/img/portfolio-details-3/hero-bg.jpg)'}}>
+                     style={{ backgroundImage: 'url(/assets/img/portfolio-details-3/hero-bg.webp)'}}>
 
                     {/*overlay*/}
                     <div style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)'}}></div>

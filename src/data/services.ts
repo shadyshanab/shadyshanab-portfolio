@@ -20,10 +20,10 @@ export const services: Service[] = [
     {
         slug: 'web-developer',
         name: 'Web development',
-        title: 'Freelance Next.js & React Developer in Egypt',
+        title: 'Freelance Web Developer in Cairo, Egypt',
         metaDescription:
             'Freelance web developer for hire in Cairo, Egypt. Next.js and React websites, web apps, online stores and dashboards, for clients in Egypt, the UAE and remotely.',
-        heading: 'Freelance web developer for hire: Next.js and React',
+        heading: 'Freelance web developer in Cairo, Egypt',
         intro:
             'I am a freelance web developer in Cairo, Egypt. I build websites and web apps that load fast, are ready for search engines and are easy to use: marketing sites, online stores, booking platforms and dashboards. I work with clients in Egypt and the UAE and remotely.',
         does: [
@@ -122,4 +122,5 @@ export const services: Service[] = [
     },
 ];
 
+export const servicesPath = '/services';
 export const servicePath = (slug: string) => `/services/${slug}`;

@@ -38,6 +38,7 @@ const PortfolioDetailsPage = async ({ params }: PageProps) => {
     const { locale, id } = await readParams(params);
     const projectData = getProjects(locale)[id];
     if (!projectData) notFound();
+    const { common } = getDictionary(locale);
 
     return (
         <>
@@ -52,7 +53,7 @@ const PortfolioDetailsPage = async ({ params }: PageProps) => {
             <JsonLd graph={[
                 projectSchema(locale, projectData),
                 personSchema(locale),
-                breadcrumbSchema(locale, [{ name: projectData.title, path: `/portfolio-details/${id}` }]),
+                breadcrumbSchema(locale, [{ name: common.projects, path: '/portfolio-details' }, { name: projectData.title, path: `/portfolio-details/${id}` }]),
             ]} />
         </>
     );

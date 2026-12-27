@@ -3,15 +3,15 @@ const en = {
     site: {
         name: 'Shady Shanab',
         alternateName: ['Shady Elsayed'],
-        jobTitle: 'Web, Mobile & ERP Developer and UX Designer',
+        jobTitle: 'Software Developer: Web, Mobile & ERP',
         description:
-            'Shady Shanab is a web, mobile and ERP developer and UX designer in Cairo, Egypt. He builds with Next.js, React and React Native.',
+            'Shady Shanab is a software developer and UX designer in Cairo, Egypt, working on web, mobile and ERP products. He builds with Next.js, React and React Native.',
         portraitAlt: 'Shady Shanab, web, mobile and ERP developer',
         city: 'Cairo',
         university: 'Arab Academy for Science, Technology and Maritime Transport',
         areas: ['Egypt', 'United Arab Emirates', 'Worldwide'],
         knowsAbout: [
-            'Web development', 'Mobile app development', 'ERP systems', 'User experience design', 'E-commerce', 'Technical SEO',
+            'Software development', 'Web development', 'Mobile app development', 'ERP systems', 'User experience design', 'E-commerce', 'Technical SEO',
         ],
     },
     common: {
@@ -54,9 +54,9 @@ const en = {
     /** `tag` in src/data is a key, so the code can rely on it. */
     tags: { website: 'website', 'mobile app': 'mobile app' } as Record<string, string>,
     home: {
-        metaTitle: 'Shady Shanab | Web, Mobile & ERP Developer, UX Designer',
+        metaTitle: 'Shady Shanab | Web Developer in Cairo, Egypt',
         metaDescription:
-            'Web, mobile app and ERP developer and UX designer in Cairo, Egypt. I build with Next.js, React and React Native. See 18 projects and get in touch.',
+            'Web and software developer in Cairo, Egypt. I build websites, mobile apps and ERP systems with Next.js, React and React Native. See 18 projects and get in touch.',
         ogTitle: 'Web, Mobile & ERP Developer, UX Designer',
         ogLabel: 'Cairo, Egypt',
     },
@@ -64,7 +64,7 @@ const en = {
         ribbon: 'Shady Shanab • Web Developer • UX Designer • App Developer •',
         hello: 'Hello There!',
         name: 'I am Shady Shanab a',
-        heading: 'I am Shady Shanab a web, mobile app and ERP developer and UX designer',
+        heading: 'I am Shady Shanab a web, mobile app and ERP developer and UX designer in Cairo, Egypt',
         roleBefore: '',
         words: ['Web', 'App', 'ERP', 'UX'],
         roleAfter: 'Developer',
@@ -153,9 +153,9 @@ const en = {
     aboutArea: {
         subtitle: 'About Me',
         portraitAlt: 'Portrait of Shady Shanab',
-        title: 'Web, Mobile & ERP Developer',
+        title: 'Software Developer: Web, Mobile & ERP',
         stack: 'Next.js • React • React Native • TypeScript',
-        text: "Hello! I'm **Shady Shanab**, a **web, mobile and ERP developer and UX designer** in Cairo, Egypt, specializing in **Next.js, React, and React Native**. I build fast, accessible products—from social platforms and dashboards to ERP systems and e‑commerce—focused on clean UI/UX, performance, and measurable outcomes.",
+        text: "Hello! I'm **Shady Shanab**, a **software developer and UX designer** in Cairo, Egypt, building web, mobile and ERP products and specializing in **Next.js, React, and React Native**. I build fast, accessible products—from social platforms and dashboards to ERP systems and e‑commerce—focused on clean UI/UX, performance, and measurable outcomes.",
         more: 'More about me',
         or: 'or',
         linkedin: 'connect on LinkedIn',
@@ -236,11 +236,11 @@ const en = {
         all: 'View All Posts',
     },
     about: {
-        metaTitle: 'About: Web, Mobile & ERP Developer in Cairo',
+        metaTitle: 'Software Developer in Cairo, Egypt',
         metaDescription:
-            'Shady Shanab is a front end developer at MeetnTrain and a web, mobile and ERP developer and UX designer in Cairo, Egypt. Experience, education and LinkedIn.',
-        title: 'About Shady Shanab',
-        intro: 'I am a web, mobile and ERP developer and a UX designer in Cairo, Egypt. I build with Next.js, React and React Native, and I design what I build. Today I work on MeetnTrain, a sports-community platform in the UAE.',
+            'Shady Shanab is a software developer in Cairo, Egypt: web, mobile and ERP, and front end developer at MeetnTrain. Experience, education and LinkedIn.',
+        title: 'Shady Shanab, software developer in Cairo, Egypt',
+        intro: 'I am a software developer and UX designer in Cairo, Egypt. I build websites, mobile apps and ERP systems with Next.js, React and React Native, and I design what I build. Today I work on MeetnTrain, a sports-community platform in the UAE.',
         linkedin: 'Connect on LinkedIn',
         github: 'See my GitHub',
         contact: 'Contact me',
@@ -263,6 +263,23 @@ const en = {
         questions: 'Common questions',
         related: 'Related pages',
         about: 'About me',
+    },
+    servicesPage: {
+        metaTitle: 'Web, Mobile & ERP Services in Cairo, Egypt',
+        metaDescription:
+            'Services by Shady Shanab, a freelance software developer in Cairo, Egypt: websites and online stores, mobile apps, custom ERP systems and UI/UX design.',
+        title: 'Web, mobile, ERP and design services in Cairo, Egypt',
+        intro: 'I am a freelance software developer working with clients in Egypt and the UAE and remotely. Choose a service to see what it includes, related projects and answers to common questions.',
+        work: 'Selected work',
+        allProjects: 'See all projects',
+    },
+    projectsPage: {
+        metaTitle: 'Projects: Websites, Apps & ERP Systems',
+        metaDescription:
+            'Websites, online stores, dashboards, ERP systems and mobile apps built by Shady Shanab, a web developer in Cairo, Egypt, with Next.js, React and React Native.',
+        title: 'Websites, apps and ERP systems I have built',
+        intro: 'Work for clients and companies in Egypt, the UAE and beyond. Open a project to see its screens, features and technology.',
+        groups: { website: 'Websites, dashboards and ERP systems', 'mobile app': 'Mobile apps' } as Record<string, string>,
     },
     blog: {
         metaTitle: 'Blog: Web, Mobile, ERP and UX Development',

@@ -9,7 +9,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import Linkedin from "@/svg/icons/Linkedin";
 import Github from "@/svg/icons/Github";
 import { site } from "@/config/site";
-import { servicePath } from "@/data/services";
+import { servicePath, servicesPath } from "@/data/services";
 import { Lines } from "@/i18n/Text";
 
 
@@ -27,7 +27,9 @@ const FooterOne = ({ style }: any) => {
   const footer_links = [
     { href: '/', name: common.home },
     { href: '/about', name: common.about },
+    { href: servicesPath, name: common.services },
     ...services.map(({ slug, name }) => ({ href: servicePath(slug), name })),
+    { href: '/portfolio-details', name: common.projects },
     { href: '/blog', name: common.blog },
     { href: '/contact', name: common.contact },
   ];

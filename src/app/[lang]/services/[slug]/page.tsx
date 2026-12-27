@@ -4,7 +4,7 @@ import ContentPage, { base, ProjectCards, s } from '@/components/seo/ContentPage
 import { site } from '@/config/site';
 import { articlePath } from '@/data/articles';
 import { getArticles, getService, getServices } from '@/data/localized';
-import { servicePath, services } from '@/data/services';
+import { servicePath, services, servicesPath } from '@/data/services';
 import { fill } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
 import Link from '@/i18n/LocaleLink';
@@ -34,7 +34,7 @@ export default async function ServicePage({ params }: Props) {
     return (
         <ContentPage
             locale={locale}
-            trail={[{ name: service.name, path }]}
+            trail={[{ name: common.services, path: servicesPath }, { name: service.name, path }]}
             schema={[serviceSchema(locale, { name: service.name, description: service.metaDescription, path }), personSchema(locale)]}
         >
             <h1 className={s.heading}>{service.heading}</h1>

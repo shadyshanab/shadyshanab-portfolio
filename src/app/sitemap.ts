@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { absolute, site } from '@/config/site'
 import { articlePath, articles } from '@/data/articles'
 import { allProjects } from '@/data/portfolio-data'
-import { servicePath, services } from '@/data/services'
+import { servicePath, services, servicesPath } from '@/data/services'
 import { localePath, locales } from '@/i18n/config'
 import { languageUrls } from '@/lib/seo'
 
@@ -12,7 +12,9 @@ type Page = { path: string; images?: string[]; lastModified?: string }
 const pages: Page[] = [
   { path: '/', images: [absolute(site.photo)] },
   { path: '/about' },
+  { path: servicesPath },
   ...services.map(({ slug }) => ({ path: servicePath(slug) })),
+  { path: '/portfolio-details' },
   ...Object.values(allProjects).map(({ id, images }) => ({
     path: `/portfolio-details/${id}`,
     images: images.map(absolute),
