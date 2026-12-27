@@ -18,6 +18,81 @@ const IMG = '/assets/img/projects';
 
 export const articles: Article[] = [
     {
+        slug: 'website-cost-in-egypt',
+        title: 'How much does a website cost in Egypt?',
+        description:
+            'Website prices in Egypt in EGP, from a landing page to a custom online store: my own price ranges, what changes the price and what to ask before you pay.',
+        category: 'Web',
+        published: '2026-12-28',
+        image: `${IMG}/thumbs/pythonx.webp`,
+        imageAlt: 'The home page of the PythonX company website',
+        intro:
+            'It depends on what the website has to do, but that answer does not help you plan a budget. So here are the ranges I work with as a freelance web developer in Cairo, and what moves a project up or down.',
+        sections: [
+            {
+                heading: 'My price ranges',
+                paragraphs: [
+                    'These are my own starting ranges at the end of 2026, not a survey of the market. An agency with a larger team will usually charge more. The final price comes after we agree on what to build.',
+                ],
+                list: [
+                    'Landing page, one page with a contact form: 4,000 to 8,000 EGP.',
+                    'Company website, about 5 to 10 pages: 8,000 to 15,000 EGP.',
+                    'Online store on WooCommerce or Shopify: 12,000 to 20,000 EGP.',
+                    'Custom online store with its own admin dashboard: 25,000 to 45,000 EGP.',
+                    'Booking platform, web app or ERP system: from 40,000 EGP, priced by module.',
+                ],
+            },
+            {
+                heading: 'What raises the price',
+                list: [
+                    'Two languages. Arabic and English means two sets of texts and a right-to-left layout.',
+                    'Different kinds of users, such as retail customers and approved dealers who see different prices.',
+                    'Online payment, shipping and links to other systems.',
+                    'Moving a large product list from spreadsheets or an old website.',
+                    'Custom design and motion instead of a ready-made theme.',
+                ],
+            },
+            {
+                heading: 'Costs that come after the launch',
+                paragraphs: [
+                    'The build is paid once, but a few costs repeat. Many are billed in US dollars, so the amount in pounds changes with the exchange rate.',
+                ],
+                list: [
+                    'The domain name, paid every year.',
+                    'Hosting, paid monthly or yearly.',
+                    'The monthly plan, if you choose Shopify.',
+                    'Payment gateway fees on each order.',
+                    'Updates and new features, when you need them.',
+                ],
+            },
+            {
+                heading: 'Ready-made platform or custom build?',
+                paragraphs: [
+                    'If you sell a normal catalog at one price per product, start with WooCommerce or Shopify. It costs less and opens sooner.',
+                    'A custom store makes sense when your way of selling does not fit the platform: wholesale prices, price requests, unusual search or a dashboard shaped around your team. Paying for that before you need it is the most common way to overspend.',
+                ],
+            },
+            {
+                heading: 'What to ask before you pay',
+                list: [
+                    'Will the domain and hosting be registered in my name?',
+                    'Do I receive the source code at the end?',
+                    'What exactly is included, and what counts as an extra?',
+                    'Can I edit the texts, products and images myself?',
+                    'How is the payment divided, and what do I receive at each step?',
+                    'Who fixes a problem after the launch, and for how long?',
+                ],
+            },
+            {
+                heading: 'The short answer',
+                paragraphs: [
+                    'With me, a simple website starts at about 4,000 EGP and a custom online store at about 25,000 EGP. To get a real number, write down who will use the website, what they must be able to do on it, and two or three websites you like. That is enough for a clear quote.',
+                ],
+            },
+        ],
+        service: 'web-developer',
+    },
+    {
         slug: 'loading-screen-hid-my-site-from-google',
         title: 'How a loading screen hid my whole site from Google',
         description:
