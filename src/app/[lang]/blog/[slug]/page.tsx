@@ -30,7 +30,7 @@ export default async function ArticlePage({ params }: Props) {
     const article = getArticle(locale, slug);
     if (!article) notFound();
     const path = articlePath(article.slug);
-    const service = getService(locale, article.service);
+    const related = [article.service, ...(article.alsoFor ?? [])].flatMap((name) => getService(locale, name) ?? []);
     const { blog, common, site: person } = getDictionary(locale);
 
     return (
@@ -61,7 +61,7 @@ export default async function ArticlePage({ params }: Props) {
             <section className={base.section}>
                 <h2 className={base.heading}>{blog.help}</h2>
                 <div className={s.actions}>
-                    {service && <Link href={servicePath(service.slug)}>{service.name}</Link>}
+                    {related.map((service) => <Link key={service.slug} href={servicePath(service.slug)}>{service.name}</Link>)}
                     <Link href="/contact">{common.discussProject}</Link>
                     <a href={site.linkedin} target="_blank" rel="me noopener">{blog.follow}</a>
                 </div>

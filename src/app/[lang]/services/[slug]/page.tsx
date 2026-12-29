@@ -29,7 +29,7 @@ export default async function ServicePage({ params }: Props) {
     if (!service) notFound();
     const path = servicePath(service.slug);
     const { common, service: t } = getDictionary(locale);
-    const reading = getArticles(locale).filter((article) => article.service === service.slug);
+    const reading = getArticles(locale).filter((article) => [article.service, ...(article.alsoFor ?? [])].includes(service.slug));
 
     return (
         <ContentPage

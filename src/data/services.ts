@@ -18,12 +18,38 @@ export interface Service {
 
 export const services: Service[] = [
     {
+        slug: 'software-engineer',
+        name: 'Software engineering',
+        title: 'Software Engineer in Cairo, Egypt',
+        metaDescription:
+            'Software engineer in Cairo, Egypt, for hire on custom business software: web systems, mobile apps, ERP, APIs and databases. See real projects and get in touch.',
+        heading: 'Software engineer in Cairo, Egypt, for custom software',
+        intro:
+            'I am Shady Shanab, a freelance software engineer in Cairo, Egypt. I build software around the way a business works: the screens people use, the API and database behind them, and the deployment. I have a Computer Science degree, first of my batch, and I work with clients across Egypt, in the UAE and remotely.',
+        does: [
+            { title: 'Custom business software', text: 'Systems for sales, stock, bookings or staff, when a ready-made product does not fit the way you work.' },
+            { title: 'APIs and databases', text: 'One set of business rules in PostgreSQL and a REST API, shared by the website, the dashboard and a future mobile app.' },
+            { title: 'Taking over existing software', text: 'Reading the code you already have, fixing what blocks you and replacing old parts one at a time while the product keeps running.' },
+            { title: 'AI features with a purpose', text: 'Such as search by photo, where a customer photographs a car key and sees the closest products.' },
+        ],
+        proof:
+            'For Alsaad Keys I built the whole product: a store with 7,900+ products, an admin dashboard, a versioned API, and photo search that runs on the store\'s own server. Before that I spent two years on ERP products, and since 2024 I have worked on MeetnTrain, a platform with 50,000+ users.',
+        projects: ['alsaad-keys', 'meetntrain-dashboard', 'inventory-management-system', 'jewelry'],
+        stack: ['TypeScript', 'JavaScript', 'Next.js', 'React', 'React Native', 'PostgreSQL', 'Drizzle ORM', 'REST APIs', 'Docker', 'Vitest', 'Git', 'AWS'],
+        questions: [
+            { question: 'What is the difference between a software engineer, a software developer and a programmer?', answer: 'In Egypt the titles are often used for the same job. Strictly, a programmer writes the code, a developer builds a working product, and a software engineer also decides how the parts fit together so the system can grow. On a freelance project I do all three.' },
+            { question: 'Do you work only in Cairo, or anywhere in Egypt?', answer: 'Anywhere. I am based in Cairo, and I work online with clients in the rest of Egypt, the UAE and other countries.' },
+            { question: 'How does a software project start?', answer: 'With the problem, not the technology. You tell me who will use the software and what slows them down today. We agree on a first version that is useful by itself, then add to it.' },
+            { question: 'Can you work with my current team?', answer: 'Yes. I work in teams at MeetnTrain and did the same at Egy Codes, so I can take one part of the product while your team keeps the rest.' },
+        ],
+    },
+    {
         slug: 'web-developer',
         name: 'Web development',
         title: 'Freelance Web Developer in Cairo, Egypt',
         metaDescription:
-            'Freelance web developer for hire in Cairo, Egypt. Next.js and React websites, web apps, online stores and dashboards, for clients in Egypt, the UAE and remotely.',
-        heading: 'Freelance web developer in Cairo, Egypt',
+            'Freelance web developer and web engineer in Cairo, Egypt. Next.js and React websites, web apps, online stores and dashboards, for clients in Egypt and the UAE.',
+        heading: 'Freelance web developer and web engineer in Cairo, Egypt',
         intro:
             'I am a freelance web developer in Cairo, Egypt. I build websites and web apps that load fast, are ready for search engines and are easy to use: marketing sites, online stores, booking platforms and dashboards. I work with clients in Egypt and the UAE and remotely.',
         does: [
@@ -41,17 +67,18 @@ export const services: Service[] = [
             { question: 'Can you build the whole product or only the front end?', answer: 'Both. Front end is my main work, and I built Alsaad Keys end to end: storefront, admin dashboard, API, database and deployment.' },
             { question: 'Do you build websites in Arabic?', answer: 'Yes. Alsaad Keys runs in Arabic and English, including right-to-left layouts and a bilingual admin dashboard.' },
             { question: 'Can you improve a site that already exists?', answer: 'Yes. At MeetnTrain I moved a live product to a new API one area at a time, so the site kept working during the change.' },
+            { question: 'Do I need a web developer, a web engineer or a web programmer?', answer: 'For most websites they are the same person. "Web programmer" usually means the one who writes the code, and "web engineer" the one who also plans the database, speed and security. I cover both, from the first page to deployment.' },
         ],
     },
     {
         slug: 'mobile-app-developer',
         name: 'Mobile app development',
-        title: 'Freelance React Native App Developer, Egypt',
+        title: 'Mobile App Developer in Cairo, Egypt',
         metaDescription:
-            'Freelance React Native developer for hire in Cairo, Egypt. One codebase for iOS and Android. See a VR tourism app, a shopping app and an education app.',
-        heading: 'Freelance mobile app developer for iOS and Android',
+            'Freelance mobile app developer and app engineer in Cairo, Egypt. One React Native codebase for iOS and Android. See tourism, shopping and education apps.',
+        heading: 'Mobile app engineer and developer in Cairo, Egypt',
         intro:
-            'I am a freelance React Native developer in Cairo, Egypt. One codebase serves both iOS and Android, so you hire one developer for both. My apps so far cover tourism, local shopping and education.',
+            'I am a freelance mobile app developer in Cairo, Egypt, working with React Native. One codebase serves both iOS and Android, so you hire one developer for both. My apps so far cover tourism, local shopping and education.',
         does: [
             { title: 'Apps for iOS and Android', text: 'One React Native codebase, so features reach both platforms together.' },
             { title: 'Shopping and local discovery', text: 'Browsing nearby shops, product pages and a basket, with a dashboard for the store owner.' },
@@ -67,12 +94,14 @@ export const services: Service[] = [
             { question: 'Do I need separate iOS and Android apps?', answer: 'Usually not. React Native covers both from one codebase, which is less to build and less to maintain.' },
             { question: 'Should I start with an app or a website?', answer: 'If people need to find you through search, start with the web. If they will come back often or need the camera, notifications or offline use, an app is worth it.' },
             { question: 'Can the app work with my existing system?', answer: 'Yes, if the system has an API. If it does not, the API is the first thing to build.' },
+            { question: 'What is the difference between an app engineer, an app developer and an app programmer?', answer: 'Very little in practice. People in Egypt search for a mobile application engineer, an app developer or an app programmer and mean the same person: someone who can take an app from an idea to a phone. What matters is whether they have built apps like yours.' },
+            { question: 'How much does a mobile app cost in Egypt?', answer: 'With me, a content app is 15,000 to 25,000 EGP, and an app with accounts, orders and a dashboard is 30,000 to 60,000 EGP. Special features such as VR cost more. One price covers both iOS and Android.' },
         ],
     },
     {
         slug: 'erp-developer',
         name: 'ERP development',
-        title: 'Freelance ERP Developer in Egypt: Custom ERP',
+        title: 'Custom ERP System Developer in Egypt',
         metaDescription:
             'Freelance ERP developer for hire in Cairo, Egypt. Custom ERP systems for schools, jewelry stores and growing companies: accounting, sales, stock, HR and payroll.',
         heading: 'Freelance ERP developer for custom business systems',
@@ -93,6 +122,34 @@ export const services: Service[] = [
             { question: 'Is a custom ERP better than a ready-made one?', answer: 'Not always. A ready-made ERP is a good fit when your process is standard. Custom makes sense when the way you work is the advantage, such as tracking every jewelry item by serial number.' },
             { question: 'Can we start with one module?', answer: 'Yes, and I recommend it. Start with the module that costs you the most time today, then add the others around it.' },
             { question: 'Which industries have you built ERP systems for?', answer: 'Schools, jewelry stores and general trading companies, plus HR and inventory systems that work in any industry.' },
+            { question: 'How much does an ERP system cost in Egypt?', answer: 'With me, a custom system starts from 40,000 EGP and is priced by module, so you can begin with the part you need most. Ask for the price of the first module alone, not only of the whole system.' },
+        ],
+    },
+    {
+        slug: 'gold-shop-software',
+        name: 'Gold shop systems',
+        title: 'Gold & Jewelry Store Software in Egypt',
+        metaDescription:
+            'Gold shop and jewelry store software in Egypt: a barcode for every piece, with its karat, weight, price and photo, plus purchases, refunds, sales and stock.',
+        heading: 'Gold and jewelry store software in Egypt',
+        intro:
+            'Two rings of the same model can differ in weight, karat and price, so a normal stock program that only counts pieces does not suit a gold shop. I build custom systems, in Arabic, that follow each piece by its own barcode from the day it is bought until it is sold.',
+        does: [
+            { title: 'A barcode for every piece', text: 'Enter the quantity once, and each ring, chain or bracelet gets its own serial number and barcode, ready to print.' },
+            { title: 'Karat, weight, price and photo', text: 'Recorded for each piece, so two pieces of the same model can have different prices.' },
+            { title: 'Purchases and refunds', text: 'One invoice for many items, with the supplier, the showroom and the payment type. A refund starts from the original invoice.' },
+            { title: 'Sales, stock and reports', text: 'What was sold, what is still in the shop and which showroom has it.' },
+        ],
+        proof:
+            'At Egy Codes I built the front end of a jewelry store system with serial tracking, designed in Arabic for the people who work in the shop. Its screens are below, next to the general ERP and inventory systems I worked on.',
+        projects: ['jewelry', 'standard-erp', 'inventory-management-system', 'alsaad-keys'],
+        stack: ['React', 'Next.js', 'TypeScript', 'PostgreSQL', 'Redux', 'Ant Design', 'Docker'],
+        questions: [
+            { question: 'How much does a gold shop system cost?', answer: 'My custom systems start from 40,000 EGP and are priced by module. Purchases, barcodes and stock are usually the right first version, with accounting added later.' },
+            { question: 'Can the price follow the daily gold price?', answer: 'Yes, it can be built in: the weight multiplied by the price of the karat that day, plus the making charge. We agree on who enters the daily price and who may change it.' },
+            { question: 'Does it work for more than one branch?', answer: 'It can. Each piece is linked to a showroom, so you can see where it is and move it between branches.' },
+            { question: 'Can I move my current stock from Excel?', answer: 'Usually yes, if the file has one row for each piece. I check a sample of your file first and tell you what needs cleaning.' },
+            { question: 'Is a ready-made program enough for a small shop?', answer: 'Sometimes. If you have one shop and a ready-made program covers karat, weight and barcodes, start with it. Custom software is worth paying for when the program forces you to keep a second notebook.' },
         ],
     },
     {

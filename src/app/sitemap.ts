@@ -8,19 +8,22 @@ import { languageUrls } from '@/lib/seo'
 
 type Page = { path: string; images?: string[]; lastModified?: string }
 
+/** When the texts of the service pages last changed; update it with them. */
+const servicesUpdated = '2026-12-29'
+
 // No lastModified on pages without a real date: search engines stop trusting made-up ones.
 const pages: Page[] = [
   { path: '/', images: [absolute(site.photo)] },
   { path: '/about' },
-  { path: servicesPath },
-  ...services.map(({ slug }) => ({ path: servicePath(slug) })),
+  { path: servicesPath, lastModified: servicesUpdated },
+  ...services.map(({ slug }) => ({ path: servicePath(slug), lastModified: servicesUpdated })),
   { path: '/portfolio-details' },
   ...Object.values(allProjects).map(({ id, images }) => ({
     path: `/portfolio-details/${id}`,
     images: images.map(absolute),
   })),
   { path: '/blog' },
-  ...articles.map(({ slug, published }) => ({ path: articlePath(slug), lastModified: published })),
+  ...articles.map(({ slug, published, updated }) => ({ path: articlePath(slug), lastModified: updated ?? published })),
   { path: '/contact' },
 ]
 

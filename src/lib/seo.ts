@@ -70,6 +70,11 @@ export const personSchema = (locale: Locale) => {
         url: site.url,
         image: absolute(site.photo),
         jobTitle: text.jobTitle,
+        hasOccupation: text.occupations.map((name) => ({
+            '@type': 'Occupation',
+            name,
+            occupationLocation: [{ '@type': 'City', name: text.city }, { '@type': 'Country', name: text.areas[0] }],
+        })),
         description: text.description,
         email: `mailto:${site.email}`,
         sameAs: [site.linkedin, site.github],
@@ -139,7 +144,7 @@ export const projectSchema = (locale: Locale, project: ProjectData) => ({
     ...(project.liveLink !== '#' && { sameAs: project.liveLink }),
 });
 
-export const articleSchema = (locale: Locale, article: { title: string; description: string; path: string; published: string; image: string }) => {
+export const articleSchema = (locale: Locale, article: { title: string; description: string; path: string; published: string; updated?: string; image: string }) => {
     const url = absolute(localePath(locale, article.path));
     return {
         '@type': 'BlogPosting',
@@ -148,6 +153,7 @@ export const articleSchema = (locale: Locale, article: { title: string; descript
         url,
         mainEntityOfPage: url,
         datePublished: article.published,
+        dateModified: article.updated ?? article.published,
         image: absolute(article.image),
         inLanguage: locale,
         author: { '@type': 'Person', '@id': personId, name: getDictionary(locale).site.name, url: absolute(localePath(locale, '/about')) },

@@ -3,9 +3,11 @@ const en = {
     site: {
         name: 'Shady Shanab',
         alternateName: ['Shady Elsayed'],
-        jobTitle: 'Software Developer: Web, Mobile & ERP',
+        jobTitle: 'Software Engineer & Developer: Web, Mobile & ERP',
+        /** For search engines only. */
+        occupations: ['Software engineer', 'Software developer', 'Web developer', 'Mobile app developer'],
         description:
-            'Shady Shanab is a software developer and UX designer in Cairo, Egypt, working on web, mobile and ERP products. He builds with Next.js, React and React Native.',
+            'Shady Shanab is a software engineer, developer and UX designer in Cairo, Egypt, working on web, mobile and ERP products. He builds with Next.js, React and React Native.',
         portraitAlt: 'Shady Shanab, web, mobile and ERP developer',
         city: 'Cairo',
         university: 'Arab Academy for Science, Technology and Maritime Transport',
@@ -54,21 +56,21 @@ const en = {
     /** `tag` in src/data is a key, so the code can rely on it. */
     tags: { website: 'website', 'mobile app': 'mobile app' } as Record<string, string>,
     home: {
-        metaTitle: 'Shady Shanab | Web Developer in Cairo, Egypt',
+        metaTitle: 'Software Engineer, Web & App Developer in Egypt | Shady Shanab',
         metaDescription:
-            'Web and software developer in Cairo, Egypt. I build websites, mobile apps and ERP systems with Next.js, React and React Native. See 18 projects and get in touch.',
-        ogTitle: 'Web, Mobile & ERP Developer, UX Designer',
+            'Freelance web developer, mobile app developer and software engineer in Cairo, Egypt. Websites, online stores, apps and ERP systems. See 18 projects.',
+        ogTitle: 'Software Engineer, Web & App Developer',
         ogLabel: 'Cairo, Egypt',
     },
     hero: {
         ribbon: 'Shady Shanab • Web Developer • UX Designer • App Developer •',
         hello: 'Hello There!',
         name: 'I am Shady Shanab a',
-        heading: 'I am Shady Shanab a web, mobile app and ERP developer and UX designer in Cairo, Egypt',
+        heading: 'I am Shady Shanab, a software engineer, web, mobile app and ERP developer and UX designer in Cairo, Egypt',
         roleBefore: '',
         words: ['Web', 'App', 'ERP', 'UX'],
         roleAfter: 'Developer',
-        info: 'I design and build websites, mobile apps and ERP systems with React and Next.js. Based in Cairo, Egypt.',
+        info: 'Freelance software engineer in Cairo, Egypt. I design and build websites, online stores, mobile apps and ERP systems.',
         button: 'Get \n In Touch',
         scroll: 'Scroll into the portfolio',
         portraitAlt: 'Shady Shanab, web, mobile and ERP developer and UX designer',
@@ -153,9 +155,9 @@ const en = {
     aboutArea: {
         subtitle: 'About Me',
         portraitAlt: 'Portrait of Shady Shanab',
-        title: 'Software Developer: Web, Mobile & ERP',
+        title: 'Software Engineer: Web, Mobile & ERP',
         stack: 'Next.js • React • React Native • TypeScript',
-        text: "Hello! I'm **Shady Shanab**, a **software developer and UX designer** in Cairo, Egypt, building web, mobile and ERP products and specializing in **Next.js, React, and React Native**. I build fast, accessible products—from social platforms and dashboards to ERP systems and e‑commerce—focused on clean UI/UX, performance, and measurable outcomes.",
+        text: "Hello! I'm **Shady Shanab**, a **software engineer, web and app developer and UX designer** in Cairo, Egypt, building web, mobile and ERP products and specializing in **Next.js, React, and React Native**. I build fast, accessible products—from social platforms and dashboards to ERP systems and e‑commerce—focused on clean UI/UX, performance, and measurable outcomes.",
         more: 'More about me',
         or: 'or',
         linkedin: 'connect on LinkedIn',
@@ -269,7 +271,7 @@ const en = {
         metaDescription:
             'Services by Shady Shanab, a freelance software developer in Cairo, Egypt: websites and online stores, mobile apps, custom ERP systems and UI/UX design.',
         title: 'Web, mobile, ERP and design services in Cairo, Egypt',
-        intro: 'I am a freelance software developer working with clients in Egypt and the UAE and remotely. Choose a service to see what it includes, related projects and answers to common questions.',
+        intro: 'I am a freelance software engineer and developer in Cairo, working with clients across Egypt, in the UAE and remotely. Choose a service to see what it includes, related projects and answers to common questions.',
         work: 'Selected work',
         allProjects: 'See all projects',
     },
