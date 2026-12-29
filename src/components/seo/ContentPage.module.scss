@@ -37,6 +37,21 @@
   img { object-fit: cover; object-position: top; }
 }
 
+.phones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+
+  img {
+    width: auto;
+    height: 88%;
+    aspect-ratio: 900 / 1950;
+    border: 1px solid var(--cs-line);
+    border-radius: clamp(8px, 1.2vw, 14px);
+  }
+}
+
 .prose {
   max-width: 720px;
 

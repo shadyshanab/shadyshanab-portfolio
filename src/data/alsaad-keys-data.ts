@@ -26,7 +26,7 @@ export const alsaadKeys: ProjectData = {
     services: ['Full Stack Development', 'E-commerce', 'AI Image Search', 'Admin Dashboard', 'Deployment'],
     description: 'A bilingual wholesale and retail store for an Egyptian importer of car keys, remotes, transponder chips and key-programming tools. Retail customers request a price on WhatsApp, while approved dealers see wholesale prices, order online and receive PDF and Excel invoices. I built the whole product: storefront, admin dashboard, API, database and deployment.',
     images: screens.map((screen) => screen.src),
-    liveLink: 'https://alsaadkeys.io/',
+    liveLink: 'https://alsaadkey.com/',
     caseStudy: {
         tagline: 'A bilingual car-key store with 7,900+ products, dealer-only pricing and search by photo.',
         role: 'Full Stack Developer',

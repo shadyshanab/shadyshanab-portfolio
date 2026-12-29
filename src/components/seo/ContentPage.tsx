@@ -2,6 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import FooterOne from '@/layouts/footers/FooterOne';
 import HeaderOne from '@/layouts/headers/HeaderOne';
+import { featuredProjects } from '@/data/featured-projects';
 import { getProjects } from '@/data/localized';
 import { fill, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionaries';
@@ -51,15 +52,28 @@ export const ProjectCards = ({ locale, ids }: { locale: Locale; ids: string[] })
     const projects = getProjects(locale);
     return (
         <div className={base.grid}>
-            {ids.map((id) => projects[id]).map(({ id, title, technology, tag, services }) => (
-                <Link key={id} href={`/portfolio-details/${id}`} className={base.related}>
-                    <span className={s.shot}>
-                        <Image src={`/assets/img/projects/thumbs/${id}.webp`} alt={fill(t.imageAlt, { title, technology, tag: tags[tag] })} fill sizes="(max-width: 767px) 100vw, 660px" />
-                    </span>
-                    <h3>{title}</h3>
-                    <p><bdi>{technology}</bdi> · {services.slice(0, 3).join(common.listComma)}</p>
-                </Link>
-            ))}
+            {ids.map((id) => projects[id]).map(({ id, title, technology, tag, services }) => {
+                const alt = fill(t.imageAlt, { title, technology, tag: tags[tag] });
+                // A phone screenshot cropped to a wide card shows only its top, so apps show three whole screens.
+                const phones = tag === 'mobile app' ? featuredProjects.find((item) => item.id === id)?.screens : undefined;
+                return (
+                    <Link key={id} href={`/portfolio-details/${id}`} className={base.related}>
+                        {phones ? (
+                            <span className={`${s.shot} ${s.phones}`}>
+                                {phones.map((src, i) => (
+                                    <Image key={src} src={src} alt={i === 0 ? alt : ''} width={900} height={1950} sizes="(max-width: 767px) 28vw, 180px" />
+                                ))}
+                            </span>
+                        ) : (
+                            <span className={s.shot}>
+                                <Image src={`/assets/img/projects/thumbs/${id}.webp`} alt={alt} fill sizes="(max-width: 767px) 100vw, 660px" />
+                            </span>
+                        )}
+                        <h3>{title}</h3>
+                        <p><bdi>{technology}</bdi> · {services.slice(0, 3).join(common.listComma)}</p>
+                    </Link>
+                );
+            })}
         </div>
     );
 };
