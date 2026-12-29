@@ -109,8 +109,8 @@ export const articles: Article[] = [
             'How to create an online store in Egypt: choosing Shopify, WooCommerce or a custom store, payment and cash on delivery, shipping, and what it costs in EGP.',
         category: 'E-commerce',
         published: '2026-12-29',
-        image: `${IMG}/thumbs/veilya.webp`,
-        imageAlt: 'The home page of the Veilya online store',
+        image: `${IMG}/alsaad-keys/shop.webp`,
+        imageAlt: 'The shop page of the Alsaad Keys online store, with car remotes and filters',
         intro:
             'Opening a store is the easy part. The hard part is choosing a setup that suits the way you sell, so that you do not rebuild it after six months. These are the steps I go through with a client.',
         sections: [

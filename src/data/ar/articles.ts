@@ -1,7 +1,7 @@
 import type { Article } from '../articles';
 
-/** Arabic texts of the articles, by slug. Everything else comes from data/articles.ts. */
-export const articlesAr: Record<string, Pick<Article, 'title' | 'description' | 'category' | 'imageAlt' | 'intro' | 'sections'>> = {
+/** Arabic texts of the articles, by slug, and an image of their own where the English one shows English text. Everything else comes from data/articles.ts. */
+export const articlesAr: Record<string, Pick<Article, 'title' | 'description' | 'category' | 'imageAlt' | 'intro' | 'sections'> & Partial<Pick<Article, 'image'>>> = {
     'app-development-cost-in-egypt': {
         title: 'كم تكلفة عمل تطبيق موبايل في مصر؟',
         description:
@@ -83,7 +83,8 @@ export const articlesAr: Record<string, Pick<Article, 'title' | 'description' | 
         description:
             'خطوات عمل متجر إلكتروني في مصر: الاختيار بين Shopify وWooCommerce والمتجر المخصص، والدفع عند الاستلام، والشحن، وتكلفة إنشاء المتجر بالجنيه.',
         category: 'التجارة الإلكترونية',
-        imageAlt: 'الصفحة الرئيسية لمتجر Veilya الإلكتروني',
+        image: '/assets/img/projects/alsaad-keys/home-arabic.webp',
+        imageAlt: 'الصفحة الرئيسية لمتجر السعد لمفاتيح السيارات (Alsaad Keys) بالعربية',
         intro:
             'فتح المتجر هو الجزء السهل. الصعب هو اختيار طريقة تناسب أسلوبك في البيع، حتى لا تعيد بناءه بعد ستة أشهر. هذه هي الخطوات التي أمر بها مع العميل.',
         sections: [
