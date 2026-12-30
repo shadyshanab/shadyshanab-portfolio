@@ -71,6 +71,34 @@ export const services: Service[] = [
         ],
     },
     {
+        slug: 'online-store-developer',
+        name: 'Online stores and Shopify',
+        title: 'Online Store & Shopify Developer in Egypt',
+        metaDescription:
+            'Online store and Shopify developer in Cairo, Egypt. Shopify, WooCommerce and custom stores in Arabic and English, with real projects and prices in EGP.',
+        heading: 'Online store and Shopify developer in Cairo, Egypt',
+        intro:
+            'I am a freelance e-commerce developer in Cairo, Egypt. I build online stores on Shopify and WooCommerce, and custom stores when the way you sell does not fit a ready-made platform. I also improve stores that are already open and connect them to other systems.',
+        does: [
+            { title: 'Shopify stores', text: 'Setup, theme, collections, product pages and discounts, in a store your team can run without a developer.' },
+            { title: 'WooCommerce stores', text: 'A store on WordPress with no monthly platform plan, for shops that want more control over hosting and content.' },
+            { title: 'Custom online stores', text: 'Dealer prices, approval steps, very large catalogs or unusual search, with an admin dashboard shaped around your team.' },
+            { title: 'Shopify apps and integrations', text: 'Custom apps, product and order feeds, and links to reviews, payment or stock systems through their APIs.' },
+        ],
+        proof:
+            'For Clara, a UK hair tools brand, I built the Shopify store and a custom app that turns its products and orders into the feeds Bazaarvoice reviews need. Alsaad Keys is a custom store in Arabic and English with 7,900+ products, dealer-only prices and search by photo. Veilya is a WooCommerce store for hijabs and accessories.',
+        projects: ['clara', 'alsaad-keys', 'veilya', 'city-stores'],
+        stack: ['Shopify', 'Shopify GraphQL API', 'WooCommerce', 'WordPress', 'Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Stripe', 'Bazaarvoice', 'Docker'],
+        questions: [
+            { question: 'How much does an online store cost in Egypt?', answer: 'With me, a store on Shopify or WooCommerce is 12,000 to 20,000 EGP, and a custom store with its own admin dashboard is 25,000 to 35,000 EGP. The domain, the hosting or Shopify plan and the payment fees are paid separately.' },
+            { question: 'Shopify, WooCommerce or a custom store?', answer: 'Shopify is the quickest to open and the easiest to run, for a monthly plan in dollars. WooCommerce has no monthly plan, but you look after hosting and updates. Choose a custom store only when your prices, search or approval steps fit neither.' },
+            { question: 'Can customers pay cash on delivery or by card?', answer: 'Yes. Shopify and WooCommerce both support cash on delivery. Cards and wallets need an account with a payment gateway that works in Egypt, such as Paymob or Fawry. The account is in your name, so start its paperwork early.' },
+            { question: 'Can the store work in Arabic and English?', answer: 'Yes. Alsaad Keys runs in both languages, with a full right-to-left layout. On Shopify and WooCommerce it depends on the theme, so I check that before we choose one.' },
+            { question: 'Can you improve a store I already have?', answer: 'Yes. I can fix the design, speed or product pages, or add a feature such as reviews. Send me the link and tell me what bothers you most.' },
+            { question: 'Can I add products and change prices myself?', answer: 'Yes. Shopify and WooCommerce have their own admin panels, and a custom store gets a dashboard made for the way you work.' },
+        ],
+    },
+    {
         slug: 'mobile-app-developer',
         name: 'Mobile app development',
         title: 'Mobile App Developer in Cairo, Egypt',

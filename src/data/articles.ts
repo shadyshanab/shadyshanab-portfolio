@@ -176,7 +176,8 @@ export const articles: Article[] = [
                 ],
             },
         ],
-        service: 'web-developer',
+        service: 'online-store-developer',
+        alsoFor: ['web-developer'],
     },
     {
         slug: 'best-web-and-app-developer-in-egypt',
@@ -340,6 +341,7 @@ export const articles: Article[] = [
             },
         ],
         service: 'web-developer',
+        alsoFor: ['online-store-developer'],
     },
     {
         slug: 'loading-screen-hid-my-site-from-google',

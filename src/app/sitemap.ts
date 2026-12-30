@@ -9,7 +9,7 @@ import { languageUrls } from '@/lib/seo'
 type Page = { path: string; images?: string[]; lastModified?: string }
 
 /** When the texts of the service pages last changed; update it with them. */
-const servicesUpdated = '2026-12-29'
+const servicesUpdated = '2026-12-30'
 
 // No lastModified on pages without a real date: search engines stop trusting made-up ones.
 const pages: Page[] = [

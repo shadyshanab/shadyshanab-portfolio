@@ -25,7 +25,7 @@ interface Panel {
 
 // In the order of the texts, the most requested services first.
 const panels: Panel[] = [
-  { tab_id: "One", service: "web-developer", projects: ["alsaad-keys", "clara", "veilya"], article: "how-to-start-an-online-store-in-egypt" },
+  { tab_id: "One", service: "online-store-developer", projects: ["alsaad-keys", "clara", "veilya"], article: "how-to-start-an-online-store-in-egypt" },
   { tab_id: "Two", service: "web-developer", projects: ["pythonx", "digital-sales", "alrehaili"], article: "website-cost-in-egypt" },
   { tab_id: "Three", service: "mobile-app-developer", projects: ["kemet", "city-stores", "news-app"], article: "app-development-cost-in-egypt" },
   { tab_id: "Four", service: "erp-developer", projects: ["lycee-balzak-erp", "standard-erp", "hr", "inventory-management-system"], article: "erp-modules-where-to-start" },
