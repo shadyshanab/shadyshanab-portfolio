@@ -38,7 +38,6 @@ const covers: Record<string, Cover> = {
     'digital-sales': { color: '#7d5f5b', screens: [`${IMG}/digital-sales/home.webp`] },
     'veilya': { color: '#a5634a', screens: [`${IMG}/veilya/home.webp`], position: '50% 0' },
     'venues': { color: '#2c3f73', screens: [venuesList[1]], position: '50% 0' },
-    'meetntrain-admin': { color: '#8a4a1c', screens: [`${IMG}/meetntrain/admin/home.webp`] },
     'hr': { color: '#2f5f9e', screens: [hrList[0]] },
     'jewelry': { color: '#8d7132', screens: [jewelryList[1]], position: '100% 0' },
     'inventory-management-system': { color: '#23324f', screens: [inventoryList[0]], position: '50% 0' },

@@ -36,7 +36,6 @@ const SAMPLE_DATA_NOTE = 'Screenshots show the real interface with sample data.'
 
 const webCard = { id: 'meetntrain', title: 'Member Web App', text: 'Discover communities, book sessions and pay online.', image: webScreens[0].src };
 const organizerCard = { id: 'meetntrain-dashboard', title: 'Organizer Dashboard', text: 'Run events, memberships, products and payouts.', image: organizerScreens[0].src };
-const adminCard = { id: 'meetntrain-admin', title: 'Admin Dashboard', text: 'Finance, verification and platform operations.', image: adminScreens[0].src };
 
 export const meetntrain: ProjectData = {
     id: 'meetntrain',
@@ -76,7 +75,7 @@ export const meetntrain: ProjectData = {
         ],
         stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Redux Toolkit', 'TanStack Query', 'SWR', 'Stripe', 'Tabby', 'Firebase', 'Google Maps', 'Framer Motion', 'GSAP', 'Sentry', 'AWS'],
         screens: webScreens,
-        related: [organizerCard, adminCard],
+        related: [organizerCard],
     },
 };
 
@@ -115,10 +114,11 @@ export const meetntrainDashboard: ProjectData = {
         stack: ['React 18', 'JavaScript', 'Vite', 'React Router', 'Redux', 'React Query', 'SCSS', 'Bootstrap', 'Tailwind CSS', 'Formik', 'ApexCharts', 'FullCalendar', 'Stripe', 'Jest', 'Sentry', 'AWS'],
         screens: organizerScreens,
         screensNote: SAMPLE_DATA_NOTE,
-        related: [webCard, adminCard],
+        related: [webCard],
     },
 };
 
+// Hidden: not in portfolio-data.ts, and its images are in /hidden/meetntrain-admin, outside public.
 export const meetntrainAdmin: ProjectData = {
     id: 'meetntrain-admin',
     title: 'MeetnTrain Admin',

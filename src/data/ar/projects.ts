@@ -26,7 +26,6 @@ const MORE_SYSTEMS = 'المزيد من أنظمة الأعمال';
 
 const webCard = { title: 'تطبيق الويب للأعضاء', text: 'اكتشاف المجتمعات وحجز الحصص والدفع عبر الإنترنت.' };
 const organizerCard = { title: 'لوحة تحكم المنظّمين', text: 'إدارة الفعاليات والعضويات والمنتجات والمستحقات.' };
-const adminCard = { title: 'لوحة الإدارة', text: 'المالية والتوثيق وتشغيل المنصة.' };
 const lyceeCard = { title: 'نظام مدرسة Lycée Balzac', text: 'مدرسة كاملة في نظام واحد، من القبول إلى المحاسبة.' };
 const hrCard = { title: 'نظام الموارد البشرية', text: 'العقود والحضور والرواتب والسلف والتقييمات.' };
 const jewelryCard = { title: 'نظام المجوهرات', text: 'متابعة كل قطعة بالباركود الخاص بها.' };
@@ -69,7 +68,7 @@ export const projectsAr: Record<string, ProjectText> = {
                 { title: 'الأسعار', caption: 'أربع باقات مع التبديل بين الدفع الشهري والسنوي.' },
                 { title: 'للمنشآت الرياضية', caption: 'صفحة هبوط للملاعب والاستوديوهات.' },
             ],
-            related: [organizerCard, adminCard],
+            related: [organizerCard],
         },
     },
     'meetntrain-dashboard': {
@@ -108,7 +107,7 @@ export const projectsAr: Record<string, ProjectText> = {
                 { title: 'المظهر الداكن', caption: 'كل شاشة مبنية على متغيرات تصميم للمظهرين الفاتح والداكن.' },
             ],
             screensNote: SAMPLE_DATA_NOTE,
-            related: [webCard, adminCard],
+            related: [webCard],
         },
     },
     'meetntrain-admin': {

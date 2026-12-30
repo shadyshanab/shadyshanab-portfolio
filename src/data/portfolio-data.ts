@@ -3,7 +3,7 @@ import {
     pythonXList, rehailiList, standardErpList,
     veilyaList, venuesDashboardList, venuesList
 } from "@/image-cloudinary-urls/projectsUrlsList";
-import { meetntrain, meetntrainAdmin, meetntrainDashboard } from "@/data/meetntrain-data";
+import { meetntrain, meetntrainDashboard } from "@/data/meetntrain-data";
 import { alsaadKeys } from "@/data/alsaad-keys-data";
 import { clara } from "@/data/clara-data";
 import { cityStoresCaseStudy, hrCaseStudy, jewelryCaseStudy, kemetCaseStudy, lyceeCaseStudy } from "@/data/case-studies";
@@ -12,7 +12,6 @@ import type { ProjectData } from "@/types/project";
 export const allProjects: Record<string, ProjectData> = {
     "meetntrain": meetntrain,
     "meetntrain-dashboard": meetntrainDashboard,
-    "meetntrain-admin": meetntrainAdmin,
     "alsaad-keys": alsaadKeys,
     "clara": clara,
     "digital-sales": {
