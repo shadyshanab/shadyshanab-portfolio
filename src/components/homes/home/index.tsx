@@ -15,7 +15,7 @@ import type { HomeContent } from "./content";
 import BlogAreaHomeThree from "@/components/homes/home-3/BlogAreaHomeThree";
 
 
-const HomeOne = ({ projects, featured, articles }: HomeContent) => {
+const HomeOne = ({ projects, featured, gallery, articles }: HomeContent) => {
   return (
       <>
         <HeaderOne />
@@ -30,7 +30,7 @@ const HomeOne = ({ projects, featured, articles }: HomeContent) => {
               <BrandAreaHomeOne />
               <ServiceAreaHomeOne />
               <MarqueeAreaHomeOne />
-              <PortfolioAreaHomeOne projects={projects} featured={featured} />
+              <PortfolioAreaHomeOne projects={projects} featured={featured} gallery={gallery} />
               <SkillAreaHomeOne />
               <AboutAreaHomeOne />
               <AwardAreaHomeOne style_2={false} />

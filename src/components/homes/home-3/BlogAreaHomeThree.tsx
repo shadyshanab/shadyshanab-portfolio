@@ -4,6 +4,7 @@ import Link from '@/i18n/LocaleLink';
 import { useI18n } from '@/i18n/I18nProvider';
 import DownArrowIcon from '@/svg/home-3/DownArrowIcon';
 import Image from 'next/image';
+import PhoneScreens from "@/components/seo/PhoneScreens";
 import { articlePath } from "@/data/articles";
 import { formatDate } from "@/i18n/config";
 import type { HomeContent } from "../home/content";
@@ -52,7 +53,11 @@ const BlogAreaHomeThree = ({ articles }: Pick<HomeContent, 'articles'>) => {
                   </div>
                   <div className="tp-blog-3__thumb">
                     <Link href={articlePath(item.slug)} tabIndex={-1} aria-hidden="true">
-                      <Image className="w-100" width={1360} height={880} sizes="(max-width: 1199px) 100vw, 640px" style={{ objectFit: "cover", height: "auto", aspectRatio: "17 / 11" }} src={item.image} alt="" />
+                      {item.phones ? (
+                        <PhoneScreens {...item.phones} alt="" sizes="(max-width: 1199px) 28vw, 180px" className="w-100" />
+                      ) : (
+                        <Image className="w-100" width={1360} height={880} sizes="(max-width: 1199px) 100vw, 640px" style={{ objectFit: "cover", height: "auto", aspectRatio: "16 / 10" }} src={item.image} alt="" />
+                      )}
                     </Link>
                   </div>
                 </div>

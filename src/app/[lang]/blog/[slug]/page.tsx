@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import ContentPage, { base, s } from '@/components/seo/ContentPage';
+import PhoneScreens from '@/components/seo/PhoneScreens';
 import { site } from '@/config/site';
 import { articlePath, articles } from '@/data/articles';
 import { getArticle, getService } from '@/data/localized';
@@ -45,9 +46,13 @@ export default async function ArticlePage({ params }: Props) {
                     {blog.by} <Link href="/about" rel="author">{person.name}</Link> · <time dateTime={article.published}>{formatDate(locale, article.published)}</time>
                 </span>
                 <p className={base.tagline}>{article.intro}</p>
-                <div className={`${s.shot} ${s.cover}`}>
-                    <Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 960px) 100vw, 960px" preload />
-                </div>
+                {article.phones ? (
+                    <PhoneScreens {...article.phones} alt={article.imageAlt} sizes="(max-width: 960px) 26vw, 245px" className={s.cover} preload />
+                ) : (
+                    <div className={`${s.shot} ${s.cover}`}>
+                        <Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 960px) 100vw, 960px" preload />
+                    </div>
+                )}
                 <div className={s.prose}>
                     {article.sections.map(({ heading, paragraphs, list }) => (
                         <section key={heading}>

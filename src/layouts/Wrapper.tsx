@@ -51,15 +51,15 @@ const Wrapper = ({ children }: any) => {
 
   // Layout effect: the smoother must exist before any section creates a pinned ScrollTrigger.
   useLayoutEffect(() => {
-    if (typeof window !== "undefined") {
-      ScrollSmoother.create({
-        smooth: 1.35,
-        effects: true,
-        smoothTouch: false,
-        normalizeScroll: false,
-        ignoreMobileResize: true,
-      });
-    }
+    const smoother = ScrollSmoother.create({
+      smooth: 1.35,
+      effects: true,
+      smoothTouch: false,
+      normalizeScroll: false,
+      ignoreMobileResize: true,
+    });
+    // Left running, it would scroll the next page to where this one was.
+    return () => smoother.kill();
   }, []);
 
   useEffect(() => {

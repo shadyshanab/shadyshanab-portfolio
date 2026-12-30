@@ -29,10 +29,6 @@ const organizerScreens: ProjectScreen[] = [
 
 const adminScreens: ProjectScreen[] = [
     { src: `${IMG}/admin/home.webp`, title: 'Operations home', caption: 'What needs attention today and how the business is doing.' },
-    { src: `${IMG}/admin/financial.webp`, title: 'Financial reports', caption: 'Profit breakdown and month-by-month platform performance.' },
-    { src: `${IMG}/admin/metrics.webp`, title: 'Platform metrics', caption: 'Booking funnel, active users and monthly trends.' },
-    { src: `${IMG}/admin/commreport.webp`, title: 'Community metrics', caption: 'Community health and share of sales, community by community.' },
-    { src: `${IMG}/admin/communities.webp`, title: 'Communities', caption: 'Verified communities with commission, plan, health and status.' },
     { src: `${IMG}/admin/events.webp`, title: 'Events', caption: 'Browse, feature or cancel any event on the platform.' },
 ];
 

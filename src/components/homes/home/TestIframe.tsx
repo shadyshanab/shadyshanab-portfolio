@@ -21,7 +21,7 @@ const IFRAME_COLORS = {
     dark: {bg: "354826", text: "fff", accent: "BCE70E"},
 } as const;
 
-const TestIframe = ({ projects, featured, articles }: HomeContent) => {
+const TestIframe = ({ projects, featured, gallery, articles }: HomeContent) => {
     const [isDark, setIsDark] = useState<boolean>(true);
 
     useEffect(() => {
@@ -65,7 +65,7 @@ const TestIframe = ({ projects, featured, articles }: HomeContent) => {
                         <ServiceAreaHomeOne />
                         <MarqueeAreaHomeOne />
                         <AboutAreaHomeOne />
-                        <PortfolioAreaHomeOne projects={projects} featured={featured} />
+                        <PortfolioAreaHomeOne projects={projects} featured={featured} gallery={gallery} />
                         <SkillAreaHomeOne />
                         <AwardAreaHomeOne style_2={false} />
                         <TestimonialAreaHomeOne />

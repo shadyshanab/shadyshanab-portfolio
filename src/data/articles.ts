@@ -1,3 +1,5 @@
+import { pythonXList } from '@/image-cloudinary-urls/projectsUrlsList';
+
 export interface Article {
     /** /blog/[slug] */
     slug: string;
@@ -10,6 +12,8 @@ export interface Article {
     updated?: string;
     image: string;
     imageAlt: string;
+    /** Phone screens shown in place of the image, for articles about apps. */
+    phones?: { color: string; screens: string[] };
     intro: string;
     sections: { heading: string; paragraphs?: string[]; list?: string[] }[];
     /** The service page this article leads to. */
@@ -29,7 +33,8 @@ export const articles: Article[] = [
         category: 'Mobile',
         published: '2026-12-29',
         image: `${IMG}/thumbs/kemet.webp`,
-        imageAlt: 'The home screen of the Kemet VR mobile app',
+        imageAlt: 'Three screens of the Kemet VR mobile app',
+        phones: { color: '#80572f', screens: [`${IMG}/kemet/place.webp`, `${IMG}/kemet/home.webp`, `${IMG}/kemet/folklore.webp`] },
         intro:
             'Search for this and you will find answers that are millions of pounds apart. They are not all wrong. They describe very different apps, and very different companies. Here are my own prices as a freelancer, what companies publish, and how to work out where your app belongs.',
         sections: [
@@ -180,7 +185,7 @@ export const articles: Article[] = [
             'How to find the best web developer, app developer or software engineer in Egypt: where to look, what to check in their work, and the warning signs.',
         category: 'Hiring',
         published: '2026-12-29',
-        image: `${IMG}/thumbs/alsaad-keys.webp`,
+        image: `${IMG}/alsaad-keys/home.webp`,
         imageAlt: 'The home page of the Alsaad Keys online store',
         intro:
             'There is no official ranking of the best developer or software engineer in Egypt, and any list that claims one is usually an advertisement. I am a freelance engineer in Cairo myself, so I will not rank anyone here, me included. This is how I would choose if I were the one paying.',
@@ -268,7 +273,7 @@ export const articles: Article[] = [
         category: 'Web',
         published: '2026-12-28',
         updated: '2026-12-29',
-        image: `${IMG}/thumbs/pythonx.webp`,
+        image: pythonXList[0],
         imageAlt: 'The home page of the PythonX company website',
         intro:
             'It depends on what the website has to do, but that answer does not help you plan a budget. So here are the ranges I work with as a freelance web developer in Cairo, and what moves a project up or down.',
@@ -343,7 +348,7 @@ export const articles: Article[] = [
             'My Next.js site looked fine in the browser, but its HTML held one word: Loading. How to check for the same problem, and how to fix it.',
         category: 'Next.js',
         published: '2026-12-26',
-        image: `${IMG}/thumbs/digital-sales.webp`,
+        image: `${IMG}/digital-sales/industries.webp`,
         imageAlt: 'A landing page built with Next.js',
         intro:
             'My portfolio had titles, descriptions and a sitemap, and it still did not show up in search. One cause was a loading screen. Next.js was building every page correctly, and one small component was throwing the result away.',

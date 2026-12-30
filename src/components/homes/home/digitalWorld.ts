@@ -23,16 +23,40 @@ const APPS = [
 const HERO_APPS = ['kemet/home', 'news-app/menu'];
 const appUrl = (name: string) => optimised(`/assets/img/projects/${name}.webp`, 640);
 
+// Lines of code that fly past behind the screens. Keep each under 46 characters.
+const CODE = [
+  "import { motion } from 'react-native';",
+  'const app = await build(idea);',
+  '$ git push origin main',
+  'export default function Home() {',
+  'SELECT * FROM users WHERE active = 1;',
+  "if (access === 'granted') unlock();",
+  '$ npm run deploy --prod',
+  'return <Screen data={live} />;',
+  '0x7F 0xA3 0x1C 0xE9 0x42 0xB8 0x0D',
+  "router.push('/checkout');",
+  'while (true) { ship(); learn(); }',
+  '01101000 01100101 01101100 01101100',
+  "socket.on('message', decrypt);",
+  'const [user, setUser] = useState(null);',
+  '// TODO: change the world',
+  '$ ssh dev@server -p 2222',
+];
+const GLYPHS = ['0', '1', '{ }', '</>', ';', '=>'];
+const CODE_TOKENS = /(\/\/.*)|('[^']*')|(\b(?:import|from|const|await|export|default|function|return|if|while|true|null|SELECT|FROM|WHERE)\b|^\$)|(\b(?:0x)?[\dA-F]+\b)|\s+|\w+|./g;
+const MONO = 'Consolas, Menlo, "DejaVu Sans Mono", monospace';
+const CODE_ROW = 64; // pixels per line in the code texture
+const CODE_HEIGHT = 0.46; // world height of a line
+
 const LIME = '#bce70c';
-const ORANGE = '#ff9a4a';
 const FLOOR = -4;
 const START_Z = 7;
 const END_Z = -72;
 const FINALE_Z = -87;
 
 const THEMES = {
-  dark: { fog: '#14210d', line: '#6f9a2c', body: '#10160c', glow: ['rgba(188,231,12,.62)', 'rgba(255,150,60,.24)'], text: '#ffffff', tint: '#e2e6dc', reflect: 0.14 },
-  light: { fog: '#dbe3c9', line: '#8ea566', body: '#22291c', glow: ['rgba(255,255,255,1)', 'rgba(255,190,110,.45)'], text: '#171718', tint: '#ffffff', reflect: 0.2 },
+  dark: { fog: '#14210d', line: '#6f9a2c', body: '#10160c', glow: ['rgba(188,231,12,.62)', 'rgba(255,150,60,.24)'], text: '#ffffff', tint: '#e2e6dc', reflect: 0.14, code: { text: '#dff58a', keyword: LIME, string: '#ff9a4a', number: '#7fe0a8', comment: '#8fa878' } },
+  light: { fog: '#dbe3c9', line: '#8ea566', body: '#22291c', glow: ['rgba(255,255,255,1)', 'rgba(255,190,110,.45)'], text: '#171718', tint: '#ffffff', reflect: 0.2, code: { text: '#3c5216', keyword: '#4f7a00', string: '#b4500a', number: '#1c7048', comment: '#6d7d55' } },
 };
 export type WorldTheme = keyof typeof THEMES;
 
@@ -233,7 +257,7 @@ export function createDigitalWorld(canvas: HTMLCanvasElement, opts: { ribbon: st
     ribbonMap.needsUpdate = true;
   };
 
-  /* ---- atmosphere: grid, dust, data streams, glow on the horizon ---- */
+  /* ---- atmosphere: grid, floating symbols, flying code, glow on the horizon ---- */
   const gridMaterial = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.5 });
   const gridPoints: number[] = [];
   for (let x = -40; x <= 40; x += 2.5) gridPoints.push(x, FLOOR, 12, x, FLOOR, -130);
@@ -241,32 +265,83 @@ export function createDigitalWorld(canvas: HTMLCanvasElement, opts: { ribbon: st
   const gridGeometry = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(gridPoints, 3));
   scene.add(new THREE.LineSegments(gridGeometry, gridMaterial));
 
-  const dust = new Float32Array((opts.lite ? 320 : 700) * 3);
-  for (let i = 0; i < dust.length; i += 3) {
-    dust[i] = (Math.random() - 0.5) * 34;
-    dust[i + 1] = FLOOR + Math.random() * 15;
-    dust[i + 2] = 8 - Math.random() * 110;
-  }
-  const dustGeometry = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(dust, 3));
-  const speck = canvasOf(32, 32);
-  speck.ctx.fillStyle = '#fff';
-  speck.ctx.arc(16, 16, 14, 0, Math.PI * 2);
-  speck.ctx.fill();
-  const dustMaterial = new THREE.PointsMaterial({ size: 0.07, map: texture(speck.canvas), transparent: true, opacity: 0.8, depthWrite: false });
-  scene.add(new THREE.Points(dustGeometry, dustMaterial));
-
-  const streamGeometry = new THREE.BoxGeometry(0.035, 0.035, 3.4);
-  const streamMaterial = new THREE.MeshBasicMaterial();
-  const streamCount = opts.lite ? 26 : 46;
-  const streams = new THREE.InstancedMesh(streamGeometry, streamMaterial, streamCount);
-  streams.frustumCulled = false;
-  const lanes = Array.from({ length: streamCount }, (_, i) => {
-    streams.setColorAt(i, new THREE.Color(i % 4 ? LIME : ORANGE));
-    const angle = Math.random() * Math.PI * 2;
-    const radius = 5.5 + Math.random() * 7;
-    return { x: Math.cos(angle) * radius, y: Math.max(FLOOR + 0.05, Math.sin(angle) * radius), z: Math.random() * 110, speed: 7 + Math.random() * 14 };
+  const glyphMaterials: THREE.PointsMaterial[] = [];
+  const glyphGeometries = GLYPHS.map((glyph) => {
+    const points = new Float32Array((opts.lite ? 30 : 65) * 3);
+    for (let i = 0; i < points.length; i += 3) {
+      points[i] = (Math.random() - 0.5) * 34;
+      points[i + 1] = FLOOR + Math.random() * 15;
+      points[i + 2] = 8 - Math.random() * 110;
+    }
+    const geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(points, 3));
+    const { canvas: symbol, ctx } = canvasOf(64, 64);
+    ctx.direction = 'ltr';
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `700 ${glyph.length > 1 ? 32 : 48}px ${MONO}`;
+    ctx.fillText(glyph, 32, 34);
+    const material = new THREE.PointsMaterial({ size: 0.3, map: texture(symbol), transparent: true, opacity: 0.7, depthWrite: false });
+    glyphMaterials.push(material);
+    const cloud = new THREE.Points(geometry, material);
+    cloud.renderOrder = -0.5; // drawn before the screens, so always behind them
+    scene.add(cloud);
+    return geometry;
   });
-  scene.add(streams);
+
+  // Every line of code is a row of one texture, and all flying lines are one mesh: a single draw call.
+  const codeCanvas = canvasOf(1024, CODE.length * CODE_ROW);
+  const codeMap = texture(codeCanvas.canvas);
+  codeCanvas.ctx.font = `600 40px ${MONO}`;
+  const codeWidths = CODE.map((line) => Math.min(1024, Math.ceil(codeCanvas.ctx.measureText(line).width) + 8));
+  const codeCount = opts.lite ? 34 : 64;
+  const codePositions = new THREE.BufferAttribute(new Float32Array(codeCount * 12), 3).setUsage(THREE.DynamicDrawUsage);
+  const codeUvs = new Float32Array(codeCount * 8);
+  const codeIndex: number[] = [];
+  const lanes = Array.from({ length: codeCount }, (_, i) => {
+    const row = i % CODE.length;
+    const width = (codeWidths[row] / CODE_ROW) * CODE_HEIGHT;
+    const u = codeWidths[row] / 1024;
+    const top = 1 - row / CODE.length;
+    const bottom = 1 - (row + 1) / CODE.length;
+    codeUvs.set([0, top, u, top, 0, bottom, u, bottom], i * 8);
+    codeIndex.push(i * 4, i * 4 + 2, i * 4 + 1, i * 4 + 1, i * 4 + 2, i * 4 + 3);
+    // Outside the corridor of screens: overhead, or along either wall.
+    const overhead = i % (opts.lite ? 2 : 3) === 0;
+    const wall = (opts.lite ? 5 : 8.5) + Math.random() * 7;
+    const left = overhead ? (Math.random() - 0.5) * 22 - width / 2 : i % 2 ? wall : -wall - width;
+    const y = overhead ? 5 + Math.random() * 6 : FLOOR + 0.6 + Math.random() * 10;
+    [left, y, 0, left + width, y, 0, left, y - CODE_HEIGHT, 0, left + width, y - CODE_HEIGHT, 0]
+      .forEach((value, k) => { codePositions.array[i * 12 + k] = value; });
+    return { z: (i / codeCount) * 110 + Math.random() * 2, speed: 5 + Math.random() * 8 };
+  });
+  const codeGeometry = new THREE.BufferGeometry()
+    .setAttribute('position', codePositions)
+    .setAttribute('uv', new THREE.BufferAttribute(codeUvs, 2))
+    .setIndex(codeIndex);
+  const codeMaterial = new THREE.MeshBasicMaterial({ map: codeMap, transparent: true, depthWrite: false });
+  const code = new THREE.Mesh(codeGeometry, codeMaterial);
+  code.frustumCulled = false;
+  code.renderOrder = -0.5;
+  scene.add(code);
+
+  const drawCode = (colors: (typeof THEMES)[WorldTheme]['code']) => {
+    const { ctx } = codeCanvas;
+    ctx.clearRect(0, 0, 1024, CODE.length * CODE_ROW);
+    ctx.font = `600 40px ${MONO}`;
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    CODE.forEach((line, row) => {
+      let x = 4;
+      for (const [token, comment, string, keyword, number] of line.matchAll(CODE_TOKENS)) {
+        ctx.fillStyle = comment ? colors.comment : string ? colors.string : keyword ? colors.keyword : number ? colors.number : colors.text;
+        ctx.fillText(token, x, (row + 0.5) * CODE_ROW);
+        x += ctx.measureText(token).width;
+      }
+    });
+    codeMap.needsUpdate = true;
+  };
 
   const glow = canvasOf(256, 256);
   const glowMap = texture(glow.canvas);
@@ -282,7 +357,6 @@ export function createDigitalWorld(canvas: HTMLCanvasElement, opts: { ribbon: st
   let centre = 0.5;
   let size = { width: 1, height: 1 };
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
-  const matrix = new THREE.Matrix4();
   let time = 0;
   let last = 0;
   let frame = 0;
@@ -311,10 +385,10 @@ export function createDigitalWorld(canvas: HTMLCanvasElement, opts: { ribbon: st
     // The words arrive in reading order.
     ribbonMap.offset.x = time * (opts.rtl ? 0.018 : -0.018);
     lanes.forEach((lane, i) => {
-      matrix.setPosition(lane.x, lane.y, 10 - ((lane.z + time * lane.speed) % 110));
-      streams.setMatrixAt(i, matrix);
+      const z = ((lane.z + time * lane.speed) % 110) - 100; // toward the viewer
+      for (let corner = 0; corner < 4; corner++) codePositions.setZ(i * 4 + corner, z);
     });
-    streams.instanceMatrix.needsUpdate = true;
+    codePositions.needsUpdate = true;
     renderer.render(scene, camera);
   }
 
@@ -340,7 +414,7 @@ export function createDigitalWorld(canvas: HTMLCanvasElement, opts: { ribbon: st
       background.set(t.fog);
       fog.color.set(t.fog);
       gridMaterial.color.set(t.line);
-      dustMaterial.color.set(name === 'dark' ? '#dff58a' : '#6d8a35');
+      glyphMaterials.forEach((m) => m.color.set(name === 'dark' ? '#dff58a' : '#6d8a35'));
       bodyMaterial.color.set(t.body);
       tinted.forEach((m) => m.color.set(t.tint));
       reflections.forEach((m) => { m.opacity = t.reflect; });
@@ -353,6 +427,7 @@ export function createDigitalWorld(canvas: HTMLCanvasElement, opts: { ribbon: st
       glow.ctx.fillRect(0, 0, 256, 256);
       glowMap.needsUpdate = true;
       drawRibbon(t.text);
+      drawCode(t.code);
       if (!running) render();
     },
     resize(width: number, height: number) {
@@ -378,9 +453,8 @@ export function createDigitalWorld(canvas: HTMLCanvasElement, opts: { ribbon: st
       disposed = true;
       cancelAnimationFrame(frame);
       textures.forEach((t) => t.dispose());
-      [plane, bodyGeometry, ringGeometry, gridGeometry, dustGeometry, streamGeometry].forEach((g) => g.dispose());
-      [...tinted, ...reflections, bodyMaterial, ringFront, ringBack, gridMaterial, dustMaterial, streamMaterial, glowMaterial].forEach((m) => m.dispose());
-      streams.dispose();
+      [plane, bodyGeometry, ringGeometry, gridGeometry, codeGeometry, ...glyphGeometries].forEach((g) => g.dispose());
+      [...tinted, ...reflections, bodyMaterial, ringFront, ringBack, gridMaterial, codeMaterial, ...glyphMaterials, glowMaterial].forEach((m) => m.dispose());
       renderer.dispose();
     },
   };

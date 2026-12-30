@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import ContentPage, { base, s } from '@/components/seo/ContentPage';
+import PhoneScreens from '@/components/seo/PhoneScreens';
 import { articlePath } from '@/data/articles';
 import { getArticles } from '@/data/localized';
 import { formatDate } from '@/i18n/config';
@@ -27,9 +28,13 @@ const BlogPage = async ({ params }: LangProps) => {
                 <div className={base.grid}>
                     {getArticles(locale).map((article) => (
                         <Link key={article.slug} href={articlePath(article.slug)} className={base.related}>
-                            <span className={s.shot}>
-                                <Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 767px) 100vw, 660px" />
-                            </span>
+                            {article.phones ? (
+                                <PhoneScreens {...article.phones} alt={article.imageAlt} sizes="(max-width: 767px) 28vw, 180px" />
+                            ) : (
+                                <span className={s.shot}>
+                                    <Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 767px) 100vw, 660px" />
+                                </span>
+                            )}
                             <h2 className={s.cardTitle}>{article.title}</h2>
                             <p><bdi>{article.category}</bdi> · <time dateTime={article.published}>{formatDate(locale, article.published)}</time></p>
                         </Link>

@@ -2,29 +2,23 @@
 import Link from '@/i18n/LocaleLink';
 import { useI18n } from '@/i18n/I18nProvider';
 import Image from 'next/image';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from '@/plugins';
 import type { HomeContent } from './content';
+import ProjectGallery from './ProjectGallery';
 import { pinStage } from '@/utils/pinStage';
 import RitghtArrowIconPortfolio from '@/svg/home/PortfolioIcons/RitghtArrowIconPortfolio';
 import s from './PortfolioAreaHomeOne.module.scss';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Small local thumbnails, so the hover preview appears at once.
-const thumb = (id: string) => `/assets/img/projects/thumbs/${id}.webp`;
-
-const PortfolioAreaHomeOne = ({ projects, featured }: Pick<HomeContent, 'projects' | 'featured'>) => {
+const PortfolioAreaHomeOne = ({ projects, featured, gallery }: Pick<HomeContent, 'projects' | 'featured' | 'gallery'>) => {
   const { t: { portfolio: t, tags } } = useI18n();
   const byId = Object.fromEntries(projects.map((project) => [project.id, project]));
   const total = featured.length;
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const list = useRef<HTMLDivElement>(null);
-  const preview = useRef<HTMLDivElement>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
-  const [loaded, setLoaded] = useState<string | null>(null);
 
   // The pinned scenes: the left half wipes upward while the right half wipes downward.
   useEffect(() => {
@@ -79,27 +73,6 @@ const PortfolioAreaHomeOne = ({ projects, featured }: Pick<HomeContent, 'project
     });
     return () => mm.revert();
   }, [total]);
-
-  // The index: a picture of the hovered project follows the pointer.
-  useEffect(() => {
-    const area = list.current;
-    const card = preview.current;
-    if (!area || !card || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const x = gsap.quickTo(card, 'x', { duration: 0.6, ease: 'power3.out' });
-    const y = gsap.quickTo(card, 'y', { duration: 0.6, ease: 'power3.out' });
-    const onMove = (e: PointerEvent) => {
-      const box = area.getBoundingClientRect();
-      x(Math.min(e.clientX - box.left + 28, box.width - card.offsetWidth));
-      y(e.clientY - box.top - card.offsetHeight / 2);
-    };
-    area.addEventListener('pointermove', onMove);
-    return () => {
-      area.removeEventListener('pointermove', onMove);
-      gsap.killTweensOf(card);
-    };
-  }, []);
-
-  const shown = hovered ? byId[hovered] : null;
 
   return (
     <section className={s.area}>
@@ -164,26 +137,7 @@ const PortfolioAreaHomeOne = ({ projects, featured }: Pick<HomeContent, 'project
       </div>
       </div>
 
-      <div className={s.index}>
-        <h3>{t.indexTitle} <sup>{projects.length}</sup></h3>
-        <div ref={list} className={s.list} onPointerLeave={() => setHovered(null)}>
-          <ul>
-            {projects.map((project) => (
-              <li key={project.id}>
-                <Link href={`/portfolio-details/${project.id}`} onPointerEnter={() => setHovered(project.id)}>
-                  <span className={s.rowTitle}>{project.title}</span>
-                  <span>{project.technology}</span>
-                  <span>{tags[project.tag]}</span>
-                  <span>{project.date}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div ref={preview} className={s.preview} data-open={!!shown && loaded === shown.id} aria-hidden="true">
-            {shown && <Image key={shown.id} src={thumb(shown.id)} unoptimized alt="" fill sizes="340px" loading="eager" onLoad={() => setLoaded(shown.id)} />}
-          </div>
-        </div>
-      </div>
+      <ProjectGallery gallery={gallery} />
     </section>
   );
 };

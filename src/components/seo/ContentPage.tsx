@@ -11,6 +11,7 @@ import { breadcrumbSchema } from '@/lib/seo';
 import base from '@/components/portfolio-details-3/CaseStudyArea.module.scss';
 import s from './ContentPage.module.scss';
 import JsonLd from './JsonLd';
+import PhoneScreens from './PhoneScreens';
 
 export { base, s };
 
@@ -54,16 +55,11 @@ export const ProjectCards = ({ locale, ids }: { locale: Locale; ids: string[] })
         <div className={base.grid}>
             {ids.map((id) => projects[id]).map(({ id, title, technology, tag, services }) => {
                 const alt = fill(t.imageAlt, { title, technology, tag: tags[tag] });
-                // A phone screenshot cropped to a wide card shows only its top, so apps show three whole screens.
                 const phones = tag === 'mobile app' ? featuredProjects.find((item) => item.id === id)?.screens : undefined;
                 return (
                     <Link key={id} href={`/portfolio-details/${id}`} className={base.related}>
                         {phones ? (
-                            <span className={`${s.shot} ${s.phones}`}>
-                                {phones.map((src, i) => (
-                                    <Image key={src} src={src} alt={i === 0 ? alt : ''} width={900} height={1950} sizes="(max-width: 767px) 28vw, 180px" />
-                                ))}
-                            </span>
+                            <PhoneScreens screens={phones} alt={alt} sizes="(max-width: 767px) 28vw, 180px" />
                         ) : (
                             <span className={s.shot}>
                                 <Image src={`/assets/img/projects/thumbs/${id}.webp`} alt={alt} fill sizes="(max-width: 767px) 100vw, 660px" />
