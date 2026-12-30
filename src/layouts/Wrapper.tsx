@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect } from "react";
 import { animationCreate } from "@/utils/utils";
 import { throwableAnimation } from "@/utils/throwableAnimation";
 import ScrollToTop from "@/components/common/ScrollToTop";
+import WhatsAppButton from "@/components/common/WhatsAppButton";
 import { ToastContainer } from "react-toastify";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
@@ -97,6 +98,7 @@ const Wrapper = ({ children }: any) => {
       {children}
       <ToastContainer position={rtl ? "top-left" : "top-right"} rtl={rtl} aria-label={t.common.notifications} />
       <AnimateMouse/>
+      <WhatsAppButton />
       <ScrollToTop />
     </ContextProvider>
   );

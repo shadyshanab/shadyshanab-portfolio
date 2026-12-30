@@ -6,7 +6,7 @@ import contact_img from "@/assets/img/contact/img.png";
 import contact_flower_img_1 from "@/assets/img/contact/contact-flower.png";
 import contact_flower_img_2 from "@/assets/img/contact/contact-flower-text.png";
 import ContactForm from '../forms/ContactForm';
-import { site } from '@/config/site';
+import { site, whatsappUrl } from '@/config/site';
 import { useI18n } from '@/i18n/I18nProvider';
 import { Lines } from '@/i18n/Text';
 
@@ -17,7 +17,7 @@ const categories = [
 ] as const;
 
 const ContactArea = () => {
-  const { t: { contact: t } } = useI18n();
+  const { t: { contact: t, common, social, site: about } } = useI18n();
   const categorys = categories.map((id) => ({ id, title: t.interests[id] }));
 
 
@@ -62,9 +62,14 @@ const ContactArea = () => {
                       <span>{t.emailMe}</span>
                       <a className="email-font" dir="ltr" href={`mailto:${site.email}`}>{site.email}</a>
                     </div>
+                    <div className="contact-inner__mail-info mt-30">
+                      <span>{t.whatsappMe}</span>
+                      <a className="email-font" dir="ltr" href={whatsappUrl(social.whatsappMessage)} target="_blank" rel="noopener">{site.whatsapp.label}</a>
+                    </div>
                   </div>
                   <div className="col-xl-6 col-lg-6 col-md-6">
                     <div className="contact-inner__mail-text">
+                      <p><strong><bdi>{site.businessName}</bdi></strong>{common.listComma}{about.city}{common.listComma}{about.areas[0]}</p>
                       <p><Lines text={t.info} /></p>
                     </div>
                   </div>

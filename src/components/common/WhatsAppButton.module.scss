@@ -1,0 +1,30 @@
+.button {
+    position: fixed;
+    left: 50px;
+    bottom: 50px;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #1da851;
+    color: #fff;
+    box-shadow: 0 8px 16px rgba(3, 4, 28, 0.3);
+
+    &:hover {
+        color: #fff;
+        background: #178a42;
+    }
+
+    &:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 767px) {
+        left: 20px;
+        bottom: 20px;
+    }
+}

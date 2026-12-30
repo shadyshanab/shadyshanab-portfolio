@@ -44,6 +44,8 @@ const en = {
         linkedin: 'Shady Shanab on LinkedIn',
         email: 'Email Shady Shanab',
         github: 'Shady Shanab on GitHub',
+        whatsapp: 'Chat with Shady Shanab on WhatsApp',
+        whatsappMessage: 'Hello Shady, I want to ask about a project.',
     },
     footer: {
         title: "Let's talk about \n the next big thing",
@@ -320,6 +322,7 @@ const en = {
         title1: 'Let’s Talk',
         title2: 'About your Project',
         emailMe: 'Email Me:',
+        whatsappMe: 'WhatsApp:',
         info: 'Interested in working with me? Submit your \n project inquiry using the form below.',
         interested: "I'm interested in...",
         interests: {

@@ -48,6 +48,8 @@ const ar: Dictionary = {
         linkedin: 'شادي شنب على LinkedIn',
         email: 'راسل شادي شنب بالبريد الإلكتروني',
         github: 'شادي شنب على GitHub',
+        whatsapp: 'تحدث مع شادي شنب على واتساب',
+        whatsappMessage: 'مرحبًا شادي، أريد أن أسألك عن مشروع.',
     },
     footer: {
         title: 'لنتحدث عن \n مشروعك الكبير القادم',
@@ -322,6 +324,7 @@ const ar: Dictionary = {
         title1: 'لنتحدث',
         title2: 'عن مشروعك',
         emailMe: 'راسلني على:',
+        whatsappMe: 'واتساب:',
         info: 'هل ترغب في العمل معي؟ أرسل تفاصيل \n مشروعك عبر النموذج أدناه.',
         interested: 'أنا مهتم بـ...',
         interests: {

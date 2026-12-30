@@ -21,7 +21,7 @@ const contacts = [
 
 const FooterOne = ({ style }: any) => {
   const bg_img = style ? "/assets/img/footer/overly-bg-2.png" : "/assets/img/skill/bg-distort.png";
-  const { t: { common, footer: t }, services } = useI18n();
+  const { t: { common, footer: t, site: about }, services } = useI18n();
 
   // The header has no menu, so this is how visitors and search engines reach every page.
   const footer_links = [
@@ -129,6 +129,10 @@ const FooterOne = ({ style }: any) => {
               <nav className="tp-footer-links" aria-label={common.sitePages}>
                 {footer_links.map(({ href, name }) => <Link key={href} href={href}>{name}</Link>)}
               </nav>
+
+              <p className="tp-footer-business">
+                <bdi>{site.businessName}</bdi>{common.listComma}{about.city}{common.listComma}{about.areas[0]}
+              </p>
             </div>
           </div>
         </div>
