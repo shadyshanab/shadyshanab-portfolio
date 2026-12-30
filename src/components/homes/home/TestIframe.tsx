@@ -62,7 +62,7 @@ const TestIframe = ({ projects, featured, gallery, articles }: HomeContent) => {
                             style={{ width: "100%", height: "640px", border: "0" }}
                             loading="lazy"></iframe>
 
-                        <ServiceAreaHomeOne />
+                        <ServiceAreaHomeOne projects={projects} articles={articles} />
                         <MarqueeAreaHomeOne />
                         <AboutAreaHomeOne />
                         <PortfolioAreaHomeOne projects={projects} featured={featured} gallery={gallery} />

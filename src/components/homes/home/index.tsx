@@ -28,7 +28,7 @@ const HomeOne = ({ projects, featured, gallery, articles }: HomeContent) => {
             <main>
               <HeroAreaHome />
               <BrandAreaHomeOne />
-              <ServiceAreaHomeOne />
+              <ServiceAreaHomeOne projects={projects} articles={articles} />
               <MarqueeAreaHomeOne />
               <PortfolioAreaHomeOne projects={projects} featured={featured} gallery={gallery} />
               <SkillAreaHomeOne />

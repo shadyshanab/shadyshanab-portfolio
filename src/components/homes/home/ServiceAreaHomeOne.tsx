@@ -3,34 +3,50 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from '@/i18n/LocaleLink';
 import { useI18n } from '@/i18n/I18nProvider';
+import { articlePath } from '@/data/articles';
 import { servicePath } from '@/data/services';
 import { fill } from '@/i18n/config';
 import { Lines } from '@/i18n/Text';
+import type { HomeContent } from './content';
 
 import shape_1 from "@/assets/img/services/shape/services-shape-1.png";
 import shape_2 from "@/assets/img/services/shape/services-shape-2.png";
 
 
-// In the order of the texts: the panel id, and the /services page that says more.
-const panels = [
-  { tab_id: "One", service: "web-developer" },
-  { tab_id: "Two", service: "erp-developer" },
-  { tab_id: "Three", service: "web-developer" },
-  { tab_id: "Four", service: "ux-designer" },
-  { tab_id: "Five", service: "mobile-app-developer" },
-  { tab_id: "Six", service: "web-developer" },
-  { tab_id: "Seven", service: "web-developer" },
+interface Panel {
+  tab_id: string;
+  /** The /services page that says more. */
+  service: string;
+  /** Keys in `allProjects`. */
+  projects: string[];
+  /** An article that helps to decide, by slug. */
+  article?: string;
+}
+
+// In the order of the texts, the most requested services first.
+const panels: Panel[] = [
+  { tab_id: "One", service: "web-developer", projects: ["alsaad-keys", "clara", "veilya"], article: "how-to-start-an-online-store-in-egypt" },
+  { tab_id: "Two", service: "web-developer", projects: ["pythonx", "digital-sales", "alrehaili"], article: "website-cost-in-egypt" },
+  { tab_id: "Three", service: "mobile-app-developer", projects: ["kemet", "city-stores", "news-app"], article: "app-development-cost-in-egypt" },
+  { tab_id: "Four", service: "erp-developer", projects: ["lycee-balzak-erp", "standard-erp", "hr", "inventory-management-system"], article: "erp-modules-where-to-start" },
+  { tab_id: "Five", service: "gold-shop-software", projects: ["jewelry"] },
+  { tab_id: "Six", service: "software-engineer", projects: ["meetntrain", "meetntrain-dashboard", "venues"] },
+  { tab_id: "Seven", service: "software-engineer", projects: ["alsaad-keys", "clara"] },
+  { tab_id: "Eight", service: "ux-designer", projects: ["meetntrain-dashboard", "alsaad-keys", "kemet"] },
 ];
+
+const link_style = { textDecoration: 'underline', textUnderlineOffset: '4px' };
 
 const YELLOW = { backgroundColor: "#FFDB59", color: "#121212" };
 const GREEN = { backgroundColor: "#00CC97" };
 const PINK = { backgroundColor: "#FF759C" };
 const capsule_styles = [GREEN, PINK, YELLOW, YELLOW, GREEN, YELLOW, GREEN, { backgroundColor: "#19B3F1" }, PINK, YELLOW];
 
-const ServiceAreaHomeOne = () => {
+const ServiceAreaHomeOne = ({ projects, articles }: Pick<HomeContent, 'projects' | 'articles'>) => {
   const [active, setActive] = useState(0);
   const { t: { servicesArea: t }, services } = useI18n();
   const accordion_data = panels.map((panel, i) => ({ ...panel, ...t.items[i], id: i + 1 }));
+  const projectTitle = (id: string) => projects.find((project) => project.id === id)?.title;
 
   const handleItemClick = (index: number) => {
     setActive(index);
@@ -114,15 +130,22 @@ const ServiceAreaHomeOne = () => {
                             <p>{item.answer}</p>
                               <p><strong>{t.examples}</strong></p>
                             <ul>
-                              {item.examples.map((feature, index) => (
-                                <li key={index}>{feature}</li>
+                              {item.projects.map((id) => (
+                                <li key={id}><Link href={`/portfolio-details/${id}`}>{projectTitle(id)}</Link></li>
                               ))}
                             </ul>
                             <p className="mt-20">
-                              <Link href={servicePath(item.service)} style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}>
+                              <Link href={servicePath(item.service)} style={link_style}>
                                 {fill(t.more, { name: services.find(({ slug }) => slug === item.service)?.name ?? '' })}
                               </Link>
                             </p>
+                            {item.article && (
+                              <p>
+                                <Link href={articlePath(item.article)} style={link_style}>
+                                  {articles.find(({ slug }) => slug === item.article)?.title}
+                                </Link>
+                              </p>
+                            )}
                           </div>
                         </div>
                         <span className="accordion-item-border"></span>
