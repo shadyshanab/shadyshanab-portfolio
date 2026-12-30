@@ -2,18 +2,18 @@
 const en = {
     site: {
         name: 'Shady Shanab',
-        alternateName: ['Shady Elsayed'],
+        alternateName: ['Shady Elsayed', 'Shady Elsayed Metwaly Ahmed'],
         jobTitle: 'Software Engineer & Developer: Web, Mobile & ERP',
         /** For search engines only. */
         occupations: ['Software engineer', 'Software developer', 'Web developer', 'Mobile app developer'],
         description:
             'Shady Shanab is a software engineer, developer and UX designer in Cairo, Egypt, working on web, mobile and ERP products. He builds with Next.js, React and React Native.',
-        portraitAlt: 'Shady Shanab, web, mobile and ERP developer',
+        portraitAlt: 'Shady Shanab, software engineer and web, mobile and ERP developer',
         city: 'Cairo',
         university: 'Arab Academy for Science, Technology and Maritime Transport',
         areas: ['Egypt', 'United Arab Emirates', 'Worldwide'],
         knowsAbout: [
-            'Software development', 'Web development', 'Mobile app development', 'ERP systems', 'User experience design', 'E-commerce', 'Technical SEO',
+            'Software engineering', 'Software development', 'Web development', 'Mobile app development', 'ERP systems', 'User experience design', 'E-commerce', 'Technical SEO',
         ],
     },
     common: {
@@ -44,7 +44,6 @@ const en = {
         linkedin: 'Shady Shanab on LinkedIn',
         email: 'Email Shady Shanab',
         github: 'Shady Shanab on GitHub',
-        whatsapp: 'Chat with Shady Shanab on WhatsApp',
         whatsappMessage: 'Hello Shady, I want to ask about a project.',
     },
     footer: {
@@ -60,12 +59,12 @@ const en = {
     home: {
         metaTitle: 'Software Engineer, Web & App Developer in Egypt | Shady Shanab',
         metaDescription:
-            'Freelance web developer, mobile app developer and software engineer in Cairo, Egypt. Websites, online stores, apps and ERP systems. See 18 projects.',
+            'Freelance software engineer, web developer and mobile app developer in Cairo, Egypt. Websites, online stores, apps and ERP systems. See 18 projects.',
         ogTitle: 'Software Engineer, Web & App Developer',
         ogLabel: 'Cairo, Egypt',
     },
     hero: {
-        ribbon: 'Shady Shanab • Web Developer • UX Designer • App Developer •',
+        ribbon: 'Shady Shanab • Software Engineer • UX Designer • App Developer •',
         hello: 'Hello There!',
         name: 'I am Shady Shanab a',
         heading: 'I am Shady Shanab, a software engineer, web, mobile app and ERP developer and UX designer in Cairo, Egypt',
@@ -75,7 +74,7 @@ const en = {
         info: 'Freelance software engineer in Cairo, Egypt. I design and build websites, online stores, mobile apps and ERP systems.',
         button: 'Get \n In Touch',
         scroll: 'Scroll into the portfolio',
-        portraitAlt: 'Shady Shanab, web, mobile and ERP developer and UX designer',
+        portraitAlt: 'Shady Shanab, software engineer, web, mobile and ERP developer and UX designer',
     },
     brands: {
         title: "Trusted by the \n brands I've worked with",
@@ -238,14 +237,15 @@ const en = {
         all: 'View All Posts',
     },
     about: {
-        metaTitle: 'Software Developer in Cairo, Egypt',
+        metaTitle: 'About: Software Engineer & Developer in Cairo',
         metaDescription:
-            'Shady Shanab is a software developer in Cairo, Egypt: web, mobile and ERP, and front end developer at MeetnTrain. Experience, education and LinkedIn.',
-        title: 'Shady Shanab, software developer in Cairo, Egypt',
-        intro: 'I am a software developer and UX designer in Cairo, Egypt. I build websites, mobile apps and ERP systems with Next.js, React and React Native, and I design what I build. Today I work on MeetnTrain, a sports-community platform in the UAE.',
+            'Shady Shanab is a software engineer and developer in Cairo, Egypt: web, mobile and ERP, and front end developer at MeetnTrain. Experience, education and LinkedIn.',
+        title: 'Shady Shanab, software engineer and developer in Cairo, Egypt',
+        intro: 'I am a software engineer, developer and UX designer in Cairo, Egypt. I build websites, mobile apps and ERP systems with Next.js, React and React Native, and I design what I build. Today I work on MeetnTrain, a sports-community platform in the UAE.',
         linkedin: 'Connect on LinkedIn',
         github: 'See my GitHub',
         contact: 'Contact me',
+        whatsapp: 'Chat on WhatsApp',
         cv: 'Download my CV',
         services: 'What I do',
         historyTitle: 'Experience and education',
@@ -269,7 +269,7 @@ const en = {
     servicesPage: {
         metaTitle: 'Web, Mobile & ERP Services in Cairo, Egypt',
         metaDescription:
-            'Services by Shady Shanab, a freelance software developer in Cairo, Egypt: websites and online stores, mobile apps, custom ERP systems and UI/UX design.',
+            'Services by Shady Shanab, a freelance software engineer and developer in Cairo, Egypt: websites and online stores, mobile apps, custom ERP systems and UI/UX design.',
         title: 'Web, mobile, ERP and design services in Cairo, Egypt',
         intro: 'I am a freelance software engineer and developer in Cairo, working with clients across Egypt, in the UAE and remotely. Choose a service to see what it includes, related projects and answers to common questions.',
         work: 'Selected work',
@@ -278,7 +278,7 @@ const en = {
     projectsPage: {
         metaTitle: 'Projects: Websites, Apps & ERP Systems',
         metaDescription:
-            'Websites, online stores, dashboards, ERP systems and mobile apps built by Shady Shanab, a web developer in Cairo, Egypt, with Next.js, React and React Native.',
+            'Websites, online stores, dashboards, ERP systems and mobile apps built by Shady Shanab, a software engineer in Cairo, Egypt, with Next.js, React and React Native.',
         title: 'Websites, apps and ERP systems I have built',
         intro: 'Work for clients and companies in Egypt, the UAE and beyond. Open a project to see its screens, features and technology.',
         groups: { website: 'Websites, dashboards and ERP systems', 'mobile app': 'Mobile apps' } as Record<string, string>,
@@ -317,7 +317,7 @@ const en = {
     contact: {
         metaTitle: 'Contact: Hire a Web, Mobile or ERP Developer',
         metaDescription:
-            'Tell me about your website, mobile app, ERP system or UX project. Email Shady Shanab, a developer and designer in Cairo, Egypt, or connect on LinkedIn.',
+            'Tell me about your website, mobile app, ERP system or UX project. Email Shady Shanab, a software engineer in Cairo, Egypt, or connect on LinkedIn.',
         subtitle: 'Contact Me',
         title1: 'Let’s Talk',
         title2: 'About your Project',

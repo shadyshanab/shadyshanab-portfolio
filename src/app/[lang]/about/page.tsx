@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import HeroImage from '@/assets/img/hero/profile-picture.png';
 import ContentPage, { base, ProjectCards, s } from '@/components/seo/ContentPage';
-import { site } from '@/config/site';
+import { site, whatsappUrl } from '@/config/site';
 import { getServices } from '@/data/localized';
 import { servicePath } from '@/data/services';
 import { getDictionary } from '@/i18n/dictionaries';
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: LangProps): Promise<Metadata>
 
 const AboutPage = async ({ params }: LangProps) => {
     const { locale } = await readParams(params);
-    const { about, common, site: person } = getDictionary(locale);
+    const { about, common, site: person, social } = getDictionary(locale);
 
     return (
         <ContentPage locale={locale} trail={[{ name: common.about, path: '/about' }]} schema={[profilePageSchema(locale), personSchema(locale)]}>
@@ -30,6 +30,7 @@ const AboutPage = async ({ params }: LangProps) => {
                         <a href={site.linkedin} target="_blank" rel="me noopener">{about.linkedin}</a>
                         <a href={site.github} target="_blank" rel="me noopener">{about.github}</a>
                         <Link href="/contact">{about.contact}</Link>
+                        <a href={whatsappUrl(social.whatsappMessage)} target="_blank" rel="noopener">{about.whatsapp}</a>
                         <a href={site.cv}>{about.cv}</a>
                     </div>
                 </div>
