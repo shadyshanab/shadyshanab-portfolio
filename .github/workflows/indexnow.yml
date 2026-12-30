@@ -1,0 +1,16 @@
+name: IndexNow
+
+# Vercel reports each deploy to GitHub; this runs once a production one is live.
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/indexnow.mjs
