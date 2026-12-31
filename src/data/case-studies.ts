@@ -16,6 +16,13 @@ const lyceeScreens: ProjectScreen[] = [
     { src: `${IMG}/lyceebalzak/purchase-invoice.webp`, title: 'Purchase invoice', caption: 'Items, discounts and tax calculated line by line.' },
     { src: `${IMG}/lyceebalzak/refund-invoice.webp`, title: 'Refund invoice', caption: 'A clear summary that is ready to print.' },
     { src: `${IMG}/lyceebalzak/permissions.webp`, title: 'Roles and permissions', caption: 'Read, add, edit and remove rights, set for each role.' },
+    { src: `${IMG}/lyceebalzak/student-reports.webp`, title: 'Student affairs reports', caption: 'Eleven reports, from nationalities and siblings to school certificates.' },
+    { src: `${IMG}/lyceebalzak/purchase-report.webp`, title: 'Purchase report', caption: 'Opens as a document, ready to print or download.' },
+    { src: `${IMG}/lyceebalzak/student-affairs.webp`, title: 'Student affairs menu', caption: 'Each area opens its own list of pages.' },
+    { src: `${IMG}/lyceebalzak/chart-of-accounts.webp`, title: 'Chart of accounts', caption: 'Accounts in levels, with Arabic, English and French names.' },
+    { src: `${IMG}/lyceebalzak/purchases.webp`, title: 'Purchases', caption: 'Every invoice with its tax, currency and payment type.' },
+    { src: `${IMG}/lyceebalzak/invoice-totals.webp`, title: 'Invoice totals', caption: 'Discounts, tax and the final amount, also written in words.' },
+    { src: `${IMG}/lyceebalzak/settings.webp`, title: 'Program settings', caption: 'Choose the account behind each stock movement.' },
 ];
 
 export const lyceeCaseStudy: CaseStudy = {

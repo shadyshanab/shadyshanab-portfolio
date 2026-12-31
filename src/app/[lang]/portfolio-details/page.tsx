@@ -9,6 +9,9 @@ import { pageMetadata, personSchema } from '@/lib/seo';
 
 const path = '/portfolio-details';
 
+/** Tagged as websites, but listed in a section of their own. */
+const erpProjects = ['lycee-balzak-erp', 'standard-erp', 'hr', 'inventory-management-system', 'jewelry'];
+
 export async function generateMetadata({ params }: LangProps): Promise<Metadata> {
     const { locale } = await readParams(params);
     const { metaTitle: title, metaDescription: description } = getDictionary(locale).projectsPage;
@@ -29,10 +32,10 @@ const ProjectsPage = async ({ params }: LangProps) => {
                 <Link href={servicesPath}>{common.services}</Link>
             </div>
 
-            {Object.entries(t.groups).map(([tag, name]) => (
-                <section key={tag} className={base.section}>
+            {Object.entries(t.groups).map(([group, name]) => (
+                <section key={group} className={base.section}>
                     <h2 className={base.heading}>{name}</h2>
-                    <ProjectCards locale={locale} ids={projects.filter((project) => project.tag === tag).map(({ id }) => id)} />
+                    <ProjectCards locale={locale} ids={projects.filter(({ id, tag }) => (erpProjects.includes(id) ? 'erp' : tag) === group).map(({ id }) => id)} />
                 </section>
             ))}
         </ContentPage>

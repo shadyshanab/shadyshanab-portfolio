@@ -1,4 +1,5 @@
 import type { CaseStudy, ProjectData } from '@/types/project';
+import { caseStudiesAr } from './case-studies';
 
 /** Arabic texts of a case study. Values, images and tools come from the English data, in the same order. */
 export interface CaseStudyText extends Pick<CaseStudy, 'tagline' | 'role' | 'challenge' | 'features' | 'engineering' | 'screensNote' | 'relatedHeading'> {
@@ -223,14 +224,16 @@ export const projectsAr: Record<string, ProjectText> = {
     'digital-sales': {
         title: 'Digital Sales',
         client: 'Digital Sales',
-        services: ['صفحة هبوط', 'إدارة الحملات', 'التحليلات', 'تقارير العملاء'],
-        description: 'Digital Sales حل متكامل لإدارة حملات التسويق الرقمي، يشمل إدارة الحملات والتحليلات وتقارير العملاء. يساعد الوكالات على إدارة جهود التسويق الرقمي لعملائها ومتابعة الأداء بسهولة، ما يجعله أداة عملية للعاملين في التسويق الرقمي.',
+        services: ['موقع شركة', 'صفحة هبوط', 'عرض المجالات', 'نموذج طلب سعر'],
+        description: 'موقع لشركة تعمل في التحول الرقمي والتجارة الإلكترونية. يعرّف بخدمات الشركة والمجالات والعلامات التجارية التي تعمل معها وخطوات عملها، ويتيح للزائر طلب عرض سعر.',
+        caseStudy: caseStudiesAr['digital-sales'],
     },
     'inventory-management-system': {
         title: 'نظام إدارة المخزون',
         client: 'مجموعة سعد',
         services: ['إدارة المنتجات', 'إدارة المشتريات', 'إدارة المبيعات', 'إدارة المخزون', 'التقارير', 'لوحة تحكم'],
         description: 'نظام لإدارة المخزون طوّرته لصالح NextERP، ويضم وحدات لإدارة المنتجات والمشتريات والمبيعات والمخزون، إضافة إلى التقارير ولوحة التحكم. حل مثالي للشركات الصغيرة التي تريد إدارة مخزونها.',
+        caseStudy: caseStudiesAr['inventory-management-system'],
     },
     'lycee-balzak-erp': {
         title: 'نظام ERP لمدرسة Lycée Balzac',
@@ -267,6 +270,13 @@ export const projectsAr: Record<string, ProjectText> = {
                 { title: 'فاتورة الشراء', caption: 'الأصناف والخصومات والضريبة محسوبة سطرًا بسطر.' },
                 { title: 'فاتورة المرتجع', caption: 'ملخص واضح جاهز للطباعة.' },
                 { title: 'الأدوار والصلاحيات', caption: 'حقوق الاطلاع والإضافة والتعديل والحذف محددة لكل دور.' },
+                { title: 'تقارير شؤون الطلاب', caption: 'أحد عشر تقريرًا، من الجنسيات والإخوة إلى الشهادات المدرسية.' },
+                { title: 'تقرير المشتريات', caption: 'يُفتح مستندًا جاهزًا للطباعة أو التنزيل.' },
+                { title: 'قائمة شؤون الطلاب', caption: 'يفتح كل قسم قائمة صفحاته الخاصة.' },
+                { title: 'شجرة الحسابات', caption: 'حسابات في مستويات بأسماء عربية وإنجليزية وفرنسية.' },
+                { title: 'المشتريات', caption: 'كل فاتورة مع ضريبتها وعملتها وطريقة دفعها.' },
+                { title: 'إجماليات الفاتورة', caption: 'الخصومات والضريبة والمبلغ النهائي، مكتوبًا بالحروف أيضًا.' },
+                { title: 'إعدادات البرنامج', caption: 'اختيار الحساب المرتبط بكل حركة مخزون.' },
             ],
             relatedHeading: MORE_SYSTEMS,
             related: [hrCard, jewelryCard],
@@ -277,6 +287,7 @@ export const projectsAr: Record<string, ProjectText> = {
         client: 'Standard',
         services: ['المحاسبة', 'المبيعات', 'المشتريات', 'المخزون', 'التقارير', 'الصلاحيات'],
         description: 'نظام ERP شامل طوّرته لإدارة المؤسسات، يجمع المحاسبة والقيود اليومية والمبيعات والمشتريات والمخزون والتقارير والصلاحيات في حل واحد متكامل.',
+        caseStudy: caseStudiesAr['standard-erp'],
     },
     hr: {
         title: 'نظام الموارد البشرية',
@@ -354,19 +365,22 @@ export const projectsAr: Record<string, ProjectText> = {
         title: 'Venues',
         client: 'MeetnTrain',
         services: ['اكتشاف الأماكن', 'نظام حجز', 'إدارة الفعاليات'],
-        description: 'Venues موقع يعرّف بأماكن إقامة الفعاليات في الإمارات ويتيح حجزها عبر الإنترنت، ويجمع اكتشاف الأماكن والحجز وإدارة الفعاليات في حل واحد متكامل.',
+        description: 'موقع لاكتشاف الملاعب والأماكن الرياضية وحجزها، طُوّر لصالح MeetnTrain. يبحث اللاعب حسب الرياضة والمدينة، ويقارن الملاعب والأسعار والمواعيد، ثم يحجز ويدفع عبر الإنترنت.',
+        caseStudy: caseStudiesAr['venues'],
     },
     'venues-dashboard': {
         title: 'لوحة تحكم Venues',
         client: 'MeetnTrain',
         services: ['إدارة الأماكن', 'إدارة الحجوزات', 'إدارة الفعاليات'],
-        description: 'لوحة تحكم متكاملة لأصحاب أماكن الفعاليات ومنظّميها، تشمل عرض الأماكن وحجزها وإدارة الفعاليات، وتتيح لهم متابعة أماكنهم وفعالياتهم بسهولة.',
+        description: 'لوحة التحكم التي تُدار منها الأماكن الرياضية على Venues. يضيف أصحاب الأماكن ملاعبهم، ويحددون المواعيد والأسعار لكل يوم، ويتابعون الحجوزات والمدفوعات على تقويم.',
+        caseStudy: caseStudiesAr['venues-dashboard'],
     },
     pythonx: {
         title: 'PythonX',
         client: 'Pythonx',
         services: ['تطوير المواقع', 'تطوير تطبيقات الجوال', 'حلول تقنية'],
         description: 'موقع أنيق من صفحة واحدة لشركة Pythonx Tech Solutions المتخصصة في تطوير المواقع وتطبيقات الجوال. يضم الموقع واجهة افتتاحية جذابة وأقسامًا للتعريف بالشركة ورسالتها ورؤيتها ونموذج تواصل، ويبرز خبرة Pythonx والتزامها بأحدث التقنيات.',
+        caseStudy: caseStudiesAr['pythonx'],
     },
     kemet: {
         title: 'Kemet VR',
@@ -413,6 +427,7 @@ export const projectsAr: Record<string, ProjectText> = {
         services: ['محتوى تعليمي', 'أخبار متجددة', 'مصادر للطلاب'],
         description: 'نبغة تطبيق تعليمي حديث يساعد الطلاب على متابعة أحدث أخبار التعليم، ويوفّر لهم نماذج الامتحانات والمواد الدراسية والإعلانات الأكاديمية المهمة، بواجهة سهلة الاستخدام وتحديثات مستمرة تبقيهم على اطلاع واستعداد.',
         statement: 'أخبار التعليم ونماذج الامتحانات والمواد الدراسية للطلاب.',
+        caseStudy: caseStudiesAr['news-app'],
     },
     'city-stores': {
         title: 'City Stores',
@@ -457,11 +472,13 @@ export const projectsAr: Record<string, ProjectText> = {
         client: 'الشيخ إبراهيم الرحيلي',
         services: ['إدارة المحتوى', 'تطوير WordPress', 'محتوى إسلامي'],
         description: 'موقع إسلامي للشيخ إبراهيم الرحيلي يضم مدونات ومقالات ومواد صوتية ومرئية عن الإسلام، في حل متكامل لنشر المحتوى الإسلامي وإدارته.',
+        caseStudy: caseStudiesAr['alrehaili'],
     },
     veilya: {
         title: 'Veilya',
         client: 'Veilya',
         services: ['تجارة إلكترونية', 'WooCommerce', 'متجر إلكتروني'],
         description: 'Veilya متجر إلكتروني متكامل لبيع الحجاب والإكسسوارات، مبني باستخدام WordPress وWooCommerce.',
+        caseStudy: caseStudiesAr['veilya'],
     },
 };

@@ -1,8 +1,6 @@
 import {
-    digitalSalesList, inventoryList, newsList,
-    pythonXList, rehailiList, standardErpList,
-    veilyaList, venuesDashboardList, venuesList
-} from "@/image-cloudinary-urls/projectsUrlsList";
+    digitalSalesCaseStudy, inventoryCaseStudy, standardErpCaseStudy, venuesCaseStudy, venuesDashboardCaseStudy, pythonxCaseStudy, newsAppCaseStudy, alrehailiCaseStudy, veilyaCaseStudy
+} from "@/data/case-studies-more";
 import { meetntrain, meetntrainDashboard } from "@/data/meetntrain-data";
 import { alsaadKeys } from "@/data/alsaad-keys-data";
 import { clara } from "@/data/clara-data";
@@ -21,9 +19,10 @@ export const allProjects: Record<string, ProjectData> = {
         tag: "website",
         date: "2023",
         client: "Digital Sales",
-        services: ["Landing Page", "Campaign Management", "Analytics", "Client Reporting"],
-        description: "Digital Sales is a comprehensive solution for managing digital marketing campaigns, providing features for campaign management, analytics, and client reporting. It allows agencies to easily manage their clients' digital marketing efforts and track performance, making it a valuable tool for digital marketing professionals.",
-        images: digitalSalesList,
+        services: ["Company Website", "Landing Page", "Industry Showcase", "Quote Form"],
+        description: "Digital Sales is the website of a digital transformation and e-commerce company. It presents the company's services, the industries and brands it works with and the steps of its work, and lets visitors ask for a quote.",
+        images: digitalSalesCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: digitalSalesCaseStudy,
         liveLink: "http://digital-sales.vercel.app/"
     },
     "inventory-management-system": {
@@ -35,7 +34,8 @@ export const allProjects: Record<string, ProjectData> = {
         client: "Saad Group",
         services: ["Product Management", "Purchase Management", "Sales Management", "Inventory Management", "Reports", "Dashboard"],
         description: "Developed an Inventory Management System for NextERP. Implemented modules covering various aspects: Product Management, Purchase Management, Sales Management, Inventory Management, Reports, and Dashboard. Perfect solution for small enterprises to manage their inventory.",
-        images: inventoryList,
+        images: inventoryCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: inventoryCaseStudy,
         liveLink: "#" // repository is not public: https://github.com/shadyshanabApps/Stock-Management
     },
     "lycee-balzak-erp": {
@@ -60,7 +60,8 @@ export const allProjects: Record<string, ProjectData> = {
         client: "Standard",
         services: ["Accounting", "Sales", "Purchases", "Stocks", "Reports", "Permissions"],
         description: "Developed a comprehensive ERP system customized for enterprise management. Implemented modules covering Accounting, Journals, Sales, Purchases, Stocks, Reports, and Permissions. Full Solution for Enterprise Management.",
-        images: standardErpList,
+        images: standardErpCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: standardErpCaseStudy,
         liveLink: "#" // site is down, restore when back: http://www.erp.egycodes.com/
     },
     "hr": {
@@ -97,8 +98,9 @@ export const allProjects: Record<string, ProjectData> = {
         date: "2023",
         client: "MeetnTrain",
         services: ["Venue Discovery", "Booking System", "Event Management"],
-        description: "Venues is a website that provides information about venues in UAE, and allows users to book venues for events. It offers a comprehensive solution for venue management, including features for venue discovery, booking, and event management.",
-        images: venuesList,
+        description: "Venues is a website for finding and booking sports venues, built for MeetnTrain. Players search by sport and city, compare courts, prices and opening hours, and book and pay for a time online.",
+        images: venuesCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: venuesCaseStudy,
         liveLink: "#" // site is down: https://venues.com/
     },
     "venues-dashboard": {
@@ -109,8 +111,9 @@ export const allProjects: Record<string, ProjectData> = {
         date: "2023",
         client: "MeetnTrain",
         services: ["Venue Management", "Booking Management", "Event Management"],
-        description: "Venues Dashboard is a comprehensive solution for managing venues, providing features for venue discovery, booking, and event management. It allows users to easily manage their venues and events, making it a valuable tool for venue owners and event planners.",
-        images: venuesDashboardList,
+        description: "Venues Dashboard is where the sports venues on Venues are managed. Owners add their venues and courts, set the hours and prices for each day, and follow bookings and payments on a calendar.",
+        images: venuesDashboardCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: venuesDashboardCaseStudy,
         liveLink: "#"
     },
     "pythonx": {
@@ -122,7 +125,8 @@ export const allProjects: Record<string, ProjectData> = {
         client: "Pythonx",
         services: ["Web Development", "Mobile App Development", "Tech Solutions"],
         description: "Pythonx Tech Solutions is a sleek one-page website for Pythonx, a software company specializing in web and mobile app development. The site features sections including a captivating landing page, about us, mission, vision, and a contact form, showcasing Pythonx's expertise and commitment to cutting-edge technology.",
-        images: pythonXList,
+        images: pythonxCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: pythonxCaseStudy,
         liveLink: "https://pythonx.ae/"
     },
     "kemet": {
@@ -147,7 +151,8 @@ export const allProjects: Record<string, ProjectData> = {
         client: "Nabgha Team",
         services: ["Educational Content", "News Updates", "Student Resources"],
         description: "Nabgha is a modern educational app designed for students to stay updated with the latest news in education, including exam templates, study resources, and important academic announcements. The app offers a user-friendly interface and timely updates to help students stay informed and prepared.",
-        images: newsList,
+        images: newsAppCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: newsAppCaseStudy,
         liveLink: "#"
     },
     "city-stores": {
@@ -172,7 +177,8 @@ export const allProjects: Record<string, ProjectData> = {
         client: "Sheikh Ibrahim Alrehaili",
         services: ["Content Management", "WordPress Development", "Islamic Content"],
         description: "Alrehaili is an Islamic website that provides blogs, articles, audios and videos about Islam for sheikh Ibrahim Alrehaili. Full Solution for Islamic Content.",
-        images: rehailiList,
+        images: alrehailiCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: alrehailiCaseStudy,
         liveLink: "#" // site is down, restore when back: https://al-rehaili.net/
     },
     "veilya": {
@@ -184,7 +190,8 @@ export const allProjects: Record<string, ProjectData> = {
         client: "Veilya",
         services: ["E-commerce", "WooCommerce", "Online Store"],
         description: "Veilya is an online store for hijabs and accessories. Full Solution for Online Store.",
-        images: veilyaList,
+        images: veilyaCaseStudy.screens.map((screen) => screen.src),
+        caseStudy: veilyaCaseStudy,
         liveLink: "#" // site is down, restore when back: https://veilya.com/
     }
 };

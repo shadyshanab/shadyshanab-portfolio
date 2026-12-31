@@ -32,6 +32,5 @@ export interface ProjectData {
     description: string;
     images: string[];
     liveLink: string;
-    /** Projects with a case study get the full layout; the others keep the simple one. */
-    caseStudy?: CaseStudy;
+    caseStudy: CaseStudy;
 }

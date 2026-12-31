@@ -45,7 +45,7 @@ function arabicProject(project: ProjectData): ProjectData {
         ...project,
         ...rest,
         date,
-        ...(project.caseStudy && { caseStudy: arabicCaseStudy(project.id, project.caseStudy, caseStudy) }),
+        caseStudy: arabicCaseStudy(project.id, project.caseStudy, caseStudy),
     };
 }
 
