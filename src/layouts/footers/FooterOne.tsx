@@ -131,7 +131,7 @@ const FooterOne = ({ style }: any) => {
               </nav>
 
               <p className="tp-footer-business">
-                <bdi>{site.businessName}</bdi>{common.listComma}{about.city}{common.listComma}{about.areas[0]}
+                <a className="tp-business-link" href={site.googleBusiness} target="_blank" rel="noopener"><bdi>{site.businessName}</bdi></a>{common.listComma}{about.city}{common.listComma}{about.areas[0]}
               </p>
             </div>
           </div>

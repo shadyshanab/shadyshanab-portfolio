@@ -9,6 +9,8 @@ export const site = {
     whatsapp: { number: '201011046941', label: '+20 10 11046941' },
     linkedin: 'https://www.linkedin.com/in/shadyshanab/',
     github: 'https://github.com/shadyshanab',
+    /** Share link of the Google Business Profile. */
+    googleBusiness: 'https://share.google/nKBG3Yih3DuTS8Zxk',
     photo: '/assets/img/hero/profile-picture.png',
     cv: '/assets/img/cv/Shady_Elsayed_CV.pdf',
 };

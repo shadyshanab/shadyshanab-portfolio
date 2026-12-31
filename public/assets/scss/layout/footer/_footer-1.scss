@@ -309,6 +309,11 @@
 html[tp-theme="tp-theme-light"] .tp-footer-links a{
     color: var(--tp-common-black);
 }
+.tp-business-link{
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
 .tp-footer-business{
     margin: 24px 0 0;
     text-align: center;

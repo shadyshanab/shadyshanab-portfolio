@@ -54,7 +54,7 @@ export function summarize(text: string, max = 155) {
 }
 
 // Structured data. Every page points at the same person through this id, in both languages,
-// and the person points at LinkedIn and GitHub, so search engines can join the profiles.
+// and the person points at LinkedIn, GitHub and the Google Business Profile, so search engines can join the profiles.
 const personId = `${site.url}/#person`;
 const websiteId = (locale: Locale) => `${absolute(localePath(locale, '/'))}#website`;
 const personRef = { '@id': personId };
@@ -77,7 +77,7 @@ export const personSchema = (locale: Locale) => {
         })),
         description: text.description,
         email: `mailto:${site.email}`,
-        sameAs: [site.linkedin, site.github],
+        sameAs: [site.linkedin, site.github, site.googleBusiness],
         address: { '@type': 'PostalAddress', addressLocality: text.city, addressCountry: 'EG' },
         worksFor: { '@type': 'Organization', name: 'MeetnTrain', url: 'https://www.meetntrain.com/' },
         alumniOf: { '@type': 'CollegeOrUniversity', name: text.university },

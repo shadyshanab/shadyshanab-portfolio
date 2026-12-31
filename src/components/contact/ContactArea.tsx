@@ -69,7 +69,7 @@ const ContactArea = () => {
                   </div>
                   <div className="col-xl-6 col-lg-6 col-md-6">
                     <div className="contact-inner__mail-text">
-                      <p><strong><bdi>{site.businessName}</bdi></strong>{common.listComma}{about.city}{common.listComma}{about.areas[0]}</p>
+                      <p><strong><a className="tp-business-link" href={site.googleBusiness} target="_blank" rel="noopener"><bdi>{site.businessName}</bdi></a></strong>{common.listComma}{about.city}{common.listComma}{about.areas[0]}</p>
                       <p><Lines text={t.info} /></p>
                     </div>
                   </div>

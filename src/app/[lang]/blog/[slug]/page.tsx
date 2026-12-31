@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import ContentPage, { base, s } from '@/components/seo/ContentPage';
+import ArticleText from '@/components/seo/ArticleText';
 import PhoneScreens from '@/components/seo/PhoneScreens';
 import { site } from '@/config/site';
 import { articlePath, articles } from '@/data/articles';
@@ -57,8 +58,8 @@ export default async function ArticlePage({ params }: Props) {
                     {article.sections.map(({ heading, paragraphs, list }) => (
                         <section key={heading}>
                             <h2>{heading}</h2>
-                            {paragraphs?.map((text) => <p key={text}>{text}</p>)}
-                            {list && <ul>{list.map((text) => <li key={text}>{text}</li>)}</ul>}
+                            {paragraphs?.map((text) => <p key={text}><ArticleText text={text} /></p>)}
+                            {list && <ul>{list.map((text) => <li key={text}><ArticleText text={text} /></li>)}</ul>}
                         </section>
                     ))}
                 </div>
