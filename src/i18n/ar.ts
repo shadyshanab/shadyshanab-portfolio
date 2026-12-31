@@ -39,6 +39,10 @@ const ar: Dictionary = {
     },
     header: {
         logoAlt: 'شادي شنب، الصفحة الرئيسية',
+        menu: 'القائمة',
+        open: 'افتح القائمة',
+        close: 'أغلق القائمة',
+        cvShort: 'السيرة الذاتية',
         cv: 'تحميل السيرة الذاتية (بالإنجليزية)',
         theme: 'المظهر الداكن',
         switchTo: 'English',

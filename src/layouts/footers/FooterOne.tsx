@@ -23,7 +23,7 @@ const FooterOne = ({ style }: any) => {
   const bg_img = style ? "/assets/img/footer/overly-bg-2.png" : "/assets/img/skill/bg-distort.png";
   const { t: { common, footer: t, site: about }, services } = useI18n();
 
-  // The header has no menu, so this is how visitors and search engines reach every page.
+  // The menu in the header holds the main pages; this list holds every page.
   const footer_links = [
     { href: '/', name: common.home },
     { href: '/about', name: common.about },

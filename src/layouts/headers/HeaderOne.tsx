@@ -1,343 +1,203 @@
 'use client';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Link from '@/i18n/LocaleLink';
-import { useI18n } from '@/i18n/I18nProvider';
-import React, { useEffect, useRef, useState } from 'react';
-import LanguageSwitch from '@/components/common/LanguageSwitch';
-import UseThemeCheck from '@/hooks/UseThemeCheck';
-import light_logo from "@/assets/img/logo/whitelogo.png";
-import dark_logo from "@/assets/img/logo/darklogo.png";
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import dark_logo from '@/assets/img/logo/darklogo.png';
+import light_logo from '@/assets/img/logo/whitelogo.png';
+import LanguageSwitch from '@/components/common/LanguageSwitch';
+import ThemeSwitch from '@/components/common/ThemeSwitch';
 import { site } from '@/config/site';
+import { servicesPath } from '@/data/services';
+import { barePath } from '@/i18n/config';
+import { useI18n } from '@/i18n/I18nProvider';
+import Link from '@/i18n/LocaleLink';
+import s from './HeaderOne.module.scss';
 
-gsap.registerPlugin(ScrollTrigger);
+const CvIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <path d="M8 1V9.75M8 9.75L10.625 7.125M8 9.75L5.375 7.125" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const Arrow = () => (
+  <svg className={s.arrow} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
 
 const HeaderOne = () => {
-  const [showCanvas, setShowCanvas] = useState<boolean>(false);
-  const {active,toggleTheme} = UseThemeCheck();
   const { t } = useI18n();
+  const path = barePath(usePathname());
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const burger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
+  const nav = useRef<HTMLUListElement>(null);
+  const pill = useRef<HTMLLIElement>(null);
 
+  const links = [
+    { href: servicesPath, name: t.common.services },
+    { href: '/portfolio-details', name: t.common.projects },
+    { href: '/about', name: t.common.about },
+    { href: '/blog', name: t.common.blog },
+    { href: '/contact', name: t.common.contact },
+  ];
+  const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
-  // header border bottom animation
+  // Hides on the way down, comes back on the way up, and fills the line at the bottom.
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      // Testimonial 3 Image Animation
-      gsap.set(".tp-header-border", { width: 0, });
-      gsap.to(".tp-header-border", {
-        scrollTrigger: {
-          trigger: ".tp-header-area",
-          start: "center center",
-          markers: false
-        },
-        duration: 1,
-        ease: "none",
-        width: "100%",
-      })
-    }
-  }, [])
-
-
-  // sticky header
-  const lastScrollTop = useRef(0); // a ref, so scrolling doesn't re-render the header
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollTop = window.scrollY;
-
-      if (currentScrollTop > lastScrollTop.current) {
-        document.querySelector('.tp-int-menu')?.classList.remove('tp-header-pinned');
-      } else if (currentScrollTop <= 500) {
-        document.querySelector('.tp-int-menu')?.classList.remove('tp-header-pinned');
-      } else {
-        document.querySelector('.tp-int-menu')?.classList.add('tp-header-pinned');
+    let last = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = Math.max(0, window.scrollY);
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      progress.current?.style.setProperty('scale', `${room > 0 ? Math.min(1, y / room) : 0} 1`);
+      setScrolled(y > 40);
+      if (Math.abs(y - last) > 6 || y <= 40) {
+        setHidden(y > last && y > 300);
+        last = y;
       }
-      lastScrollTop.current = currentScrollTop;
     };
-    window.addEventListener('scroll', handleScroll);
-
+    const onScroll = () => { frame ||= requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
+  // The highlight behind the links follows the pointer, and rests on the current page.
+  const movePill = useCallback((target?: Element | null) => {
+    const item = (target ?? nav.current?.querySelector('[aria-current]'))?.closest('li');
+    if (!pill.current) return;
+    if (!item) { pill.current.style.opacity = '0'; return; }
+    Object.assign(pill.current.style, { opacity: '1', left: `${item.offsetLeft}px`, width: `${item.offsetWidth}px` });
+  }, []);
+  useEffect(() => {
+    const rest = () => movePill();
+    rest();
+    document.fonts?.ready.then(rest);
+    window.addEventListener('resize', rest);
+    return () => window.removeEventListener('resize', rest);
+  }, [movePill, path]);
 
+  // While the menu is open: the page stays still, Escape closes, Tab stays inside.
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const button = burger.current;
+    const { overflow } = root.style;
+    root.style.overflow = 'hidden';
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        button?.focus();
+      } else if (event.key === 'Tab') {
+        const items = [...(header.current?.querySelectorAll<HTMLElement>('a[href], button') ?? [])].filter((item) => item.checkVisibility());
+        const edge = event.shiftKey ? items[0] : items[items.length - 1];
+        if (document.activeElement === edge) {
+          event.preventDefault();
+          (event.shiftKey ? items[items.length - 1] : items[0])?.focus();
+        }
+      }
+    };
+    const wide = window.matchMedia('(min-width: 992px)');
+    const onWide = () => { if (wide.matches) setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    wide.addEventListener('change', onWide);
+    return () => {
+      root.style.overflow = overflow;
+      document.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', onWide);
+    };
+  }, [open]);
+
+  const toggleMenu = () => {
+    // The menu grows out of the button, wherever the button is. The new centre is applied
+    // without a transition first, or the circle would slide there while it grows.
+    const box = burger.current?.getBoundingClientRect();
+    if (!open && box && menu.current) {
+      menu.current.classList.add(s.still);
+      menu.current.style.setProperty('--x', `${box.left + box.width / 2}px`);
+      menu.current.style.setProperty('--y', `${box.top + box.height / 2}px`);
+      void menu.current.offsetWidth;
+      menu.current.classList.remove(s.still);
+    }
+    setOpen(!open);
+  };
+
+  const state = [scrolled && s.scrolled, hidden && !open && s.hidden, open && s.open].filter(Boolean).join(' ');
 
   return (
-    <>
-      <header>
+    <header ref={header} className={`${s.header} ${state}`}>
+      <div className={s.bar}>
+        <Link className={s.logo} href="/" onClick={() => setOpen(false)}>
+          <Image className={s.logoDark} src={dark_logo} alt={t.header.logoAlt} />
+          <Image className={s.logoLight} src={light_logo} alt={t.header.logoAlt} />
+        </Link>
 
-        <div className="tp-header-area tp-header-mob-space tp-header-transparent p-relative py-2">
-          <span className="tp-header-border"></span>
-          <div className="container container-large">
-            <div className="row align-items-center">
-              <div className="col-xl-2 col-lg-2 col-md-5 col-6">
-                <div className="logo">
-                  <Link className="logo-white" href="/">
-                    <Image style={{ width: '70px', height: 'auto' }} src={dark_logo} alt={t.header.logoAlt} />
+        <nav className={s.nav} aria-label={t.header.menu}>
+          <ul ref={nav} onMouseLeave={() => movePill()} onBlur={() => movePill()}>
+            <li ref={pill} className={s.pill} aria-hidden="true" />
+            {links.slice(0, -1).map(({ href, name }) => (
+              <li key={href} onMouseEnter={(event) => movePill(event.currentTarget)} onFocus={(event) => movePill(event.currentTarget)}>
+                <Link href={href} aria-current={isActive(href) ? 'page' : undefined}>
+                  <span className={s.roll} data-text={name}><span>{name}</span></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className={s.actions}>
+          <ThemeSwitch className={s.round} />
+          <span className={s.lang}><LanguageSwitch /></span>
+          <a className={`${s.round} ${s.wideOnly}`} href={site.cv} aria-label={t.header.cv} title={t.header.cv}><CvIcon /></a>
+          <Link className={`${s.cta} ${s.wideOnly}`} href="/contact" aria-current={isActive('/contact') ? 'page' : undefined}>
+            <span className={s.roll} data-text={t.common.contact}><span>{t.common.contact}</span></span>
+            <Arrow />
+          </Link>
+          <button ref={burger} type="button" className={s.burger} onClick={toggleMenu} aria-expanded={open} aria-controls="site-menu" aria-label={open ? t.header.close : t.header.open}>
+            <span /><span /><span />
+          </button>
+        </div>
+        <span ref={progress} className={s.progress} aria-hidden="true" />
+      </div>
+
+      <div ref={menu} id="site-menu" className={s.menu} inert={!open}>
+        <span className={s.sweep} aria-hidden="true" />
+        <div className={s.panel}>
+          <span className={s.glow} aria-hidden="true" />
+          <nav aria-label={t.header.menu}>
+            <ul className={s.list}>
+              {links.map(({ href, name }, i) => (
+                <li key={href} style={{ '--i': i } as React.CSSProperties}>
+                  <Link href={href} onClick={() => setOpen(false)} aria-current={isActive(href) ? 'page' : undefined}>
+                    <span className={s.number} aria-hidden="true">0{i + 1}</span>
+                    <span className={s.mask}><span>{name}</span></span>
+                    <Arrow />
                   </Link>
-                  <Link className="logo-black" href="/">
-                    <Image style={{ width: '70px', height: 'auto' }} src={light_logo} alt={t.header.logoAlt} />
-                  </Link>
-
-    {/*              /!* Light theme logo *!/*/}
-    {/*              <Link className="logo-white" href="/">*/}
-    {/*                <h5 className="id-color" style={{*/}
-    {/*                  fontWeight: 700,*/}
-    {/*                  fontSize: '18px',*/}
-    {/*                  lineHeight: '1',*/}
-    {/*                  textAlign: 'left',*/}
-    {/*                  textTransform: 'none',*/}
-    {/*                  border: 'none',*/}
-    {/*                  padding: '0',*/}
-    {/*                  margin: '0',*/}
-    {/*                  letterSpacing: '0.5px',*/}
-    {/*                  color: '#fff',*/}
-    {/*                  backgroundColor: 'transparent',*/}
-    {/*                  whiteSpace: 'nowrap',*/}
-    {/*                  display: 'inline-flex',*/}
-    {/*                  alignItems: 'center',*/}
-    {/*                  gap: '8px',*/}
-    {/*                }}>*/}
-    {/*<span style={{*/}
-    {/*  background: 'linear-gradient(135deg, #fff 0%, #f0f0f0 100%)',*/}
-    {/*  color: '#304424',*/}
-    {/*  padding: '6px 12px',*/}
-    {/*  borderRadius: '8px',*/}
-    {/*  fontWeight: 700,*/}
-    {/*  display: 'inline-block',*/}
-    {/*  boxShadow: '0 2px 8px rgba(255, 255, 255, 0.2)',*/}
-    {/*}}>Shady</span>*/}
-    {/*                  <span style={{ fontWeight: 300 }}>Shanab</span>*/}
-    {/*                </h5>*/}
-    {/*              </Link>*/}
-
-    {/*              /!* Dark theme logo *!/*/}
-    {/*              <Link className="logo-black" href="/">*/}
-    {/*                <h5 className="id-color" style={{*/}
-    {/*                  fontWeight: 700,*/}
-    {/*                  fontSize: '18px',*/}
-    {/*                  lineHeight: '1',*/}
-    {/*                  textAlign: 'left',*/}
-    {/*                  textTransform: 'none',*/}
-    {/*                  border: 'none',*/}
-    {/*                  padding: '0',*/}
-    {/*                  margin: '0',*/}
-    {/*                  letterSpacing: '0.5px',*/}
-    {/*                  color: '#333',*/}
-    {/*                  backgroundColor: 'transparent',*/}
-    {/*                  whiteSpace: 'nowrap',*/}
-    {/*                  display: 'inline-flex',*/}
-    {/*                  alignItems: 'center',*/}
-    {/*                  gap: '8px',*/}
-    {/*                }}>*/}
-    {/*<span style={{*/}
-    {/*  background: 'linear-gradient(135deg, #000 0%, #333 100%)',*/}
-    {/*  color: '#fff',*/}
-    {/*  padding: '6px 12px',*/}
-    {/*  borderRadius: '8px',*/}
-    {/*  fontWeight: 700,*/}
-    {/*  display: 'inline-block',*/}
-    {/*  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',*/}
-    {/*}}>Shady</span>*/}
-    {/*                  <span style={{ fontWeight: 300 }}>Shanab</span>*/}
-    {/*                </h5>*/}
-    {/*              </Link>*/}
-
-
-                </div>
-              </div>
-              <div className="col-xl-6 col-lg-7 d-none d-lg-block">
-                {/*<div className="main-menu">*/}
-                {/*  <nav className="tp-main-menu-content">*/}
-                {/*    <NavMenu />*/}
-                {/*  </nav>*/}
-                {/*</div>*/}
-              </div>
-
-              <div className="col-xl-4 col-lg-3 col-md-7 col-6">
-                <div className="tp-header-right d-flex align-items-center justify-content-end">
-
-                  <div className="tp-theme-toggle">
-                    <label className="tp-theme-toggle-main themepure-theme-toggle" htmlFor="this-s">
-
-                      <span className=" tp-theme-toggle-light">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                          xmlns="http://www.w3.org/2000/svg">
-                          <path
-                            d="M8.0448 11.0454C9.70165 11.0454 11.0448 9.7023 11.0448 8.04544C11.0448 6.38859 9.70165 5.04544 8.0448 5.04544C6.38795 5.04544 5.0448 6.38859 5.0448 8.04544C5.0448 9.7023 6.38795 11.0454 8.0448 11.0454Z"
-                            fill="currentColor" />
-                          <path d="M8 1.5V2.68182" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M8 13.3182V14.5" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M3.40198 3.40277L4.24107 4.24186" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M11.7584 11.7581L12.5975 12.5972" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M1.5 8H2.68182" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.3174 8H14.4992" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M3.40198 12.5972L4.24107 11.7581" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M11.7584 4.24186L12.5975 3.40277" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </span>
-
-                      <input type="checkbox" className="themepure-theme-toggle-input" id="this-s" aria-label={t.header.theme} />
-
-                      <i className="tp-theme-toggle-slide"></i>
-
-                      <span className="tp-theme-toggle-dark">
-                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
-                          xmlns="http://www.w3.org/2000/svg">
-                          <path
-                            d="M12 6.54054C11.8949 7.67776 11.4681 8.76152 10.7696 9.66503C10.071 10.5685 9.12957 11.2544 8.05544 11.6424C6.9813 12.0304 5.81888 12.1044 4.70419 11.8559C3.5895 11.6073 2.56866 11.0465 1.7611 10.2389C0.953538 9.43135 0.39267 8.4105 0.144121 7.29581C-0.104428 6.18112 -0.0303768 5.0187 0.357609 3.94457C0.745595 2.87043 1.43147 1.929 2.33497 1.23045C3.23848 0.531888 4.32224 0.105093 5.45946 0C4.79365 0.900756 4.47327 2.01056 4.55656 3.12758C4.63986 4.24459 5.12132 5.2946 5.91336 6.08664C6.7054 6.87869 7.75541 7.36014 8.87242 7.44344C9.98944 7.52673 11.0992 7.20635 12 6.54054Z"
-                            fill="currentColor" />
-                        </svg>
-                      </span>
-
-
-                    </label>
-                  </div>
-
-                  <LanguageSwitch />
-
-                  <div className="tp-header-cv ml-10">
-                    <a className="tp-header-cv-btn" href={site.cv} aria-label={t.header.cv}>
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path d="M1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8" stroke="currentColor"
-                          strokeWidth="1.5" strokeLinecap="round" />
-                        <path d="M8 1L8 9.75M8 9.75L10.625 7.125M8 9.75L5.375 7.125" stroke="currentColor"
-                          strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </a>
-                  </div>
-                  {/*<div className="tp-header-hamburger ml-20">*/}
-                  {/*  <button className="tp-hamburger-btn tp-hamburger-btn-white tp-menu-bar tp-offcanvas-open-btn-2"*/}
-                  {/*    onClick={() => setShowCanvas(true)}*/}
-                  {/*    type="button">*/}
-                  {/*    <span></span>*/}
-                  {/*  </button>*/}
-                  {/*</div>*/}
-                </div>
-              </div>
-
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className={s.foot}>
+            <a className={s.mail} dir="ltr" href={`mailto:${site.email}`}>{site.email}</a>
+            <div>
+              <a href={site.linkedin} target="_blank" rel="me noopener">{t.footer.linkedin}</a>
+              <a href={site.github} target="_blank" rel="me noopener">{t.footer.github}</a>
+              <a href={site.cv}><CvIcon /> {t.header.cvShort}</a>
             </div>
           </div>
         </div>
-
-      </header>
-
-      <header>
-
-        <div className="tp-header-area tp-header-mob-space tp-header-transparent p-relative tp-int-menu py-2 tp-header-sticky-cloned">
-          <div className="container container-large">
-            <div className="row align-items-center">
-              <div className="col-xl-2 col-lg-2 col-md-5 col-6">
-
-                <div className="logo">
-                    <Link className="logo-white" href="/">
-                        <Image style={{ width: '70px', height: 'auto' }} src={dark_logo} alt={t.header.logoAlt} />
-                    </Link>
-                    <Link className="logo-black" href="/">
-                        <Image style={{ width: '70px', height: 'auto' }} src={light_logo} alt={t.header.logoAlt} />
-                    </Link>
-                </div>
-
-
-
-
-              </div>
-              <div className="col-xl-6 col-lg-7 d-none d-lg-block">
-                {/*<div className="main-menu">*/}
-                {/*  <nav className="tp-main-menu-content">*/}
-                {/*    <NavMenu />*/}
-                {/*  </nav>*/}
-                {/*</div>*/}
-              </div>
-              <div className="col-xl-4 col-lg-3 col-md-7 col-6">
-                <div className="tp-header-right d-flex align-items-center justify-content-end">
-                  <div className="tp-theme-toggle ">
-                    <label
-                      defaultChecked={active}
-                      onChange={toggleTheme}
-                      className={`tp-theme-toggle-main themepure-theme-toggle  ${active ? 'dark-active' : 'light-active'}`}
-                      htmlFor="this-ss">
-
-                      <span id="tp-theme-toggle-light" className=" tp-theme-toggle-light">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                          xmlns="http://www.w3.org/2000/svg">
-                          <path
-                            d="M8.0448 11.0454C9.70165 11.0454 11.0448 9.7023 11.0448 8.04544C11.0448 6.38859 9.70165 5.04544 8.0448 5.04544C6.38795 5.04544 5.0448 6.38859 5.0448 8.04544C5.0448 9.7023 6.38795 11.0454 8.0448 11.0454Z"
-                            fill="currentColor" />
-                          <path d="M8 1.5V2.68182" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M8 13.3182V14.5" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M3.40198 3.40277L4.24107 4.24186" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M11.7584 11.7581L12.5975 12.5972" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M1.5 8H2.68182" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M13.3174 8H14.4992" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M3.40198 12.5972L4.24107 11.7581" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                          <path d="M11.7584 4.24186L12.5975 3.40277" stroke="currentColor" strokeWidth="1.5"
-                            strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </span>
-
-                      <input id="this-ss" type="checkbox" className="themepure-theme-toggle-input" aria-label={t.header.theme} />
-
-                      <i className="tp-theme-toggle-slide"></i>
-
-                      <span id="tp-theme-toggle-dark" className="tp-theme-toggle-dark">
-                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
-                          xmlns="http://www.w3.org/2000/svg">
-                          <path
-                            d="M12 6.54054C11.8949 7.67776 11.4681 8.76152 10.7696 9.66503C10.071 10.5685 9.12957 11.2544 8.05544 11.6424C6.9813 12.0304 5.81888 12.1044 4.70419 11.8559C3.5895 11.6073 2.56866 11.0465 1.7611 10.2389C0.953538 9.43135 0.39267 8.4105 0.144121 7.29581C-0.104428 6.18112 -0.0303768 5.0187 0.357609 3.94457C0.745595 2.87043 1.43147 1.929 2.33497 1.23045C3.23848 0.531888 4.32224 0.105093 5.45946 0C4.79365 0.900756 4.47327 2.01056 4.55656 3.12758C4.63986 4.24459 5.12132 5.2946 5.91336 6.08664C6.7054 6.87869 7.75541 7.36014 8.87242 7.44344C9.98944 7.52673 11.0992 7.20635 12 6.54054Z"
-                            fill="currentColor" />
-                        </svg>
-                      </span>
-
-                    </label>
-                  </div>
-                  <LanguageSwitch />
-
-                  <div className="tp-header-cv ml-10">
-                    <a className="tp-header-cv-btn" href={site.cv} aria-label={t.header.cv}>
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path d="M1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8" stroke="currentColor"
-                          strokeWidth="1.5" strokeLinecap="round" />
-                        <path d="M8 1L8 9.75M8 9.75L10.625 7.125M8 9.75L5.375 7.125" stroke="currentColor"
-                          strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </a>
-                  </div>
-                  {/*<div className="tp-header-hamburger ml-20">*/}
-                  {/*  <button*/}
-                  {/*    onClick={() => setShowCanvas(true)}*/}
-                  {/*    className="tp-hamburger-btn tp-hamburger-btn-white tp-menu-bar tp-offcanvas-open-btn-2"*/}
-                  {/*    type="button">*/}
-                  {/*    <span></span>*/}
-                  {/*  </button>*/}
-                  {/*</div>*/}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </header>
-
-
-    </>
+      </div>
+    </header>
   );
 };
 

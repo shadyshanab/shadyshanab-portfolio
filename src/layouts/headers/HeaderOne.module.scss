@@ -1,0 +1,374 @@
+// Sides use logical properties, so Arabic needs no rules of its own.
+$out: cubic-bezier(0.16, 1, 0.3, 1);
+$in-out: cubic-bezier(0.76, 0, 0.24, 1);
+$lime: #bce70e;
+
+.header {
+  --fg: #f3f1ea;
+  --line: rgba(243, 241, 234, 0.2);
+  --soft: rgba(243, 241, 234, 0.1);
+  --glass: rgba(33, 54, 23, 0.78);
+  position: relative;
+  z-index: 990;
+  // Takes no room: the bar floats over the top of the page, on the page's own colour.
+  height: 0;
+}
+:global(html[tp-theme="tp-theme-light"]) .header:not(.open) {
+  --fg: #1f2a18;
+  --line: rgba(31, 42, 24, 0.2);
+  --soft: rgba(31, 42, 24, 0.07);
+  --glass: rgba(255, 255, 255, 0.82);
+}
+
+.bar {
+  position: fixed;
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1720px;
+  height: 82px;
+  padding-inline: clamp(16px, 4vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--fg);
+  border: 1px solid transparent;
+  transition: transform 0.6s $out, width 0.7s $out, max-width 0.7s $out, height 0.5s $out, inset-block-start 0.5s $out, padding 0.5s $out, border-radius 0.5s, background-color 0.4s, border-color 0.4s, box-shadow 0.4s, color 0.3s;
+
+  // They drop in one after the other when the page opens.
+  > *:not(.progress) { animation: drop 0.9s $out backwards; }
+  > :nth-child(2) { animation-delay: 0.1s; }
+  > :nth-child(3) { animation-delay: 0.2s; }
+}
+@keyframes drop { from { opacity: 0; transform: translateY(-28px); } }
+
+// Away from the top, the bar becomes a floating glass capsule.
+.scrolled:not(.open) .bar {
+  inset-block-start: 12px;
+  width: calc(100% - 24px);
+  max-width: 1180px;
+  height: 66px;
+  padding-inline: 20px 12px;
+  border-radius: 999px;
+  border-color: var(--line);
+  background-color: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+}
+.hidden:not(:has(:focus-visible)) .bar { transform: translateY(-160%); }
+
+.progress {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: $lime;
+  scale: 0 1;
+  transform-origin: left;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.scrolled:not(.open) .progress { opacity: 1; }
+
+.logo {
+  flex: none;
+  display: block;
+  transition: transform 0.6s $out;
+
+  img { display: block; width: 66px; height: auto; transition: width 0.5s $out; }
+  &:hover { transform: rotate(-6deg) scale(1.06); }
+}
+.scrolled:not(.open) .logo img { width: 56px; }
+.logo .logoLight { display: none; }
+:global(html[tp-theme="tp-theme-light"]) .header:not(.open) {
+  .logoDark { display: none; }
+  .logoLight { display: block; }
+}
+
+.nav {
+  display: none;
+
+  ul {
+    position: relative;
+    display: flex;
+    margin: 0;
+    padding: 5px;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+  li { list-style: none; }
+  a {
+    position: relative;
+    display: block;
+    padding: 9px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    white-space: nowrap;
+    color: var(--fg);
+  }
+}
+.scrolled .nav ul { border-color: transparent; }
+.nav .pill {
+  position: absolute;
+  inset-block: 5px;
+  border-radius: 999px;
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  opacity: 0;
+  transition: left 0.55s $out, width 0.55s $out, opacity 0.3s;
+}
+
+// The word rolls up and its copy follows it in.
+.roll {
+  position: relative;
+  display: block;
+  overflow: hidden;
+
+  > span, &::after { display: block; transition: transform 0.5s $in-out; }
+  &::after { content: attr(data-text) / ""; position: absolute; inset: 0; transform: translateY(105%); }
+}
+@media (hover: hover) {
+  a:hover > .roll > span { transform: translateY(-105%); }
+  a:hover > .roll::after { transform: none; }
+}
+.nav [aria-current]::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 5px;
+  inset-inline-start: calc(50% - 2.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: $lime;
+}
+:global(html[tp-theme="tp-theme-light"]) .nav [aria-current]::before { background: #5b7a00; }
+
+.actions { display: flex; align-items: center; gap: 8px; }
+.round, .lang a {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+
+  @media (hover: hover) {
+    &:hover { background: $lime; border-color: $lime; color: #16240f; }
+  }
+}
+.lang a { width: auto; padding-inline: 14px; font-size: 14px; font-weight: 500; line-height: 1; }
+.actions .wideOnly { display: none; }
+
+.cta {
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding-inline: 20px 16px;
+  border-radius: 999px;
+  background: $lime;
+  color: #16240f;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  transition: box-shadow 0.4s;
+
+  &:hover { color: #16240f; box-shadow: 0 0 0 5px rgba(188, 231, 14, 0.25); }
+  &:hover .arrow { transform: translateX(4px); }
+}
+.arrow { flex: none; transition: transform 0.4s $out; }
+:global(html[dir="rtl"]) {
+  .arrow { transform: scaleX(-1); }
+  .cta:hover .arrow { transform: scaleX(-1) translateX(4px); }
+}
+
+.header :is(a, button):focus-visible { outline: 2px solid $lime; outline-offset: 3px; }
+:global(html[tp-theme="tp-theme-light"]) .header:not(.open) :is(a, button):focus-visible { outline-color: #5b7a00; }
+
+/* The button: three uneven lines that even out on hover and cross when the menu opens. */
+.burger {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: $lime;
+  color: #16240f;
+  transition: transform 0.6s $out;
+
+  // A ring that breathes, so the button is noticed.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid $lime;
+    animation: ring 2.8s ease-out infinite;
+  }
+  &:active { transform: scale(0.88); }
+
+  span {
+    position: absolute;
+    inset-inline-start: 12px;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.55s $in-out, width 0.4s $out, opacity 0.2s, top 0.55s $in-out;
+  }
+  span:nth-child(1) { top: 15px; }
+  span:nth-child(2) { top: 20px; width: 12px; }
+  span:nth-child(3) { top: 25px; width: 15px; }
+  &:hover span { width: 18px; }
+}
+@keyframes ring { from { transform: scale(1); opacity: 0.8; } 70%, to { transform: scale(1.3); opacity: 0; } }
+.open .burger {
+  transform: rotate(180deg);
+  &::before { animation: none; opacity: 0; }
+  span { width: 18px; }
+  span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+  span:nth-child(2) { transform: scaleX(0); opacity: 0; }
+  span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
+}
+
+/* The menu: a lime wave, then the dark panel, both growing out of the button. */
+.menu {
+  --x: 50%;
+  --y: 41px;
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  visibility: hidden;
+  transition: visibility 0s 0.85s;
+}
+.sweep, .panel {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0 at var(--x) var(--y));
+  transition: clip-path 0.7s $in-out;
+}
+.sweep { background: $lime; transition-delay: 0.12s; }
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 108px clamp(20px, 6vw, 56px) max(28px, env(safe-area-inset-bottom));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: #16240f;
+  color: #f3f1ea;
+}
+.still > * { transition: none !important; }
+.open .menu { visibility: visible; transition-delay: 0s; }
+.open :is(.sweep, .panel) { clip-path: circle(150% at var(--x) var(--y)); transition-duration: 1s; }
+.open .sweep { transition-delay: 0s; }
+.open .panel { transition-delay: 0.14s; }
+
+.glow {
+  position: absolute;
+  inset-block-end: -18vh;
+  inset-inline-end: -30vw;
+  width: 100vw;
+  height: 100vw;
+  max-width: 640px;
+  max-height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(188, 231, 14, 0.26), transparent 65%);
+  pointer-events: none;
+}
+.open .glow { animation: float 9s ease-in-out infinite alternate; }
+@keyframes float { to { transform: translateY(-16vh) scale(1.25); } }
+
+.list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { position: relative; list-style: none; }
+  // Each line is drawn from the side where reading starts.
+  li::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    height: 1px;
+    background: rgba(243, 241, 234, 0.16);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-block: clamp(8px, 1.7vh, 16px);
+    color: inherit;
+    font-size: clamp(32px, min(10vw, 6.4vh), 60px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .arrow { width: 26px; height: 26px; margin-inline-start: auto; color: $lime; opacity: 0; transition: opacity 0.4s; }
+  a:is(:hover, :active, [aria-current]) { color: $lime; }
+  a:is(:hover, [aria-current]) .arrow { opacity: 1; }
+}
+:global(html[dir="rtl"]) :is(.list li::after, .progress) { transform-origin: right; }
+.number { flex: none; width: 26px; font-size: 13px; font-weight: 400; color: $lime; opacity: 0; transition: opacity 0.2s; }
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.1em;
+
+  > span { display: block; transform: translateY(125%) rotate(7deg); transform-origin: 0 100%; transition: transform 0.35s; }
+}
+.open .list {
+  li::after { transform: none; transition: transform 0.9s $out calc(0.35s + var(--i) * 0.07s); }
+  .number { opacity: 0.8; transition: opacity 0.5s calc(0.6s + var(--i) * 0.07s); }
+  .mask > span { transform: none; transition: transform 0.95s $out calc(0.35s + var(--i) * 0.07s); }
+}
+
+.foot {
+  position: relative;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.2s, transform 0.2s;
+
+  a { color: inherit; }
+  a:hover { color: $lime; }
+  .mail { display: inline-block; font-size: clamp(16px, 4.6vw, 22px); }
+  div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  div a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid rgba(243, 241, 234, 0.22); border-radius: 999px; font-size: 14px; line-height: 1.4; }
+}
+.open .foot { opacity: 1; transform: none; transition: opacity 0.7s 0.8s, transform 0.9s $out 0.8s; }
+
+@media (min-width: 992px) {
+  .nav, .actions .wideOnly { display: block; }
+  .actions .round.wideOnly { display: grid; }
+  .actions .cta.wideOnly { display: inline-flex; }
+  .burger, .menu { display: none; }
+}
+@media (max-width: 1199px) {
+  .nav a { padding-inline: 14px; }
+}
+@media (max-width: 380px) {
+  .bar { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header, .header *, .header *::before, .header *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}

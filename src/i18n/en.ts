@@ -35,6 +35,10 @@ const en = {
     },
     header: {
         logoAlt: 'Shady Shanab, home',
+        menu: 'Menu',
+        open: 'Open the menu',
+        close: 'Close the menu',
+        cvShort: 'Download CV',
         cv: 'Download my CV',
         theme: 'Dark theme',
         switchTo: 'العربية',
