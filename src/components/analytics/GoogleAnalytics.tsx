@@ -4,17 +4,20 @@ import Script from 'next/script';
 import { site } from '@/config/site';
 import Link from '@/i18n/LocaleLink';
 import { useI18n } from '@/i18n/I18nProvider';
-import { isLiveSite, rememberLanding, saveConsent, setAnalyticsEnabled, startAnalytics } from '@/lib/analytics';
+import { checkRegion, isLiveSite, rememberLanding, saveConsent, setAnalyticsEnabled, startAnalytics } from '@/lib/analytics';
 import { useConsent } from './useConsent';
 import s from './Consent.module.scss';
 
-/** Asks once, then loads Google Analytics only for those who agreed. */
+/** Asks once where consent is needed, and loads Google Analytics unless the answer is no. */
 const GoogleAnalytics = () => {
   const { t: { consent: t } } = useI18n();
   const consent = useConsent();
   const [load, setLoad] = useState(false);
 
-  useEffect(rememberLanding, []);
+  useEffect(() => {
+    rememberLanding();
+    checkRegion();
+  }, []);
   useEffect(() => {
     if (consent === 'unknown') return;
     setAnalyticsEnabled(consent === 'granted');

@@ -65,8 +65,8 @@ const en = {
         more: 'Privacy',
         accept: 'Accept',
         decline: 'Decline',
-        isOn: 'You accepted Google Analytics.',
-        isOff: 'You declined Google Analytics.',
+        isOn: 'Google Analytics is on for you.',
+        isOff: 'Google Analytics is off for you.',
         notChosen: 'You have not chosen yet, so Google Analytics is off.',
     },
     privacy: {
@@ -76,8 +76,8 @@ const en = {
         updated: 'Last updated',
         sections: [
             {
-                title: 'Google Analytics, only if you accept',
-                text: 'If you accept, Google Analytics uses cookies to record the site or link that brought you here, the pages you open, clicks on links and downloads, whether a message was sent, your approximate location and your type of device. I use it to learn which platforms bring people to this site. If you decline, it is not loaded.',
+                title: 'Google Analytics',
+                text: 'In Europe and the UK, Google Analytics is loaded only if you accept. Elsewhere it is on unless you turn it off below. To know which applies, the site checks the country of your connection and does not store it. Google Analytics uses cookies to record the site or link that brought you here, the pages you open, clicks on links and downloads, whether a message was sent, your approximate location and your type of device. I use it to learn which platforms bring people to this site. If you decline, it stops recording your visits.',
             },
             {
                 title: 'Visit counts without cookies',

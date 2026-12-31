@@ -1,7 +1,8 @@
 import { site } from '@/config/site';
 
 /**
- * Google Analytics, loaded only after the visitor agrees. It answers which platform brings
+ * Google Analytics. Visitors in Europe and the UK are asked first (api/consent); for others
+ * it is on until they turn it off on the privacy page. It answers which platform brings
  * people, and which of them write. Clicks to WhatsApp and CV downloads are recorded by
  * "Enhanced measurement", which is a setting in Google Analytics.
  */
@@ -18,15 +19,32 @@ const KEY = 'analytics_consent';
 const listeners = new Set<() => void>();
 // Used when the browser blocks storage, so the banner still closes.
 let chosen: Consent | null = null;
+/** Whether this visitor has to be asked; null until the server answers. */
+let ask: boolean | null = null;
 let landing = '';
 let started = false;
 
-export function readConsent(): Consent | null {
+/** The visitor's choice, or what applies without one: null means "ask", 'unknown' means "wait". */
+export function readConsent(): Consent | null | 'unknown' {
     try {
         const saved = localStorage.getItem(KEY);
         if (saved === 'granted' || saved === 'denied') return saved;
     } catch { }
-    return chosen;
+    if (chosen) return chosen;
+    if (ask === null) return 'unknown';
+    return ask ? null : 'granted';
+}
+
+/** Finds out whether to ask, for visitors who have not chosen. When in doubt, ask. */
+export async function checkRegion() {
+    if (readConsent() !== 'unknown') return;
+    try {
+        const response = await fetch('/api/consent', { signal: AbortSignal.timeout(5000) });
+        ask = !response.ok || (await response.json()).ask !== false;
+    } catch {
+        ask = true;
+    }
+    listeners.forEach((listener) => listener());
 }
 
 export function saveConsent(consent: Consent) {
