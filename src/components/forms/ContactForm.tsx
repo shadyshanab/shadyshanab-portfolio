@@ -2,6 +2,7 @@
 import React, { useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import { site } from "@/config/site";
+import { trackLead } from "@/lib/analytics";
 import { contactSchema, type ContactFields } from "@/lib/contact";
 import { fill } from '@/i18n/config';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -36,6 +37,7 @@ const ContactForm = ({ interests }: { interests: string[] }) => {
       toast.error(fill(t.failed, { email: site.email }), { autoClose: 10000 });
       return;
     }
+    trackLead(locale);
     toast.success(t.sent);
     setIsFocused(false);
     setIsFocused2(false);

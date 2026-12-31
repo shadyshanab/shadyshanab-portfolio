@@ -14,6 +14,7 @@ import "../../../public/assets/css/bootstrap.css";
 import "../../../public/assets/css/spacing.css";
 import "../../../public/assets/scss/main.scss";
 import "../../../public/assets/scss/rtl.scss";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import ThemeProvider from "@/components/provider/ThemeProvider";
 import type { Metadata, Viewport } from "next";
 import React from "react";
@@ -84,6 +85,7 @@ export default async function RootLayout({ children, params }: LangProps & { chi
       <body suppressHydrationWarning={true} className="scroll-smooth">
         <I18nProvider locale={locale} t={getDictionary(locale)} services={services}>
           <ThemeProvider>{children}</ThemeProvider>
+          <GoogleAnalytics />
         </I18nProvider>
         <Analytics />
       </body>

@@ -21,7 +21,7 @@ const contacts = [
 
 const FooterOne = ({ style }: any) => {
   const bg_img = style ? "/assets/img/footer/overly-bg-2.png" : "/assets/img/skill/bg-distort.png";
-  const { t: { common, footer: t, site: about }, services } = useI18n();
+  const { t: { common, footer: t, privacy, site: about }, services } = useI18n();
 
   // The menu in the header holds the main pages; this list holds every page.
   const footer_links = [
@@ -32,6 +32,7 @@ const FooterOne = ({ style }: any) => {
     { href: '/portfolio-details', name: common.projects },
     { href: '/blog', name: common.blog },
     { href: '/contact', name: common.contact },
+    { href: '/privacy', name: privacy.title },
   ];
 
   return (

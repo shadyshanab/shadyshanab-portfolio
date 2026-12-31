@@ -1,0 +1,82 @@
+import { site } from '@/config/site';
+
+/**
+ * Google Analytics, loaded only after the visitor agrees. It answers which platform brings
+ * people, and which of them write. Clicks to WhatsApp and CV downloads are recorded by
+ * "Enhanced measurement", which is a setting in Google Analytics.
+ */
+export type Consent = 'granted' | 'denied';
+
+declare global {
+    interface Window {
+        dataLayer?: unknown[];
+        gtag?: (...args: unknown[]) => void;
+    }
+}
+
+const KEY = 'analytics_consent';
+const listeners = new Set<() => void>();
+// Used when the browser blocks storage, so the banner still closes.
+let chosen: Consent | null = null;
+let landing = '';
+let started = false;
+
+export function readConsent(): Consent | null {
+    try {
+        const saved = localStorage.getItem(KEY);
+        if (saved === 'granted' || saved === 'denied') return saved;
+    } catch { }
+    return chosen;
+}
+
+export function saveConsent(consent: Consent) {
+    chosen = consent;
+    try { localStorage.setItem(KEY, consent); } catch { }
+    if (consent === 'denied') removeCookies();
+    listeners.forEach((listener) => listener());
+}
+
+export function onConsentChange(listener: () => void) {
+    listeners.add(listener);
+    return () => { listeners.delete(listener); };
+}
+
+/** Keeps the first address, whose utm_source would be lost if the visitor agrees on a later page. */
+export function rememberLanding() {
+    landing ||= window.location.href;
+}
+
+/** Previews and local runs stay out of the reports. */
+export const isLiveSite = () => window.location.host === new URL(site.url).host;
+
+/** Google's own switch: while it is true, nothing is sent. */
+export function setAnalyticsEnabled(enabled: boolean) {
+    (window as unknown as Record<string, boolean>)[`ga-disable-${site.googleAnalytics}`] = !enabled;
+}
+
+export function startAnalytics() {
+    if (started) return;
+    started = true;
+    // Google sends its first page view before it reads any settings, with the current address.
+    // So the tags of the first address (utm_source, gclid) have to be back in it by then.
+    const { search } = new URL(landing || window.location.href);
+    if (search && !window.location.search) window.history.replaceState(null, '', search + window.location.hash);
+    const dataLayer = (window.dataLayer ||= []);
+    // Google's script reads the `arguments` object; it ignores plain arrays.
+    window.gtag = function () { dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', site.googleAnalytics);
+}
+
+/** A message was sent through the contact form. */
+export function trackLead(language: string) {
+    if (readConsent() === 'granted') window.gtag?.('event', 'generate_lead', { method: 'contact_form', language });
+}
+
+function removeCookies() {
+    const parts = window.location.hostname.split('.');
+    const domains = parts.map((_, i) => `; domain=.${parts.slice(i).join('.')}`);
+    document.cookie.split('; ').map((cookie) => cookie.split('=')[0]).filter((name) => /^_ga(_|$)/.test(name)).forEach((name) => {
+        ['', ...domains].forEach((domain) => { document.cookie = `${name}=; max-age=0; path=/${domain}`; });
+    });
+}

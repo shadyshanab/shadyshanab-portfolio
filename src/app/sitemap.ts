@@ -25,6 +25,7 @@ const pages: Page[] = [
   { path: '/blog' },
   ...articles.map(({ slug, published, updated }) => ({ path: articlePath(slug), lastModified: updated ?? published })),
   { path: '/contact' },
+  { path: '/privacy' },
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

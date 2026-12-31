@@ -11,6 +11,8 @@ export const site = {
     github: 'https://github.com/shadyshanab',
     /** Share link of the Google Business Profile. */
     googleBusiness: 'https://share.google/nKBG3Yih3DuTS8Zxk',
+    /** Measurement ID; public, like in the page of every site that uses it. */
+    googleAnalytics: 'G-MDRW97JVKQ',
     photo: '/assets/img/hero/profile-picture.png',
     cv: '/assets/img/cv/Shady_Elsayed_CV.pdf',
 };

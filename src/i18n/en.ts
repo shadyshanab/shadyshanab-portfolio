@@ -59,6 +59,42 @@ const en = {
         email: 'Email',
     },
     /** `tag` in src/data is a key, so the code can rely on it. */
+    consent: {
+        label: 'Analytics choice',
+        text: 'May I use Google Analytics cookies to learn which sites visitors come from and which pages they read?',
+        more: 'Privacy',
+        accept: 'Accept',
+        decline: 'Decline',
+        isOn: 'You accepted Google Analytics.',
+        isOff: 'You declined Google Analytics.',
+        notChosen: 'You have not chosen yet, so Google Analytics is off.',
+    },
+    privacy: {
+        title: 'Privacy',
+        metaDescription: 'What shadyshanab.tech records about visits and messages, which services handle it, and how to change your choice about Google Analytics.',
+        intro: 'What this site records when you visit it or write to me, and how to turn analytics off.',
+        updated: 'Last updated',
+        sections: [
+            {
+                title: 'Google Analytics, only if you accept',
+                text: 'If you accept, Google Analytics uses cookies to record the site or link that brought you here, the pages you open, clicks on links and downloads, whether a message was sent, your approximate location and your type of device. I use it to learn which platforms bring people to this site. If you decline, it is not loaded.',
+            },
+            {
+                title: 'Visit counts without cookies',
+                text: 'The site is hosted on Vercel, and Vercel Web Analytics counts visits for everyone: the page, the referring site, the country and the type of device. It does not use cookies.',
+            },
+            {
+                title: 'Messages you send',
+                text: 'The contact form sends me your name, email, company, message, chosen interests and the language of the page. The message is delivered to my inbox by Resend, an email service. I use it to answer you.',
+            },
+            {
+                title: 'Saved in your browser',
+                text: 'Your browser remembers the light or dark theme and your choice about Google Analytics. Fonts are loaded from Google Fonts, so Google receives your IP address.',
+            },
+        ],
+        choice: 'Your choice',
+        questions: 'Questions, or a request to delete your messages',
+    },
     tags: { website: 'website', 'mobile app': 'mobile app' } as Record<string, string>,
     home: {
         metaTitle: 'Software Engineer, Web & App Developer in Egypt | Shady Shanab',
